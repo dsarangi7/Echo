@@ -28,6 +28,27 @@ customPinyin({
   华为: "huá wéi",
   试试: "shì shi",
   点儿: "diǎn er",
+  // Coach role-plays and study courses.
+  挂号: "guà hào",
+  银行卡: "yín háng kǎ",
+  几号: "jǐ hào",
+  重打: "chóng dǎ",
+  麻烦: "má fan",
+  舒服: "shū fu",
+  肚子: "dù zi",
+  椅子: "yǐ zi",
+  位子: "wèi zi",
+  房子: "fáng zi",
+  盒子: "hé zi",
+  包子: "bāo zi",
+  窗户: "chuāng hu",
+  行李: "xíng li",
+  衣服: "yī fu",
+  喜欢: "xǐ huan",
+  便宜: "pián yi",
+  晚点: "wǎn diǎn",
+  退吗: "tuì ma",
+  吃几次: "chī jǐ cì",
 });
 
 const PUNCT = {
@@ -100,3 +121,47 @@ writeFileSync(introPath, `${JSON.stringify(intro, null, 2)}\n`);
 
 for (const row of nextPack) console.log(`${row.zh}\n  ${row.py}`);
 console.log(`${intro.zh}\n  ${intro.py}`);
+
+/*
+ * Role-plays, study courses, and twin sounds. `py` is only written where the
+ * learner reads Chinese: every Chinese line of a zh scene or course.
+ */
+function patch(name, edit) {
+  const path = new URL(`../src/data/${name}.json`, import.meta.url);
+  const data = JSON.parse(readFileSync(path, "utf8"));
+  edit(data);
+  writeFileSync(path, `${JSON.stringify(data, null, 1)}\n`);
+}
+
+const show = (row) => console.log(`${row.zh ?? row.text}\n  ${row.py}`);
+
+patch("coach-scenes", (scenes) => {
+  for (const scene of scenes) {
+    if (scene.lang !== "zh") continue;
+    for (const turn of scene.turns) {
+      turn.py = tonePinyin(turn.zh);
+      show(turn);
+      if (turn.no) turn.no.py = tonePinyin(turn.no.zh);
+    }
+  }
+});
+
+patch("coach-courses", (courses) => {
+  for (const course of courses) {
+    if (course.lang !== "zh") continue;
+    for (const line of course.lines) {
+      line.py = tonePinyin(line.zh);
+      show(line);
+    }
+  }
+});
+
+patch("twin-sounds", (twins) => {
+  for (const pair of twins) {
+    if (pair.lang !== "zh") continue;
+    for (const side of [pair.a, pair.b]) {
+      side.py = tonePinyin(side.text);
+      show(side);
+    }
+  }
+});

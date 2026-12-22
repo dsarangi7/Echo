@@ -1,0 +1,446 @@
+[
+ {
+  "lang": "en",
+  "a": {
+   "text": "I can see a ship.",
+   "mean": "我看到一艘船。",
+   "key": "ship"
+  },
+  "b": {
+   "text": "I can see a sheep.",
+   "mean": "我看到一只羊。",
+   "key": "sheep"
+  },
+  "tip": "Ship is short and relaxed. Sheep is long, with a smile.",
+  "zhTip": "ship 短而放松，sheep 长，嘴角向两边。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "Turn to the light.",
+   "mean": "转向灯光。",
+   "key": "light"
+  },
+  "b": {
+   "text": "Turn to the right.",
+   "mean": "向右转。",
+   "key": "right"
+  },
+  "tip": "For l the tongue touches behind the teeth. For r it touches nothing.",
+  "zhTip": "l 舌尖碰上齿龈，r 舌头悬空不碰。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "Try not to think.",
+   "mean": "尽量别想。",
+   "key": "think"
+  },
+  "b": {
+   "text": "Try not to sink.",
+   "mean": "尽量别沉下去。",
+   "key": "sink"
+  },
+  "tip": "For th the tongue peeks out between the teeth.",
+  "zhTip": "th 舌尖从牙齿间露出来一点。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "It's in the vest.",
+   "mean": "在背心里。",
+   "key": "vest"
+  },
+  "b": {
+   "text": "It's in the west.",
+   "mean": "在西边。",
+   "key": "west"
+  },
+  "tip": "V: teeth on the lip. W: round lips.",
+  "zhTip": "v 上齿碰下唇，w 嘴唇收圆。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "I walk on Sundays.",
+   "mean": "我周日散步。",
+   "key": "walk"
+  },
+  "b": {
+   "text": "I work on Sundays.",
+   "mean": "我周日上班。",
+   "key": "work"
+  },
+  "tip": "Walk has an open mouth and no r. Work curls into an r.",
+  "zhTip": "walk 张嘴、没有 r；work 要卷舌。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "What's the price?",
+   "mean": "价格是多少？",
+   "key": "price"
+  },
+  "b": {
+   "text": "What's the prize?",
+   "mean": "奖品是什么？",
+   "key": "prize"
+  },
+  "tip": "Price ends in s. Prize ends in a buzzing z.",
+  "zhTip": "price 结尾是 s，prize 结尾是振动的 z。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "Look at the cat.",
+   "mean": "看那只猫。",
+   "key": "cat"
+  },
+  "b": {
+   "text": "Look at the cut.",
+   "mean": "看那个伤口。",
+   "key": "cut"
+  },
+  "tip": "Cat opens wide. Cut stays relaxed.",
+  "zhTip": "cat 嘴张大，cut 嘴放松。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "It has a small mouth.",
+   "mean": "它的嘴很小。",
+   "key": "mouth"
+  },
+  "b": {
+   "text": "It has a small mouse.",
+   "mean": "它有一只小老鼠。",
+   "key": "mouse"
+  },
+  "tip": "Mouth ends with the tongue out. Mouse ends in s.",
+  "zhTip": "mouth 结尾露舌尖，mouse 结尾是 s。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "Don't step on the glass.",
+   "mean": "别踩到玻璃。",
+   "key": "glass"
+  },
+  "b": {
+   "text": "Don't step on the grass.",
+   "mean": "别踩草地。",
+   "key": "grass"
+  },
+  "tip": "Gl: the tongue touches. Gr: it does not.",
+  "zhTip": "gl 舌尖要碰，gr 不碰。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "I want to leave here.",
+   "mean": "我想离开这里。",
+   "key": "leave"
+  },
+  "b": {
+   "text": "I want to live here.",
+   "mean": "我想住在这里。",
+   "key": "live"
+  },
+  "tip": "Leave is long. Live is short.",
+  "zhTip": "leave 长，live 短。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "Where is my coat?",
+   "mean": "我的外套呢？",
+   "key": "coat"
+  },
+  "b": {
+   "text": "Where is my goat?",
+   "mean": "我的山羊呢？",
+   "key": "goat"
+  },
+  "tip": "C has a puff of air. G has none.",
+  "zhTip": "c 有气流，g 没有。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "Please collect the papers.",
+   "mean": "请收一下文件。",
+   "key": "collect"
+  },
+  "b": {
+   "text": "Please correct the papers.",
+   "mean": "请改正文件。",
+   "key": "correct"
+  },
+  "tip": "Listen for l or r in the middle.",
+  "zhTip": "注意中间是 l 还是 r。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "It costs thirteen dollars.",
+   "mean": "十三美元。",
+   "key": "thirteen"
+  },
+  "b": {
+   "text": "It costs thirty dollars.",
+   "mean": "三十美元。",
+   "key": "thirty"
+  },
+  "tip": "Thirteen is strong at the end. Thirty is strong at the start.",
+  "zhTip": "thirteen 重音在后，thirty 重音在前。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "Where is my sheet?",
+   "mean": "我的表格呢？",
+   "key": "sheet"
+  },
+  "b": {
+   "text": "Where is my seat?",
+   "mean": "我的座位呢？",
+   "key": "seat"
+  },
+  "tip": "Sh is rounder and lower than s.",
+  "zhTip": "sh 嘴唇更圆，声音更低。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "It's a long walk.",
+   "mean": "要走很远。",
+   "key": "long"
+  },
+  "b": {
+   "text": "It's a wrong walk.",
+   "mean": "这条路走错了。",
+   "key": "wrong"
+  },
+  "tip": "L touches, r does not.",
+  "zhTip": "l 舌尖碰，r 不碰。"
+ },
+ {
+  "lang": "en",
+  "a": {
+   "text": "Is it a boat?",
+   "mean": "是船吗？",
+   "key": "boat"
+  },
+  "b": {
+   "text": "Is it a vote?",
+   "mean": "是投票吗？",
+   "key": "vote"
+  },
+  "tip": "B: both lips. V: teeth on the lip.",
+  "zhTip": "b 双唇闭合，v 上齿碰下唇。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "我喜欢鱼。",
+   "mean": "I like fish.",
+   "key": "鱼",
+   "py": "Wǒ xǐ huan yú."
+  },
+  "b": {
+   "text": "我喜欢雨。",
+   "mean": "I like rain.",
+   "key": "雨",
+   "py": "Wǒ xǐ huan yǔ."
+  },
+  "tip": "Yú rises. Yǔ dips low.",
+  "zhTip": "鱼二声上扬，雨三声往下。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "这里有很多书。",
+   "mean": "There are many books here.",
+   "key": "书",
+   "py": "Zhè lǐ yǒu hěn duō shū."
+  },
+  "b": {
+   "text": "这里有很多树。",
+   "mean": "There are many trees here.",
+   "key": "树",
+   "py": "Zhè lǐ yǒu hěn duō shù."
+  },
+  "tip": "Shū stays high. Shù falls.",
+  "zhTip": "书一声平，树四声降。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "包子在这里。",
+   "mean": "The steamed buns are here.",
+   "key": "包子",
+   "py": "Bāo zi zài zhè lǐ."
+  },
+  "b": {
+   "text": "报纸在这里。",
+   "mean": "The newspaper is here.",
+   "key": "报纸",
+   "py": "Bào zhǐ zài zhè lǐ."
+  },
+  "tip": "Bāo stays high, bào falls. Zhǐ curls the tongue.",
+  "zhTip": "包一声，报四声；纸要翘舌。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "请坐这边。",
+   "mean": "Please sit over here.",
+   "key": "坐",
+   "py": "Qǐng zuò zhè biān."
+  },
+  "b": {
+   "text": "请走这边。",
+   "mean": "Please walk this way.",
+   "key": "走",
+   "py": "Qǐng zǒu zhè biān."
+  },
+  "tip": "Zuò falls. Zǒu dips.",
+  "zhTip": "坐四声，走三声。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "这是北京。",
+   "mean": "This is Beijing.",
+   "key": "北京",
+   "py": "Zhè shì běi jīng."
+  },
+  "b": {
+   "text": "这是背景。",
+   "mean": "This is the background.",
+   "key": "背景",
+   "py": "Zhè shì bèi jǐng."
+  },
+  "tip": "Same letters, different tones: běi jīng, bèi jǐng.",
+  "zhTip": "拼音一样，声调不同。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "他在公园。",
+   "mean": "He is in the park.",
+   "key": "公园",
+   "py": "Tā zài gōng yuán."
+  },
+  "b": {
+   "text": "他在公寓。",
+   "mean": "He is in the apartment.",
+   "key": "公寓",
+   "py": "Tā zài gōng yù."
+  },
+  "tip": "Yuán ends in n. Yù does not.",
+  "zhTip": "园有鼻音 n，寓没有。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "请等一下。",
+   "mean": "Please wait a moment.",
+   "key": "等",
+   "py": "Qǐng děng yí xià."
+  },
+  "b": {
+   "text": "请停一下。",
+   "mean": "Please stop for a moment.",
+   "key": "停",
+   "py": "Qǐng tíng yí xià."
+  },
+  "tip": "Děng starts without air. Tíng starts with a puff.",
+  "zhTip": "等不送气，停送气。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "我喝白酒。",
+   "mean": "I drink baijiu.",
+   "key": "白酒",
+   "py": "Wǒ hē bái jiǔ."
+  },
+  "b": {
+   "text": "我喝啤酒。",
+   "mean": "I drink beer.",
+   "key": "啤酒",
+   "py": "Wǒ hē pí jiǔ."
+  },
+  "tip": "Bái has no puff of air. Pí has one.",
+  "zhTip": "白不送气，啤送气。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "我要红的。",
+   "mean": "I want the red one.",
+   "key": "红的",
+   "py": "Wǒ yào hóng de."
+  },
+  "b": {
+   "text": "我要黄的。",
+   "mean": "I want the yellow one.",
+   "key": "黄的",
+   "py": "Wǒ yào huáng de."
+  },
+  "tip": "Hóng is round. Huáng opens to a.",
+  "zhTip": "红嘴圆，黄嘴要张开。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "我想喝水。",
+   "mean": "I want to drink water.",
+   "key": "喝水",
+   "py": "Wǒ xiǎng hē shuǐ."
+  },
+  "b": {
+   "text": "我想喝酒。",
+   "mean": "I want to drink alcohol.",
+   "key": "喝酒",
+   "py": "Wǒ xiǎng hē jiǔ."
+  },
+  "tip": "Shuǐ curls the tongue. Jiǔ smiles.",
+  "zhTip": "水翘舌，酒嘴角向两边。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "路口在前面。",
+   "mean": "The crossing is ahead.",
+   "key": "路口",
+   "py": "Lù kǒu zài qián miàn."
+  },
+  "b": {
+   "text": "入口在前面。",
+   "mean": "The entrance is ahead.",
+   "key": "入口",
+   "py": "Rù kǒu zài qián miàn."
+  },
+  "tip": "Lù: tongue tip up. Rù: tongue curled back.",
+  "zhTip": "路舌尖顶住，入舌头卷起。"
+ },
+ {
+  "lang": "zh",
+  "a": {
+   "text": "我在四楼。",
+   "mean": "I'm on the fourth floor.",
+   "key": "四楼",
+   "py": "Wǒ zài sì lóu."
+  },
+  "b": {
+   "text": "我在十楼。",
+   "mean": "I'm on the tenth floor.",
+   "key": "十楼",
+   "py": "Wǒ zài shí lóu."
+  },
+  "tip": "Sì is flat and falls. Shí curls and rises.",
+  "zhTip": "四平舌四声，十翘舌二声。"
+ }
+]

@@ -1,0 +1,1218 @@
+[
+ {
+  "id": "zh-rider",
+  "lang": "zh",
+  "art": "rider",
+  "plus": false,
+  "title": "Food delivery",
+  "zhTitle": "外卖到了",
+  "goal": "Get your lunch from the rider.",
+  "zhGoal": "从骑手那里拿到午饭。",
+  "partner": "Rider",
+  "zhPartner": "骑手",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hello, your delivery is here. Are you home?",
+    "zh": "您好，外卖到了，您在家吗？",
+    "py": "Nín hǎo, wài mài dào le, nín zài jiā ma?"
+   },
+   {
+    "who": "you",
+    "en": "I'm home. Please bring it up.",
+    "zh": "我在家，请送上来。",
+    "no": {
+     "en": "I want to order food.",
+     "zh": "我想点外卖。",
+     "py": "Wǒ xiǎng diǎn wài mài."
+    },
+    "py": "Wǒ zài jiā, qǐng sòng shàng lái."
+   },
+   {
+    "who": "them",
+    "en": "I can't get in. What's the gate code?",
+    "zh": "门禁我进不去，密码是多少？",
+    "py": "Mén jìn wǒ jìn bú qù, mì mǎ shì duō shǎo?"
+   },
+   {
+    "who": "you",
+    "en": "I'll open the door for you right now.",
+    "zh": "我马上给您开门。",
+    "no": {
+     "en": "My phone is dead.",
+     "zh": "我的手机没电了。",
+     "py": "Wǒ de shǒu jī méi diàn le."
+    },
+    "py": "Wǒ mǎ shàng gěi nín kāi mén."
+   },
+   {
+    "who": "them",
+    "en": "Okay. Can I leave the food at the door?",
+    "zh": "好的，餐放门口可以吗？",
+    "py": "Hǎo de, cān fàng mén kǒu kě yǐ ma?"
+   },
+   {
+    "who": "you",
+    "en": "Sure, just leave it at the door.",
+    "zh": "可以，放门口就行。",
+    "no": {
+     "en": "No, it doesn't taste good.",
+     "zh": "不行，不好吃。",
+     "py": "Bù xíng, bù hǎo chī."
+    },
+    "py": "Kě yǐ, fàng mén kǒu jiù xíng."
+   },
+   {
+    "who": "them",
+    "en": "It's there. Enjoy your meal.",
+    "zh": "放好了，祝您用餐愉快。",
+    "py": "Fàng hǎo le, zhù nín yòng cān yú kuài."
+   },
+   {
+    "who": "you",
+    "en": "Thanks, I appreciate it.",
+    "zh": "谢谢，辛苦了。",
+    "no": {
+     "en": "Never mind, maybe next time.",
+     "zh": "没关系，下次吧。",
+     "py": "Méi guān xì, xià cì ba."
+    },
+    "py": "Xiè xiè, xīn kǔ le."
+   }
+  ]
+ },
+ {
+  "id": "zh-taxi",
+  "lang": "zh",
+  "art": "taxi",
+  "plus": false,
+  "title": "Taxi ride",
+  "zhTitle": "打车出门",
+  "goal": "Find your driver and get off at the right spot.",
+  "zhGoal": "找到司机，在对的地方下车。",
+  "partner": "Driver",
+  "zhPartner": "司机",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hello, which gate are you at?",
+    "zh": "您好，请问您在哪个门？",
+    "py": "Nín hǎo, qǐng wèn nín zài nǎ gè mén?"
+   },
+   {
+    "who": "you",
+    "en": "I'm at the north gate, wearing black.",
+    "zh": "我在北门，穿黑色衣服。",
+    "no": {
+     "en": "I want to go to Beijing.",
+     "zh": "我想去北京。",
+     "py": "Wǒ xiǎng qù běi jīng."
+    },
+    "py": "Wǒ zài běi mén, chuān hēi sè yī fu."
+   },
+   {
+    "who": "them",
+    "en": "Okay, I'm almost there. Please wait by the road.",
+    "zh": "好的，我快到了，您在路边等我。",
+    "py": "Hǎo de, wǒ kuài dào le, nín zài lù biān děng wǒ."
+   },
+   {
+    "who": "you",
+    "en": "Okay, I can see your car.",
+    "zh": "好，我看到您的车了。",
+    "no": {
+     "en": "I bought a new car.",
+     "zh": "我买了一辆新车。",
+     "py": "Wǒ mǎi le yí liàng xīn chē."
+    },
+    "py": "Hǎo, wǒ kàn dào nín de chē le."
+   },
+   {
+    "who": "them",
+    "en": "There's traffic ahead. Is the elevated road okay?",
+    "zh": "前面有点堵，走高架可以吗？",
+    "py": "Qián miàn yǒu diǎn dǔ, zǒu gāo jià kě yǐ ma?"
+   },
+   {
+    "who": "you",
+    "en": "Sure, the elevated road is faster.",
+    "zh": "可以，走高架快一点。",
+    "no": {
+     "en": "I can't drive.",
+     "zh": "我不会开车。",
+     "py": "Wǒ bú huì kāi chē."
+    },
+    "py": "Kě yǐ, zǒu gāo jià kuài yì diǎn."
+   },
+   {
+    "who": "them",
+    "en": "We're nearly there. Where should I stop?",
+    "zh": "快到了，您在哪里下车？",
+    "py": "Kuài dào le, nín zài nǎ lǐ xià chē?"
+   },
+   {
+    "who": "you",
+    "en": "Just stop at the next corner, thanks.",
+    "zh": "前面路口停就行，谢谢。",
+    "no": {
+     "en": "I just got in the car.",
+     "zh": "我刚刚上车。",
+     "py": "Wǒ gāng gāng shàng chē."
+    },
+    "py": "Qián miàn lù kǒu tíng jiù xíng, xiè xiè."
+   }
+  ]
+ },
+ {
+  "id": "zh-tea",
+  "lang": "zh",
+  "art": "tea",
+  "plus": false,
+  "title": "Lunch at the tea house",
+  "zhTitle": "茶楼吃饭",
+  "goal": "Get a table, order, and ask for the bill.",
+  "zhGoal": "找位子、点菜、买单。",
+  "partner": "Waiter",
+  "zhPartner": "服务员",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hello, how many people?",
+    "zh": "您好，请问几位？",
+    "py": "Nín hǎo, qǐng wèn jǐ wèi?"
+   },
+   {
+    "who": "you",
+    "en": "Four of us. Is there a table by the window?",
+    "zh": "我们四位，有靠窗的位子吗？",
+    "no": {
+     "en": "I'm forty years old.",
+     "zh": "我四十岁了。",
+     "py": "Wǒ sì shí suì le."
+    },
+    "py": "Wǒ men sì wèi, yǒu kào chuāng de wèi zi ma?"
+   },
+   {
+    "who": "them",
+    "en": "Yes, this way please. What tea would you like?",
+    "zh": "有，这边请。喝什么茶？",
+    "py": "Yǒu, zhè biān qǐng. Hē shén me chá?"
+   },
+   {
+    "who": "you",
+    "en": "A pot of chrysanthemum tea, please.",
+    "zh": "来一壶菊花茶。",
+    "no": {
+     "en": "I don't like this room.",
+     "zh": "我不喜欢这个房间。",
+     "py": "Wǒ bù xǐ huan zhè ge fáng jiān."
+    },
+    "py": "Lái yì hú jú huā chá."
+   },
+   {
+    "who": "them",
+    "en": "What would you like to eat? Any dietary restrictions?",
+    "zh": "想吃点什么？有忌口吗？",
+    "py": "Xiǎng chī diǎn shén me? Yǒu jì kǒu ma?"
+   },
+   {
+    "who": "you",
+    "en": "Shrimp dumplings, please. Not spicy.",
+    "zh": "要一份虾饺，不要辣。",
+    "no": {
+     "en": "I'm already full.",
+     "zh": "我已经吃饱了。",
+     "py": "Wǒ yǐ jīng chī bǎo le."
+    },
+    "py": "Yào yí fèn xiā jiǎo, bú yào là."
+   },
+   {
+    "who": "them",
+    "en": "All your dishes are here. Enjoy.",
+    "zh": "菜上齐了，请慢用。",
+    "py": "Cài shàng qí le, qǐng màn yòng."
+   },
+   {
+    "who": "you",
+    "en": "Thanks. We'd like the bill, please.",
+    "zh": "谢谢，请帮我们买单。",
+    "no": {
+     "en": "Please get me a queue number.",
+     "zh": "请帮我取个号。",
+     "py": "Qǐng bāng wǒ qǔ gè hào."
+    },
+    "py": "Xiè xiè, qǐng bāng wǒ men mǎi dān."
+   }
+  ]
+ },
+ {
+  "id": "zh-hospital",
+  "lang": "zh",
+  "art": "hospital",
+  "plus": true,
+  "title": "At the hospital",
+  "zhTitle": "医院看病",
+  "goal": "Register, explain the problem, and find where to pay.",
+  "zhGoal": "挂号、说清楚哪里不舒服、找到缴费处。",
+  "partner": "Nurse",
+  "zhPartner": "护士",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hello, which department do you need?",
+    "zh": "您好，您要挂哪个科？",
+    "py": "Nín hǎo, nín yào guà nǎ gè kē?"
+   },
+   {
+    "who": "you",
+    "en": "Internal medicine, please.",
+    "zh": "我要挂内科。",
+    "no": {
+     "en": "I want to hang up my coat.",
+     "zh": "我要挂衣服。",
+     "py": "Wǒ yào guà yī fu."
+    },
+    "py": "Wǒ yào guà nèi kē."
+   },
+   {
+    "who": "them",
+    "en": "What's bothering you?",
+    "zh": "您哪里不舒服？",
+    "py": "Nín nǎ lǐ bù shū fu?"
+   },
+   {
+    "who": "you",
+    "en": "I have a headache and a slight fever.",
+    "zh": "我头疼，还有点发烧。",
+    "no": {
+     "en": "The chair is uncomfortable.",
+     "zh": "这个椅子不舒服。",
+     "py": "Zhè ge yǐ zi bù shū fu."
+    },
+    "py": "Wǒ tóu téng, hái yǒu diǎn fā shāo."
+   },
+   {
+    "who": "them",
+    "en": "Are you allergic to any medicine?",
+    "zh": "您对什么药过敏吗？",
+    "py": "Nín duì shén me yào guò mǐn ma?"
+   },
+   {
+    "who": "you",
+    "en": "I'm allergic to penicillin.",
+    "zh": "我对青霉素过敏。",
+    "no": {
+     "en": "I don't like candy.",
+     "zh": "我不喜欢吃糖。",
+     "py": "Wǒ bù xǐ huan chī táng."
+    },
+    "py": "Wǒ duì qīng méi sù guò mǐn."
+   },
+   {
+    "who": "them",
+    "en": "Please pay first, then get a blood test upstairs.",
+    "zh": "请先缴费，再去楼上抽血。",
+    "py": "Qǐng xiān jiǎo fèi, zài qù lóu shàng chōu xuè."
+   },
+   {
+    "who": "you",
+    "en": "Okay. Where do I pay?",
+    "zh": "好的，请问在哪里缴费？",
+    "no": {
+     "en": "I want to live upstairs.",
+     "zh": "我想住在楼上。",
+     "py": "Wǒ xiǎng zhù zài lóu shàng."
+    },
+    "py": "Hǎo de, qǐng wèn zài nǎ lǐ jiǎo fèi?"
+   }
+  ]
+ },
+ {
+  "id": "zh-rent",
+  "lang": "zh",
+  "art": "home",
+  "plus": true,
+  "title": "Seeing an apartment",
+  "zhTitle": "看房租房",
+  "goal": "Ask about price and fees before you sign.",
+  "zhGoal": "签合同前问清楚价格和费用。",
+  "partner": "Agent",
+  "zhPartner": "中介",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hello, what kind of place are you looking for?",
+    "zh": "您好，您想租什么样的房子？",
+    "py": "Nín hǎo, nín xiǎng zū shén me yàng de fáng zi?"
+   },
+   {
+    "who": "you",
+    "en": "A one-bedroom, close to the metro.",
+    "zh": "一室一厅，离地铁近一点。",
+    "no": {
+     "en": "I want to buy a metro ticket.",
+     "zh": "我想买一张地铁票。",
+     "py": "Wǒ xiǎng mǎi yì zhāng dì tiě piào."
+    },
+    "py": "Yí shì yì tīng, lí dì tiě jìn yì diǎn."
+   },
+   {
+    "who": "them",
+    "en": "How about this one? It faces south and it's very bright.",
+    "zh": "这套怎么样？朝南，很亮。",
+    "py": "Zhè tào zěn me yàng? Cháo nán, hěn liàng."
+   },
+   {
+    "who": "you",
+    "en": "I like it, but it's a bit expensive.",
+    "zh": "我喜欢，不过有点贵。",
+    "no": {
+     "en": "It's too small. Give me a large.",
+     "zh": "太小了，给我大号的。",
+     "py": "Tài xiǎo le, gěi wǒ dà hào de."
+    },
+    "py": "Wǒ xǐ huan, bú guò yǒu diǎn guì."
+   },
+   {
+    "who": "them",
+    "en": "If you sign for a year, I can ask the landlord for a discount.",
+    "zh": "如果签一年，我可以跟房东谈谈。",
+    "py": "Rú guǒ qiān yì nián, wǒ kě yǐ gēn fáng dōng tán tán."
+   },
+   {
+    "who": "you",
+    "en": "Are utilities and the management fee included?",
+    "zh": "水电费和物业费包括吗？",
+    "no": {
+     "en": "There are four seasons in a year.",
+     "zh": "一年有四个季节。",
+     "py": "Yì nián yǒu sì gè jì jié."
+    },
+    "py": "Shuǐ diàn fèi hé wù yè fèi bāo kuò ma?"
+   },
+   {
+    "who": "them",
+    "en": "The management fee is included. You pay utilities yourself.",
+    "zh": "物业费包括，水电费自己付。",
+    "py": "Wù yè fèi bāo kuò, shuǐ diàn fèi zì jǐ fù."
+   },
+   {
+    "who": "you",
+    "en": "Okay. I'd like to read the contract first.",
+    "zh": "好，我想先看一下合同。",
+    "no": {
+     "en": "Okay, I don't live here.",
+     "zh": "好，我不住在这里。",
+     "py": "Hǎo, wǒ bú zhù zài zhè lǐ."
+    },
+    "py": "Hǎo, wǒ xiǎng xiān kàn yí xià hé tong."
+   }
+  ]
+ },
+ {
+  "id": "zh-bank",
+  "lang": "zh",
+  "art": "bank",
+  "plus": true,
+  "title": "Opening a bank card",
+  "zhTitle": "银行办卡",
+  "goal": "Get a card and turn on mobile banking.",
+  "zhGoal": "办一张卡，开通手机银行。",
+  "partner": "Bank clerk",
+  "zhPartner": "柜员",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hello, what can I do for you today?",
+    "zh": "您好，请问办什么业务？",
+    "py": "Nín hǎo, qǐng wèn bàn shén me yè wù?"
+   },
+   {
+    "who": "you",
+    "en": "I'd like to open a bank card.",
+    "zh": "我想开一张银行卡。",
+    "no": {
+     "en": "I want to open the window.",
+     "zh": "我想打开窗户。",
+     "py": "Wǒ xiǎng dǎ kāi chuāng hu."
+    },
+    "py": "Wǒ xiǎng kāi yì zhāng yín háng kǎ."
+   },
+   {
+    "who": "them",
+    "en": "Please show me your passport.",
+    "zh": "请出示您的护照。",
+    "py": "Qǐng chū shì nín de hù zhào."
+   },
+   {
+    "who": "you",
+    "en": "Here is my passport.",
+    "zh": "这是我的护照。",
+    "no": {
+     "en": "Here is my luggage.",
+     "zh": "这是我的行李。",
+     "py": "Zhè shì wǒ de xíng li."
+    },
+    "py": "Zhè shì wǒ de hù zhào."
+   },
+   {
+    "who": "them",
+    "en": "Is this phone number registered in your own name?",
+    "zh": "这个手机号是您本人的吗？",
+    "py": "Zhè ge shǒu jī hào shì nín běn rén de ma?"
+   },
+   {
+    "who": "you",
+    "en": "Yes, it's my own number.",
+    "zh": "是的，是我本人的号码。",
+    "no": {
+     "en": "Yes, my name is very long.",
+     "zh": "是的，我的名字很长。",
+     "py": "Shì de, wǒ de míng zì hěn cháng."
+    },
+    "py": "Shì de, shì wǒ běn rén de hào mǎ."
+   },
+   {
+    "who": "them",
+    "en": "Okay. Please sign here and set a password.",
+    "zh": "好的，请在这里签字，再设置密码。",
+    "py": "Hǎo de, qǐng zài zhè lǐ qiān zì, zài shè zhì mì mǎ."
+   },
+   {
+    "who": "you",
+    "en": "Can you turn on mobile banking too?",
+    "zh": "能帮我开通手机银行吗？",
+    "no": {
+     "en": "Can you teach me to swim?",
+     "zh": "能教我游泳吗？",
+     "py": "Néng jiào wǒ yóu yǒng ma?"
+    },
+    "py": "Néng bāng wǒ kāi tōng shǒu jī yín háng ma?"
+   }
+  ]
+ },
+ {
+  "id": "zh-train",
+  "lang": "zh",
+  "art": "train",
+  "plus": true,
+  "title": "At the train station",
+  "zhTitle": "高铁站",
+  "goal": "Buy a ticket and find your gate.",
+  "zhGoal": "买票，找到检票口。",
+  "partner": "Ticket clerk",
+  "zhPartner": "售票员",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hello, where are you going?",
+    "zh": "您好，您要去哪里？",
+    "py": "Nín hǎo, nín yào qù nǎ lǐ?"
+   },
+   {
+    "who": "you",
+    "en": "One high-speed ticket to Hangzhou, please.",
+    "zh": "我要一张去杭州的高铁票。",
+    "no": {
+     "en": "I came from the office.",
+     "zh": "我从公司来的。",
+     "py": "Wǒ cóng gōng sī lái de."
+    },
+    "py": "Wǒ yào yì zhāng qù háng zhōu de gāo tiě piào."
+   },
+   {
+    "who": "them",
+    "en": "There's one this afternoon. Is second class okay?",
+    "zh": "下午有票，二等座可以吗？",
+    "py": "Xià wǔ yǒu piào, èr děng zuò kě yǐ ma?"
+   },
+   {
+    "who": "you",
+    "en": "Sure. Is there a window seat?",
+    "zh": "可以，有靠窗的座位吗？",
+    "no": {
+     "en": "Sure. Please close the window.",
+     "zh": "可以，请把窗户关上。",
+     "py": "Kě yǐ, qǐng bǎ chuāng hu guān shàng."
+    },
+    "py": "Kě yǐ, yǒu kào chuāng de zuò wèi ma?"
+   },
+   {
+    "who": "them",
+    "en": "Yes. Please show your passport.",
+    "zh": "有，请出示一下护照。",
+    "py": "Yǒu, qǐng chū shì yí xià hù zhào."
+   },
+   {
+    "who": "you",
+    "en": "Here you are. Which gate is it?",
+    "zh": "给您，请问在哪个检票口？",
+    "no": {
+     "en": "My passport is blue.",
+     "zh": "我的护照是蓝色的。",
+     "py": "Wǒ de hù zhào shì lán sè de."
+    },
+    "py": "Gěi nín, qǐng wèn zài nǎ gè jiǎn piào kǒu?"
+   },
+   {
+    "who": "them",
+    "en": "Gate eight, on your left. Don't be late.",
+    "zh": "八号检票口，在左边，别迟到。",
+    "py": "Bā hào jiǎn piào kǒu, zài zuǒ biān, bié chí dào."
+   },
+   {
+    "who": "you",
+    "en": "Got it, thank you.",
+    "zh": "明白了，谢谢您。",
+    "no": {
+     "en": "I've waited for years.",
+     "zh": "我等了很多年。",
+     "py": "Wǒ děng le hěn duō nián."
+    },
+    "py": "Míng bái le, xiè xiè nín."
+   }
+  ]
+ },
+ {
+  "id": "zh-parcel",
+  "lang": "zh",
+  "art": "parcel",
+  "plus": true,
+  "title": "Parcel station",
+  "zhTitle": "快递驿站",
+  "goal": "Pick up a parcel and deal with a damaged box.",
+  "zhGoal": "取快递，处理破损的包裹。",
+  "partner": "Station staff",
+  "zhPartner": "驿站老板",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hello, picking up or sending?",
+    "zh": "您好，取快递还是寄快递？",
+    "py": "Nín hǎo, qǔ kuài dì hái shì jì kuài dì?"
+   },
+   {
+    "who": "you",
+    "en": "I'm here to pick up a parcel.",
+    "zh": "我来取快递。",
+    "no": {
+     "en": "I'm here to withdraw money.",
+     "zh": "我来取钱。",
+     "py": "Wǒ lái qǔ qián."
+    },
+    "py": "Wǒ lái qǔ kuài dì."
+   },
+   {
+    "who": "them",
+    "en": "Please tell me the pickup code.",
+    "zh": "请说一下取件码。",
+    "py": "Qǐng shuō yí xià qǔ jiàn mǎ."
+   },
+   {
+    "who": "you",
+    "en": "It's in the text message. Let me find it.",
+    "zh": "取件码在短信里，我找一下。",
+    "no": {
+     "en": "I didn't bring my keys.",
+     "zh": "我没带钥匙。",
+     "py": "Wǒ méi dài yào shi."
+    },
+    "py": "Qǔ jiàn mǎ zài duǎn xìn lǐ, wǒ zhǎo yí xià."
+   },
+   {
+    "who": "them",
+    "en": "Found it. Please check the box.",
+    "zh": "找到了，请您检查一下。",
+    "py": "Zhǎo dào le, qǐng nín jiǎn chá yí xià."
+   },
+   {
+    "who": "you",
+    "en": "The box is damaged. I'd like to take a photo.",
+    "zh": "盒子破了，我想拍个照。",
+    "no": {
+     "en": "This photo looks great.",
+     "zh": "这张照片很好看。",
+     "py": "Zhè zhāng zhào piàn hěn hǎo kàn."
+    },
+    "py": "Hé zi pò le, wǒ xiǎng pāi gè zhào."
+   },
+   {
+    "who": "them",
+    "en": "Sure. You can refuse it or contact the seller.",
+    "zh": "可以，您可以拒收，也可以联系卖家。",
+    "py": "Kě yǐ, nín kě yǐ jù shōu, yě kě yǐ lián xì mài jiā."
+   },
+   {
+    "who": "you",
+    "en": "I'll contact the seller first, thanks.",
+    "zh": "我先联系卖家，谢谢。",
+    "no": {
+     "en": "I want to buy two.",
+     "zh": "我想买两个。",
+     "py": "Wǒ xiǎng mǎi liǎng gè."
+    },
+    "py": "Wǒ xiān lián xì mài jiā, xiè xiè."
+   }
+  ]
+ },
+ {
+  "id": "en-morning",
+  "lang": "en",
+  "art": "office",
+  "plus": false,
+  "title": "Morning at the office",
+  "zhTitle": "早上在办公室",
+  "goal": "Chat a little, then get to the meeting.",
+  "zhGoal": "聊两句，然后去开会。",
+  "partner": "Colleague",
+  "zhPartner": "同事",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Good morning! How was your weekend?",
+    "zh": "早上好！周末过得怎么样？"
+   },
+   {
+    "who": "you",
+    "en": "It was great, thanks. How about yours?",
+    "zh": "很好，谢谢。你呢？",
+    "no": {
+     "en": "It will be on Monday.",
+     "zh": "会在周一。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Pretty relaxing. Are you ready for the meeting?",
+    "zh": "挺放松的。会议准备好了吗？"
+   },
+   {
+    "who": "you",
+    "en": "Almost. I just need to print one file.",
+    "zh": "差不多了，我还要打印一个文件。",
+    "no": {
+     "en": "I read it in the newspaper.",
+     "zh": "我在报纸上看到的。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Sure. Which room are we in?",
+    "zh": "好的。我们在哪个会议室？"
+   },
+   {
+    "who": "you",
+    "en": "We're in the big room next to the kitchen.",
+    "zh": "在茶水间旁边的大会议室。",
+    "no": {
+     "en": "The room is very clean.",
+     "zh": "房间很干净。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Great. See you there in a few minutes.",
+    "zh": "好，几分钟后见。"
+   },
+   {
+    "who": "you",
+    "en": "See you there. I'll bring the coffee.",
+    "zh": "到时见，我带咖啡。",
+    "no": {
+     "en": "Sorry, I was very young.",
+     "zh": "抱歉，我那时很小。"
+    }
+   }
+  ]
+ },
+ {
+  "id": "en-late",
+  "lang": "en",
+  "art": "truck",
+  "plus": false,
+  "title": "A late shipment",
+  "zhTitle": "货期延误",
+  "goal": "Calm the customer and give a clear answer.",
+  "zhGoal": "安抚客户，给出明确答复。",
+  "partner": "Customer",
+  "zhPartner": "客户",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hi, my order hasn't arrived yet. What's going on?",
+    "zh": "你好，我的订单还没到，怎么回事？"
+   },
+   {
+    "who": "you",
+    "en": "I'm sorry about that. Let me check the status.",
+    "zh": "很抱歉，我查一下状态。",
+    "no": {
+     "en": "Congratulations on your order.",
+     "zh": "恭喜你下单。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "We really need these parts this week.",
+    "zh": "我们这周真的需要这些零件。"
+   },
+   {
+    "who": "you",
+    "en": "The truck left this morning. It should arrive on Thursday.",
+    "zh": "卡车今早出发了，周四应该能到。",
+    "no": {
+     "en": "Friday is my favorite day.",
+     "zh": "周五是我最喜欢的一天。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Can you send me the tracking number?",
+    "zh": "能把运单号发给我吗？"
+   },
+   {
+    "who": "you",
+    "en": "Sure, I'll email it to you right away.",
+    "zh": "好的，我马上发邮件给你。",
+    "no": {
+     "en": "Sure, the truck is blue.",
+     "zh": "好的，卡车是蓝色的。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Thank you. Please keep me updated.",
+    "zh": "谢谢，有消息请随时告诉我。"
+   },
+   {
+    "who": "you",
+    "en": "Of course. I'll call you if anything changes.",
+    "zh": "当然，有变化我给你打电话。",
+    "no": {
+     "en": "I already changed my shirt.",
+     "zh": "我已经换了衬衫。"
+    }
+   }
+  ]
+ },
+ {
+  "id": "en-quality",
+  "lang": "en",
+  "art": "inspect",
+  "plus": false,
+  "title": "A quality problem",
+  "zhTitle": "质量问题",
+  "goal": "Ask for facts, then offer a fix.",
+  "zhGoal": "先了解情况，再给解决办法。",
+  "partner": "Customer",
+  "zhPartner": "客户",
+  "turns": [
+   {
+    "who": "them",
+    "en": "We found scratches on some of the parts.",
+    "zh": "我们发现有些零件有划痕。"
+   },
+   {
+    "who": "you",
+    "en": "Could you send me some photos, please?",
+    "zh": "能发几张照片给我吗？",
+    "no": {
+     "en": "Could you take my photo, please?",
+     "zh": "能帮我拍张照吗？"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Sure. It looks like a packing problem.",
+    "zh": "好的。看起来是包装的问题。"
+   },
+   {
+    "who": "you",
+    "en": "Thank you. We'll find the root cause today.",
+    "zh": "谢谢，我们今天会找出根本原因。",
+    "no": {
+     "en": "Thank you. I love the color.",
+     "zh": "谢谢，我很喜欢这个颜色。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "What should we do with the bad parts?",
+    "zh": "不良品怎么处理？"
+   },
+   {
+    "who": "you",
+    "en": "Please keep them separate. We'll send replacements.",
+    "zh": "请先分开放，我们会补发。",
+    "no": {
+     "en": "Please mix them all together.",
+     "zh": "请把它们全混在一起。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "When can we get the new parts?",
+    "zh": "新零件什么时候能到？"
+   },
+   {
+    "who": "you",
+    "en": "We can ship them on Wednesday.",
+    "zh": "我们周三可以发货。",
+    "no": {
+     "en": "We went there by ship.",
+     "zh": "我们是坐船去的。"
+    }
+   }
+  ]
+ },
+ {
+  "id": "en-interview",
+  "lang": "en",
+  "art": "interview",
+  "plus": true,
+  "title": "Job interview",
+  "zhTitle": "求职面试",
+  "goal": "Introduce yourself and ask a good question.",
+  "zhGoal": "介绍自己，问一个好问题。",
+  "partner": "Interviewer",
+  "zhPartner": "面试官",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Thanks for coming in. Tell me about yourself.",
+    "zh": "谢谢你来。请介绍一下自己。"
+   },
+   {
+    "who": "you",
+    "en": "I work in purchasing, and I enjoy solving problems.",
+    "zh": "我做采购，喜欢解决问题。",
+    "no": {
+     "en": "You look very tall today.",
+     "zh": "你今天看起来很高。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Why do you want to join our company?",
+    "zh": "你为什么想加入我们公司？"
+   },
+   {
+    "who": "you",
+    "en": "I like your products, and I want to grow with the team.",
+    "zh": "我喜欢你们的产品，也想和团队一起成长。",
+    "no": {
+     "en": "Because the bus stops here.",
+     "zh": "因为公交车停在这里。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Tell me about a problem you solved.",
+    "zh": "说一个你解决过的问题。"
+   },
+   {
+    "who": "you",
+    "en": "A supplier was late, so I quickly found another one.",
+    "zh": "供应商延期，我很快找到了另一家。",
+    "no": {
+     "en": "I have no problem with coffee.",
+     "zh": "我喝咖啡没问题。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Do you have any questions for us?",
+    "zh": "你有什么问题要问我们吗？"
+   },
+   {
+    "who": "you",
+    "en": "Yes. What does a typical day look like?",
+    "zh": "有。平时一天的工作是怎样的？",
+    "no": {
+     "en": "Yes. What is my name?",
+     "zh": "有。我叫什么名字？"
+    }
+   }
+  ]
+ },
+ {
+  "id": "en-hotel",
+  "lang": "en",
+  "art": "hotel",
+  "plus": true,
+  "title": "Hotel check-in",
+  "zhTitle": "酒店入住",
+  "goal": "Check in and ask for what you need.",
+  "zhGoal": "办理入住，提出需要。",
+  "partner": "Receptionist",
+  "zhPartner": "前台",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Good evening. Do you have a reservation?",
+    "zh": "晚上好，请问有预订吗？"
+   },
+   {
+    "who": "you",
+    "en": "Yes, I booked a single room online.",
+    "zh": "有，我在网上订了单人间。",
+    "no": {
+     "en": "Yes, I bought a book online.",
+     "zh": "有，我在网上买了一本书。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "May I see your passport, please?",
+    "zh": "能看一下您的护照吗？"
+   },
+   {
+    "who": "you",
+    "en": "Here you are. Is breakfast included?",
+    "zh": "给您。含早餐吗？",
+    "no": {
+     "en": "No, you may not sit here.",
+     "zh": "不行，你不能坐这里。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Yes, breakfast is on the second floor.",
+    "zh": "含，早餐在二楼。"
+   },
+   {
+    "who": "you",
+    "en": "Great. What's the Wi-Fi password?",
+    "zh": "太好了。无线网密码是多少？",
+    "no": {
+     "en": "Great. I had dinner yesterday.",
+     "zh": "太好了，我昨天吃了晚饭。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "It's on your key card. Anything else?",
+    "zh": "在房卡上。还需要别的吗？"
+   },
+   {
+    "who": "you",
+    "en": "Could I have a late checkout tomorrow?",
+    "zh": "明天可以晚一点退房吗？",
+    "no": {
+     "en": "Could I have a new passport?",
+     "zh": "能给我一本新护照吗？"
+    }
+   }
+  ]
+ },
+ {
+  "id": "en-client",
+  "lang": "en",
+  "art": "call",
+  "plus": true,
+  "title": "Client call",
+  "zhTitle": "客户电话",
+  "goal": "Run a short call and get a decision.",
+  "zhGoal": "开一个简短的电话会，推进决定。",
+  "partner": "Client",
+  "zhPartner": "客户",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hi, can you hear me clearly?",
+    "zh": "你好，听得清吗？"
+   },
+   {
+    "who": "you",
+    "en": "Yes, I can hear you well. Shall we start?",
+    "zh": "听得很清楚，我们开始吧？",
+    "no": {
+     "en": "Yes, I like this music.",
+     "zh": "对，我喜欢这音乐。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Yes. Are we still on time with the project?",
+    "zh": "好。项目进度还正常吗？"
+   },
+   {
+    "who": "you",
+    "en": "We're on track to finish by the end of March.",
+    "zh": "我们会按计划在三月底完成。",
+    "no": {
+     "en": "The train leaves at noon.",
+     "zh": "火车中午出发。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "The budget looks a little high to me.",
+    "zh": "我觉得预算有点高。"
+   },
+   {
+    "who": "you",
+    "en": "I understand. Let me walk you through the details.",
+    "zh": "我理解，我给您过一下细节。",
+    "no": {
+     "en": "Thank you, I'm not very tall.",
+     "zh": "谢谢，我不是很高。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Good. What do you need from our side?",
+    "zh": "好。需要我们这边做什么？"
+   },
+   {
+    "who": "you",
+    "en": "Please confirm the design by next Tuesday.",
+    "zh": "请在下周二前确认设计。",
+    "no": {
+     "en": "I need a new pair of shoes.",
+     "zh": "我需要一双新鞋。"
+    }
+   }
+  ]
+ },
+ {
+  "id": "en-present",
+  "lang": "en",
+  "art": "present",
+  "plus": true,
+  "title": "After your presentation",
+  "zhTitle": "演示后的提问",
+  "goal": "Take questions without losing your calm.",
+  "zhGoal": "从容回答提问。",
+  "partner": "Manager",
+  "zhPartner": "经理",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Thanks for the presentation. I have a question.",
+    "zh": "谢谢你的演示。我有个问题。"
+   },
+   {
+    "who": "you",
+    "en": "Sure, please go ahead.",
+    "zh": "好的，请说。",
+    "no": {
+     "en": "Sure, please go home.",
+     "zh": "好的，请回家。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Where do these numbers come from?",
+    "zh": "这些数字是从哪里来的？"
+   },
+   {
+    "who": "you",
+    "en": "They come from our sales data this year.",
+    "zh": "来自我们今年的销售数据。",
+    "no": {
+     "en": "They come from Shanghai by train.",
+     "zh": "他们坐火车从上海来。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Does that include the online orders?",
+    "zh": "包括线上订单吗？"
+   },
+   {
+    "who": "you",
+    "en": "Not yet. We'll add them in the next version.",
+    "zh": "还没有，下一版会加上。",
+    "no": {
+     "en": "Not yet. I'm still hungry.",
+     "zh": "还没有，我还很饿。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Could you share the slides with us?",
+    "zh": "能把幻灯片发给我们吗？"
+   },
+   {
+    "who": "you",
+    "en": "Of course. I'll send them right after this meeting.",
+    "zh": "当然，会后马上发。",
+    "no": {
+     "en": "Of course. It's very icy outside.",
+     "zh": "当然，外面结冰很滑。"
+    }
+   }
+  ]
+ },
+ {
+  "id": "en-price",
+  "lang": "en",
+  "art": "deal",
+  "plus": true,
+  "title": "Talking about price",
+  "zhTitle": "谈价格",
+  "goal": "Protect your price and still close the deal.",
+  "zhGoal": "守住价格，谈成生意。",
+  "partner": "Buyer",
+  "zhPartner": "买家",
+  "turns": [
+   {
+    "who": "them",
+    "en": "We like the sample, but the price is too high.",
+    "zh": "样品不错，但价格太高了。"
+   },
+   {
+    "who": "you",
+    "en": "I see. What price did you have in mind?",
+    "zh": "明白了。您的目标价是多少？",
+    "no": {
+     "en": "The sample is not for eating.",
+     "zh": "样品不是用来吃的。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "A little lower. Could you give us a discount?",
+    "zh": "再低一点。能打折吗？"
+   },
+   {
+    "who": "you",
+    "en": "We can offer a discount if you order more pieces.",
+    "zh": "如果订得更多，我们可以打折。",
+    "no": {
+     "en": "There are many people in the room.",
+     "zh": "房间里有很多人。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "That's a big order for us.",
+    "zh": "对我们来说这个量有点大。"
+   },
+   {
+    "who": "you",
+    "en": "You could order half now and half next month.",
+    "zh": "您可以现在订一半，下个月再订一半。",
+    "no": {
+     "en": "Half an hour is too long.",
+     "zh": "半个小时太长了。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "That works. Can you send a new quote?",
+    "zh": "可以。能发一份新报价吗？"
+   },
+   {
+    "who": "you",
+    "en": "Yes, I'll send the new quote this afternoon.",
+    "zh": "好，我今天下午发新报价。",
+    "no": {
+     "en": "No, I already had lunch.",
+     "zh": "不，我已经吃过午饭了。"
+    }
+   }
+  ]
+ }
+]

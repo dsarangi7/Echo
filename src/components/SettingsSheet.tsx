@@ -17,13 +17,17 @@ import { useTheme } from "../ui/theme";
 import { setPrefs, usePrefs } from "../ui/prefs";
 import { accurateModelBundled, type VoiceModelChoice } from "../speech/model";
 import { setVoiceModelChoice, voiceModelChoice } from "../speech/stt";
+import { usePlus } from "../plus/store";
+import { useBack } from "../ui/back";
 import { HelpBlock } from "./HelpBlock";
 import { ReminderControl } from "./ReminderControl";
+import { Wardrobe } from "./Wardrobe";
 
 type Props = {
   open: boolean;
   onClose: () => void;
   onShowLanding?: () => void;
+  onPlus?: () => void;
 };
 
 function alertCopy(result: SyncResult | null): { en: string; zh: string } | null {
@@ -38,9 +42,10 @@ function alertCopy(result: SyncResult | null): { en: string; zh: string } | null
  * Web delivery stays on enableDailyReminder / disableDailyReminder.
  * The Android shell stays on armNativeReminder, which asks before it schedules.
  */
-export function SettingsSheet({ open, onClose, onShowLanding }: Props) {
+export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
   const reminder = useReminderSettings();
   const { theme, setTheme } = useTheme();
+  const plus = usePlus();
   const prefs = usePrefs();
   const [voice, setVoice] = useState<VoiceModelChoice>(() => voiceModelChoice());
   const pickVoice = (next: VoiceModelChoice) => {
@@ -48,8 +53,7 @@ export function SettingsSheet({ open, onClose, onShowLanding }: Props) {
     setVoiceModelChoice(next);
   };
   const panelRef = useRef<HTMLElement>(null);
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useBack(open, onClose);
   const [native, setNative] = useState(() => isAndroidShell());
   const [problem, setProblem] = useState<SyncResult | null>(null);
   const [webProblem, setWebProblem] = useState<"denied" | "unavailable" | null>(null);
@@ -71,14 +75,7 @@ export function SettingsSheet({ open, onClose, onShowLanding }: Props) {
     if (!open) return;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     panelRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onCloseRef.current();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      previous?.focus();
-    };
+    return () => previous?.focus();
   }, [open]);
 
   async function apply(next: { enabled: boolean; time: string }) {
@@ -143,6 +140,17 @@ export function SettingsSheet({ open, onClose, onShowLanding }: Props) {
             <small>关闭</small>
           </button>
         </div>
+        {onPlus ? (
+          <button type="button" className={plus.active ? "plus-banner is-on" : "plus-banner"} id="settings-plus" onClick={onPlus}>
+            <span className="plus-seal" aria-hidden="true">
+              全
+            </span>
+            <span>
+              <b>Echo Plus{plus.active ? " is on" : ""}</b>
+              <small>{plus.active ? "已开通 · 管理或恢复购买" : "More study content, no puzzle limits. 更多学习内容，不限题数。"}</small>
+            </span>
+          </button>
+        ) : null}
         <ReminderControl enabled={native ? on : reminder.enabled} time={time} note={note} onChange={(next) => void apply(next)} />
         {on ? (
           <p className="reminder-alert is-on" id="reminder-android-note" role="status">
@@ -202,6 +210,7 @@ export function SettingsSheet({ open, onClose, onShowLanding }: Props) {
           on={prefs.feedback}
           onChange={(feedback) => setPrefs({ feedback })}
         />
+        <Wardrobe onPlus={onPlus} />
         {accurateModelBundled() ? (
           <section className="theme-block" id="voice-model" aria-labelledby="voice-model-label">
             <p className="theme-label" id="voice-model-label">

@@ -4,10 +4,10 @@ Handover notes for any coding agent working on this repo. Read this first, then 
 
 ## What the app is
 
-课猫 Echo is a free speaking-practice app for **English and Chinese**, built for people living and working in China (office/factory English; Chinese for work documents, Didi, Meituan, shopping, tea house, supermarket). One sentence card at a time: **Hear it** plays a recorded clip, **Say it** records the learner and marks matched words (English) or pinyin syllables (Chinese). Scoring is a count of matches, never an accent percentage. A **Translate** tab translates EN↔中文.
+课猫 Echo is a free speaking-practice app for **English and Chinese**, built for people living and working in China (office/factory English; Chinese for work documents, Didi, Meituan, shopping, tea house, supermarket). One sentence card at a time: **Hear it** plays a recorded clip, **Say it** records the learner and marks matched words (English) or pinyin syllables (Chinese). Scoring is a count of matches, never an accent percentage. A **Translate** tab translates EN↔中文. **Puzzles** and **Coach** (1.2.0) turn the same lines into puzzles, a daily warm-up, role-plays and study courses. **Echo Plus** is an optional Google Play purchase.
 
 - Owner's goal: a polished **Google Play** app (closed testing first), and later Chinese Android stores.
-- Package `com.ayk.echo`. Current version **1.1.0 / versionCode 8**.
+- Package `com.ayk.echo`. Current version **1.2.0 / versionCode 9**.
 - Live web: GitHub Pages `https://dsarangi7.github.io/Echo/` (base `/Echo/`, deploys from `main` only) and Vercel `https://echo-psi-ashen.vercel.app` (base `/`; previews per branch).
 
 ## Stack
@@ -15,8 +15,9 @@ Handover notes for any coding agent working on this repo. Read this first, then 
 - React 19 + TypeScript + Vite 7, framer-motion for animation.
 - Speech recognition: **Whisper in the browser** via `@xenova/transformers` (ONNX, WASM, 1 thread). No cloud APIs, no keys. Weights are vendored under `public/models/Xenova/`.
 - Hear it: pre-generated Piper MP3s in `public/audio/{en,zh}/NNN.mp3` (`scripts/generate-audio.py`).
-- Android: Capacitor 8 shell in `android/` (local notifications, haptics).
-- Tests: Vitest (`tests/`), ~189 tests. PWA via vite-plugin-pwa (web only, not in the Capacitor build).
+- Role-play, course and coach clips: `public/audio/coach/{en,zh}/<fnv1a of the text>.mp3` (`scripts/generate-coach-audio.py`).
+- Android: Capacitor 8 shell in `android/` (local notifications, haptics, app/Back button, Google Play Billing through `@capgo/native-purchases`).
+- Tests: Vitest (`tests/`), ~240 tests. PWA via vite-plugin-pwa (web only, not in the Capacitor build).
 
 ## Commands
 
@@ -28,7 +29,8 @@ npm run build          # web build (Whisper tiny only)
 CAPACITOR=1 npm run build && npx cap sync android   # app build (tiny + base)
 npm run android:bundle # signed AAB — needs Android SDK + the owner's `echo` keystore (owner's machine only)
 npm run fonts          # re-subset Chinese serif font after editing sentence text
-npm run pinyin         # regenerate `py` pinyin in pack-zh.json after editing sentences
+npm run pinyin         # regenerate `py` pinyin and the Chinese word tiles after editing sentences
+node scripts/play-screenshots.cjs   # retake the eight Play phone screenshots (steps in the file)
 node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (uses Playwright)
 ```
 
@@ -40,16 +42,42 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 | Practice screen | `src/components/PracticePanel.tsx`, `FlashCard.tsx`, `TargetSentence.tsx`, `PackPicker.tsx` |
 | Practice state / Say it flow | `src/practice/usePractice.ts` |
 | Scoring | `src/practice/score.ts`, `src/practice/zhSound.ts`, `src/data/t2s.json` |
-| Speech model | `src/speech/model.ts`, `stt.ts`, `whisper.worker.ts`, `whisper-prompt.ts` |
+| Puzzles | `src/puzzles/` (`puzzles.ts` makes the six kinds, `store.ts` rating + daily limits, `daily.ts` daily puzzle), `src/components/PuzzlePanel.tsx`, `src/components/play/PuzzleCard.tsx`, `PuzzlePlay.tsx` |
+| Coach | `src/coach/` (`plan.ts` builds a run, `memory.ts` when a line is due, `tips.ts`, `useVoiceTurn.ts` hear/say for any line), `src/components/CoachPanel.tsx`, `src/components/play/CoachRun.tsx` |
+| Echo Plus | `src/plus/plans.ts` (product ids, what is free), `src/plus/store.ts` (Google Play), `src/components/PlusSheet.tsx`, `docs/echo-plus.md` |
+| Seals, wardrobe, Back button | `src/ui/seals.ts`, `src/ui/wardrobe.ts`, `src/ui/back.ts` |
+| Motion pieces | `src/motion/` (ink burst, rolling number, incense timer, tone curve, scene art) |
+| Speech model | `src/speech/model.ts`, `stt.ts`, `said-all.ts`, `whisper.worker.ts`, `whisper-prompt.ts` |
 | Cat character | `src/components/CatFigure.tsx` (drawing + moods), `CatMascot.tsx` (landing), `src/ui/season.ts` |
 | Stamp / sound / haptics | `src/components/SealStamp.tsx`, `src/ui/feedback.ts` |
 | Settings & prefs | `src/components/SettingsSheet.tsx`, `src/ui/prefs.ts`, `src/ui/theme.ts` |
-| Styles | `src/index.css` (base, older), `src/design.css` (1.1.0 design layer, loaded last), `src/fonts.css` (generated) |
-| Sentence data | `src/data/pack-en.json`, `pack-zh.json` (`zh`, `py`, `en`, `set`, `zhSet`), `intro.json` |
+| Styles | `src/index.css` (base, older), `src/design.css` (1.1.0 design layer), `src/play.css` (1.2.0 screens, loaded last), `src/fonts.css` (generated) |
+| Sentence data | `src/data/pack-en.json`, `pack-zh.json` (`zh`, `py`, `en`, `set`, `zhSet`), `intro.json`, `coach-scenes.json`, `coach-courses.json`, `twin-sounds.json`, `zh-words.json` (word tiles, generated) |
 | Android | `android/`, `capacitor.config.ts`, `docs/android.md` |
-| Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.1.0.md`, `docs/play-store/` |
+| Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.2.0.md`, `docs/echo-plus.md`, `docs/play-store/` |
 
-## Change log of this work (branch `claude/laughing-goldberg-u65ul2`, not yet merged to `main`)
+## 1.2.0 — puzzles, coach, Echo Plus (branch `claude/laughing-goldberg-u65ul2`)
+
+**What was added**
+- Tabs: Practice, Translate, Puzzles, Coach.
+- Puzzles: order, ear, gap, tone (中文 only), twin, reply. Everything is made from the app's own lines and clips, so a new sentence joins by itself. "order" has two decoy tiles in hard mode. Ratings are Elo-style, 400–2400, start 800.
+- Daily puzzle: seeded by language + Shanghai day, so everyone gets the same one and no server is needed.
+- Coach: warm-up (5 lines), 16 role-plays, 10 courses, tips that name the missed word.
+- 15 seals, cat wardrobe, Android Back button, motion in every new screen (all of it off under reduced motion).
+- Echo Plus: ids `echo_plus` (base plans `monthly`, `yearly`) and `echo_plus_lifetime`. The owner still has to create them. Limits and steps are in `docs/echo-plus.md`.
+
+**Faults found in 1.1.0 and fixed here**
+- Pinyin tone marks sat on the wrong letter. The Fraunces subset claimed loose combining accents, so Chromium split ā into a + accent. `scripts/build-pinyin-font.py` makes the missing letters and `build-fonts.mjs` writes `unicode-range` without the loose accents. Do not add them back.
+- Half a line could be marked Clear, because Whisper finished the sentence from its hint. `src/speech/said-all.ts` runs a second pass without the hint when a recording is too short for its line. Taking the hint away altogether was measured and is worse: in noise, Whisper tiny dropped from 83% to 50% of Chinese syllables. Scrambling the hint is worse too.
+- The landing Start button stretched to fill the screen.
+
+**Rules for this part**
+- Everything that was free in 1.1.0 stays free. `PLUS_TABLE` must match the real limits (`tests/plus.test.ts`).
+- Never write a price in the app, and never unlock Plus on anything but Google Play's answer. `VITE_ECHO_PLUS_PREVIEW=1` is for the owner's private look only.
+- Puzzles and coach are our own design. Do not use another product's name, art or look.
+- Voices for new clips: `en_US-kristin`, `en_US-norman` (public domain), `zh_CN-chaowen` (CC0). The older 240 practice clips, the intro and the encouragement use `en_US-lessac-medium` (research licence) and `zh_CN-huayan-medium` (licence unknown). See open item 1.
+
+## Change log of 1.1.0 (merged to `main`)
 
 ### Commit 1 — "Redesign 1.1.0" (`116a887`)
 
@@ -77,7 +105,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 **Android / Play**
 - New adaptive launcher icon (cat in red seal) incl. monochrome (themed icons), round icon, splash (paper), Android 12 splash attributes, notification color → seal red.
 - Web icons, favicon, Play hi-res icon, feature graphic, phone screenshots (1080×2160) regenerated.
-- versionCode 8 / versionName 1.1.0. `docs/closed-testing-1.1.0.md`: build steps, release notes (EN/中文), tester checklist. New personal Play accounts need **12 testers opted in for 14 consecutive days** before production.
+- versionCode 8 / versionName 1.1.0. `docs/closed-testing-1.2.0.md` (was 1.1.0): build steps, release notes (EN/中文), tester checklist. New personal Play accounts need **12 testers opted in for 14 consecutive days** before production.
 
 ### Commit 2 — "Hide Word decks" (`fa59ea2`)
 - Top tabs are now **Practice first, Translate second**. Word decks are hidden with `SHOW_WORD_DECKS = false` in `src/App.tsx` (code kept; flip to `true` to restore). A saved "words" mode falls back to Practice.
@@ -100,13 +128,16 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 - Android notification channel is `echo-practice-v2`; Android can't change a channel's sound after creation — use a new channel id if you change it.
 - Never use `USE_EXACT_ALARM` (Play rejects it for this kind of app); the reminder uses `SCHEDULE_EXACT_ALARM`.
 - Signing keystore and passwords are **not** in the repo; release builds happen on the owner's machine.
+- After editing role-plays or courses, run `scripts/generate-coach-audio.py` too. `tests/coach.test.ts` fails if a clip is missing.
+- Every screen that opens over the tabs must call `useBack` (`src/ui/back.ts`), or Android Back will skip it.
 - Commit/branch: work on a feature branch; `main` deploys GitHub Pages.
 
 ## Open items / next ideas
 
-1. Merge `claude/laughing-goldberg-u65ul2` → `main`, build the signed AAB, start the Play closed test.
+1. **Voice licences before charging money.** Re-record the 240 practice clips, the intro and the encouragement with the clean voices above, or confirm the licences of the two old ones.
+   Then merge `claude/laughing-goldberg-u65ul2` → `main`, build the signed AAB, start the Play closed test, and create the Echo Plus products (`docs/echo-plus.md`).
 2. Measure Say it speed on real (older) phones; if Whisper base is often >8 s, make Fast the default.
 3. Real-voice accuracy check (benchmarks used the app's own TTS clips).
-4. Content: more daily-life China packs (hospital 挂号, renting/押金, delivery locker 取件码, bank card, 12306 trains, phone top-up).
+4. Content: more role-plays and courses. Hospital, renting, bank, trains, parcels and home repairs exist since 1.2.0.
 5. Domestic Android stores (Huawei, Xiaomi, OPPO, vivo, 应用宝) need APP备案 and usually 软著.
 6. Ideas not yet built: home-screen widget, share-a-card image with QR for WeChat, Rive/Lottie cat animations by an illustrator.

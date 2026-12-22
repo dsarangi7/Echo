@@ -1,4 +1,6 @@
 import type { Lang } from "../practice/types";
+import { loadSoundOf } from "../practice/zhSound";
+import { hasEnding, needsSecondPass } from "./said-all";
 import {
   DOWNLOAD_LABEL,
   MODEL_LOAD_ERROR,
@@ -205,7 +207,19 @@ export function ensureModel(): Promise<void> {
   return ready;
 }
 
-export function transcribe(audio: Float32Array, lang: Lang, initialPrompt = ""): Promise<string> {
+/**
+ * `line` is what the learner is trying to say, if it is known. Whisper gets it as a
+ * hint, and an ending that only the hint can explain is not believed (said-all.ts).
+ */
+export async function transcribe(audio: Float32Array, lang: Lang, line = ""): Promise<string> {
+  const hinted = await listen(audio, lang, line);
+  if (line && lang === "zh") await loadSoundOf();
+  if (!needsSecondPass(audio, lang, line, hinted)) return hinted;
+  const plain = await listen(audio, lang, "");
+  return hasEnding(lang, line, plain) ? hinted : plain;
+}
+
+function listen(audio: Float32Array, lang: Lang, initialPrompt: string): Promise<string> {
   return ensureModel().then(
     () =>
       new Promise((resolve, reject) => {

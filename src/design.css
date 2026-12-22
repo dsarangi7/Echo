@@ -415,7 +415,7 @@ html[data-theme="light"] .landing .stage-light { background: radial-gradient(cir
 .nameplate strong { font-family: var(--font-display); font-weight: 640; }
 .nameplate span { color: var(--seal); }
 
-.landing-start { min-height: 72px; }
+.landing-start { min-height: 72px; max-height: 92px; }
 
 /* ---------- Packs ---------- */
 

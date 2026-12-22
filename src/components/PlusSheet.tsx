@@ -1,0 +1,160 @@
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { PLAN_COPY, PLUS_LIFETIME, PLUS_TABLE, type PlanId } from "../plus/plans";
+import { buyPlus, managePlus, refreshPlus, restorePlus, usePlus, type PlusState } from "../plus/store";
+import { useBack } from "../ui/back";
+import { CatFigure } from "./CatFigure";
+
+const NOTE: Record<Exclude<PlusState["note"], "">, { en: string; zh: string }> = {
+  thanks: { en: "Thank you! Echo Plus is on.", zh: "谢谢支持！Echo Plus 已开通。" },
+  pending: { en: "Google Play is still taking the payment. Plus turns on when it clears.", zh: "Google Play 正在处理付款，到账后自动开通。" },
+  failed: { en: "Google Play could not finish that. You can try again.", zh: "Google Play 没有完成操作，可以再试一次。" },
+  restored: { en: "Found your purchase. Echo Plus is on.", zh: "已找到购买记录，Echo Plus 已开通。" },
+  nothing: { en: "No Echo Plus purchase on this Google account.", zh: "这个 Google 账号没有 Echo Plus 购买记录。" },
+};
+
+/** The paper scroll that sells Echo Plus. Prices always come from Google Play. */
+export function PlusSheet({ onClose }: { onClose: () => void }) {
+  const calm = Boolean(useReducedMotion());
+  const plus = usePlus();
+  const [pick, setPick] = useState<PlanId | null>(null);
+  const panel = useRef<HTMLElement>(null);
+  useBack(true, onClose);
+
+  useEffect(() => {
+    const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    panel.current?.focus({ preventScroll: true });
+    void refreshPlus();
+    return () => before?.focus({ preventScroll: true });
+  }, []);
+
+  const offer = plus.offers.find((o) => o.plan === pick) ?? plus.offers[0] ?? null;
+  const bought = plus.active && !plus.preview;
+
+  return (
+    <motion.div className="plus-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onMouseDown={onClose}>
+      <section className="scroll" id="plus-sheet" role="dialog" aria-modal="true" aria-labelledby="plus-title" tabIndex={-1} ref={panel} onMouseDown={(event) => event.stopPropagation()}>
+        <span className="rod" aria-hidden="true" />
+        <motion.div className="scroll-paper" initial={calm ? false : { height: 0 }} animate={{ height: "auto" }} transition={{ type: "spring", stiffness: 110, damping: 20 }}>
+          <div className="scroll-in">
+            <button type="button" className="play-close scroll-close" id="plus-close" onClick={onClose} aria-label="Close. 关闭">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
+            </button>
+            <div className="scroll-head">
+              <CatFigure variant="peek" mood={bought ? "happy" : "idle"} season="scholar" />
+              <h2 id="plus-title">
+                Echo Plus <small>{plus.active ? "已开通" : "整套学习"}</small>
+              </h2>
+              <p>
+                Practice stays free. Plus adds the study content. <small>练习照样免费，Plus 多了整套学习内容。</small>
+              </p>
+            </div>
+
+            <table className="plus-table">
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="sr-only">Feature 功能</span>
+                  </th>
+                  <th scope="col">
+                    Free <small>免费</small>
+                  </th>
+                  <th scope="col">Plus</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PLUS_TABLE.map((row) => (
+                  <tr key={row.en}>
+                    <th scope="row">
+                      {row.en} <small>{row.zh}</small>
+                    </th>
+                    <td>{row.free}</td>
+                    <td className="is-plus">{row.plus}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {plus.note ? (
+              <p className="plus-note" id="plus-note" role="status">
+                <b>{NOTE[plus.note].en}</b> <small>{NOTE[plus.note].zh}</small>
+              </p>
+            ) : null}
+
+            {plus.preview ? (
+              <p className="plus-note" id="plus-preview" role="status">
+                <b>Preview build. Everything is unlocked and nothing was bought.</b> <small>预览版：内容已全部打开，没有产生购买。</small>
+              </p>
+            ) : bought ? (
+              <div className="play-acts">
+                {plus.product !== PLUS_LIFETIME ? (
+                  <button type="button" className="act ghost" id="plus-manage" onClick={() => void managePlus()}>
+                    <b>Manage or cancel</b>
+                    <small>管理或取消订阅</small>
+                  </button>
+                ) : null}
+                <button type="button" className="act primary" onClick={onClose}>
+                  <b>Keep learning</b>
+                  <small>继续学习</small>
+                </button>
+              </div>
+            ) : plus.status === "ready" && offer ? (
+              <>
+                <div className="plans" role="radiogroup" aria-label="Plans. 方案">
+                  {plus.offers.map((o) => (
+                    <button key={o.plan} type="button" role="radio" aria-checked={o.plan === offer.plan} data-plan={o.plan} className={o.plan === offer.plan ? "plan on" : "plan"} onClick={() => setPick(o.plan)}>
+                      <b>
+                        {PLAN_COPY[o.plan].en} <small>{PLAN_COPY[o.plan].zh}</small>
+                      </b>
+                      <strong>{o.price}</strong>
+                      <span>
+                        {PLAN_COPY[o.plan].per} <small>{PLAN_COPY[o.plan].perZh}</small>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <button type="button" className="act primary plus-buy" id="plus-buy" disabled={plus.busy} onClick={() => void buyPlus(offer)}>
+                  <b>{plus.busy ? "Opening Google Play…" : `Get Plus for ${offer.price}`}</b>
+                  <small>{plus.busy ? "正在打开 Google Play" : `用 Google Play 付款 · ${PLAN_COPY[offer.plan].zh}`}</small>
+                </button>
+                <p className="fine">
+                  Google Play takes the payment. {offer.plan === "lifetime" ? "You pay once." : "It renews until you cancel in Google Play → Subscriptions."}{" "}
+                  <small>由 Google Play 收款。{offer.plan === "lifetime" ? "只付一次。" : "会自动续订，可在 Google Play → 订阅 中取消。"}</small>
+                </p>
+              </>
+            ) : (
+              <p className="plus-note" id="plus-status" role="status">
+                {plus.status === "loading" ? (
+                  <>
+                    <b>Asking Google Play…</b> <small>正在连接 Google Play</small>
+                  </>
+                ) : plus.status === "offline" ? (
+                  <>
+                    <b>Google Play did not answer. Check the network and open this page again.</b> <small>连接不上 Google Play，请检查网络后重新打开。</small>
+                  </>
+                ) : plus.status === "closed" ? (
+                  <>
+                    <b>Echo Plus is not on sale yet. Everything free stays open.</b> <small>Echo Plus 还没有开售，免费内容照常使用。</small>
+                  </>
+                ) : (
+                  <>
+                    <b>Echo Plus is sold in the Android app, not on the website.</b> <small>Echo Plus 在安卓应用里购买，网站不收款。</small>
+                  </>
+                )}
+              </p>
+            )}
+
+            {plus.status !== "web" && !bought && !plus.preview ? (
+              <button type="button" className="quiet-link" id="plus-restore" disabled={plus.busy} onClick={() => void restorePlus()}>
+                Restore a purchase <small>恢复购买</small>
+              </button>
+            ) : null}
+          </div>
+        </motion.div>
+        <span className="rod" aria-hidden="true" />
+      </section>
+    </motion.div>
+  );
+}

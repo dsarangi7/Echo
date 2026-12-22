@@ -1,17 +1,24 @@
 import { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { CoachPanel } from "./components/CoachPanel";
 import { Landing } from "./components/Landing";
 import { ModeNav, type EchoMode } from "./components/ModeNav";
 import { ModelInterstitial } from "./components/ModelInterstitial";
+import { PlusSheet } from "./components/PlusSheet";
 import { PracticePanel } from "./components/PracticePanel";
+import { PuzzlePanel } from "./components/PuzzlePanel";
+import { SealToast } from "./components/SealToast";
 import { SettingsSheet } from "./components/SettingsSheet";
 import { TranslatePanel } from "./components/TranslatePanel";
 import { syncNativeReminders } from "./native/syncReminders";
+import { refreshPlus, usePlus } from "./plus/store";
 import { startReminderRuntime } from "./practice/reminder-runtime";
 import { practiceLocalStorage } from "./practice/streak";
 import { usePractice } from "./practice/usePractice";
 import { introLine, introReading } from "./speech/intro";
 import { wordDecksFor } from "./practice/words";
 import { useTranslate } from "./translate/useTranslate";
+import { startBackButton } from "./ui/back";
 import { clearLandingDismissed, readAppMode, readLandingDismissed, writeAppMode, writeLandingDismissed } from "./ui/landing";
 
 const SHOW_WORD_DECKS = false;
@@ -21,18 +28,27 @@ export function App() {
   const translate = useTranslate();
   const { lang, setLanguage } = practice;
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [plusOpen, setPlusOpen] = useState(false);
+  const plus = usePlus();
   const [showLanding, setShowLanding] = useState(() => !readLandingDismissed(practiceLocalStorage()));
   const [mode, setMode] = useState<EchoMode>(() => readAppMode(practiceLocalStorage()));
   const [deckPick, setDeckPick] = useState<string | null>(null);
-  // Word decks are hidden for now: Practice first, Translate second.
+  // Word decks are hidden for now. Tabs: Practice, Translate, Puzzles, Coach.
   const decks = SHOW_WORD_DECKS ? wordDecksFor(lang) : [];
   const activeDeck = decks.find((deck) => deck.id === deckPick) ?? decks[0] ?? null;
   const shownMode: EchoMode = mode === "words" && decks.length === 0 ? "practice" : mode;
+  const practicing = shownMode === "practice" || shownMode === "words";
 
   useEffect(() => startReminderRuntime(), []);
 
   useEffect(() => {
     void syncNativeReminders();
+  }, []);
+
+  useEffect(() => startBackButton(), []);
+
+  useEffect(() => {
+    void refreshPlus();
   }, []);
 
   const greeting = introReading(lang);
@@ -161,10 +177,10 @@ export function App() {
       />
 
       <div className="stage">
-        <div hidden={shownMode === "translate"}>
+        <div hidden={!practicing}>
           <PracticePanel
             {...practice}
-            active={shownMode !== "translate" && !showLanding}
+            active={practicing && !showLanding}
             wordDeck={shownMode === "words"}
             deckId={shownMode === "words" ? (activeDeck?.id ?? null) : null}
           />
@@ -187,8 +203,10 @@ export function App() {
             onCopy={translate.onCopy}
           />
         </div>
+        {shownMode === "puzzles" ? <PuzzlePanel key={lang} lang={lang} plus={plus.active} onPlus={() => setPlusOpen(true)} /> : null}
+        {shownMode === "coach" ? <CoachPanel key={lang} lang={lang} set={practice.item.set} plus={plus.active} onPlus={() => setPlusOpen(true)} /> : null}
       </div>
-      <section className="notices" aria-label="Notices. 提示">
+      <section className="notices" aria-label="Notices. 提示" hidden={!practicing && shownMode !== "translate"}>
         {practice.kicker === "Note" && practice.heard ? (
           <p className="notice-line" id="notice-heard" role="status">
             {practice.heard}
@@ -215,7 +233,9 @@ export function App() {
         </p>
         <p id="err">{practice.error}</p>
       </section>
-      <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} onShowLanding={replayLanding} />
+      <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} onShowLanding={replayLanding} onPlus={() => setPlusOpen(true)} />
+      <AnimatePresence>{plusOpen ? <PlusSheet onClose={() => setPlusOpen(false)} /> : null}</AnimatePresence>
+      <SealToast />
     </div>
     </>
   );

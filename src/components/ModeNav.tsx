@@ -1,6 +1,7 @@
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-export type EchoMode = "practice" | "translate" | "words";
+export type EchoMode = "practice" | "translate" | "puzzles" | "coach" | "words";
 
 export type ModeDeck = {
   id: string;
@@ -22,6 +23,8 @@ export function ModeNav({ mode, onChange, decks = [], deckId = null, onPickDeck 
   const deckRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const showDecks = decks.length > 0;
+  const calm = Boolean(useReducedMotion());
+  const pill = (on: boolean) => (on ? <motion.i className="mode-pill" layoutId={calm ? undefined : "mode-pill"} transition={{ type: "spring", stiffness: 480, damping: 36 }} aria-hidden="true" /> : null);
 
   useEffect(() => {
     if (!open) return;
@@ -65,6 +68,7 @@ export function ModeNav({ mode, onChange, decks = [], deckId = null, onPickDeck 
           aria-pressed={mode === "practice"}
           onClick={() => pickMode("practice")}
         >
+          {pill(mode === "practice")}
           <span>Practice</span>
           <small>练习</small>
         </button>
@@ -75,8 +79,31 @@ export function ModeNav({ mode, onChange, decks = [], deckId = null, onPickDeck 
           aria-pressed={mode === "translate"}
           onClick={() => pickMode("translate")}
         >
+          {pill(mode === "translate")}
           <span>Translate</span>
           <small>翻译</small>
+        </button>
+        <button
+          type="button"
+          id="mode-puzzles"
+          className={mode === "puzzles" ? "on" : undefined}
+          aria-pressed={mode === "puzzles"}
+          onClick={() => pickMode("puzzles")}
+        >
+          {pill(mode === "puzzles")}
+          <span>Puzzles</span>
+          <small>解题</small>
+        </button>
+        <button
+          type="button"
+          id="mode-coach"
+          className={mode === "coach" ? "on" : undefined}
+          aria-pressed={mode === "coach"}
+          onClick={() => pickMode("coach")}
+        >
+          {pill(mode === "coach")}
+          <span>Coach</span>
+          <small>教练</small>
         </button>
         {showDecks ? (
           <div className="mode-deck" ref={deckRef}>
@@ -91,6 +118,7 @@ export function ModeNav({ mode, onChange, decks = [], deckId = null, onPickDeck 
               aria-controls="word-deck-menu"
               onClick={() => setOpen((value) => !value)}
             >
+              {pill(mode === "words")}
               <span>
                 Word decks
                 <i className={open ? "mode-caret is-open" : "mode-caret"} aria-hidden="true" />

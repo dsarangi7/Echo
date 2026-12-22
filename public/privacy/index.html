@@ -57,7 +57,7 @@
     <header>
       <p class="kicker">课猫 Echo · com.ayk.echo</p>
       <h1>Privacy policy</h1>
-      <p class="kicker">隐私政策 · Last updated 18 November 2026</p>
+      <p class="kicker">隐私政策 · Last updated 22 December 2026</p>
       <nav>
         <a href="#en">English</a>
         <a href="#zh">中文</a>
@@ -89,6 +89,10 @@
           <li><code>echo-practice-reminder</code> — whether the reminder is on, and the clock time you picked (<code>HH:MM</code> on the device).</li>
           <li><code>echo-office-words</code> — Office words review progress.</li>
           <li><code>echo-color-theme</code>, <code>echo-landing-dismissed</code>, <code>echo-app-mode</code>, <code>echo-match-tip</code>, <code>echo-whisper-interstitial</code> — appearance and one-time notices.</li>
+          <li><code>echo-prefs</code>, <code>echo-voice-model</code>, <code>echo-slow-hint-seen</code>, <code>echo-outfit</code> — sound, tone-color and voice-model settings, and what the cat wears.</li>
+          <li><code>echo-puzzles</code> — puzzle rating, the days you solved the daily puzzle, and today’s puzzle count.</li>
+          <li><code>echo-line-memory</code>, <code>echo-coach</code>, <code>echo-seals-seen</code> — which practice lines are due again, finished role-plays, courses and warm-ups, and the seals already shown.</li>
+          <li><code>echo-plus</code> — Android only: which Echo Plus product Google Play last said you own, and when.</li>
           <li><code>echo-reminder-test-fired</code> — whether the one-minute test notification already ran.</li>
           <li><code>echo-session-tally</code> in session storage — Clear / Partial / mic-unsure counts for the open visit. It is dropped when the tab or process closes.</li>
           <li>IndexedDB database <code>echo-practice-sync</code> — a local copy of the streak and reminder so the website service worker can show a reminder. The Android app does not ship that service worker.</li>
@@ -104,7 +108,7 @@
         <h2>Microphone</h2>
         <p>
           Say it, and Speak on the Translate screen, use the microphone only after you tap the button.
-          The recording is turned into text on this device with Whisper tiny (the weights ship with the app;
+          The recording is turned into text on this device with Whisper (the weights ship with the app;
           remote model hosts are disabled). The samples stay in memory for that transcription. The app does
           not save them as an audio file and does not send them to the developer or to a speech API.
           Hear it plays included recordings or the device voice. It does not use the microphone.
@@ -133,6 +137,16 @@
         </p>
         <p>A spoken Translate line is transcribed on this device first. Only the resulting text is sent. The audio is not.</p>
 
+        <h2>Echo Plus and payments</h2>
+        <p>
+          Echo Plus is an optional purchase in the Android app. Google Play takes the payment and keeps the
+          order record under Google’s own privacy policy. The app asks Google Play which Echo Plus product
+          your Google account owns, so it can unlock it, and saves that answer on the device. The developer
+          does not see your card, and the app does not send your purchase to a developer server. In Play
+          Console, Google shows the developer order information such as the product, price, country and order
+          number. The website does not sell anything.
+        </p>
+
         <h2>Notifications</h2>
         <p>
           The daily reminder and the Monday streak summary are scheduled on the device. Nothing is sent to a
@@ -156,7 +170,8 @@
             <tr><td>Exact alarms (<code>SCHEDULE_EXACT_ALARM</code>)</td><td>Ring at the minute you picked. Android 12+ asks you under Alarms &amp; reminders. <code>USE_EXACT_ALARM</code> is not used.</td></tr>
             <tr><td>Receive boot completed</td><td>Restore a reminder you already turned on after the phone restarts.</td></tr>
             <tr><td>Wake lock</td><td>Let that scheduled reminder fire while the phone is idle.</td></tr>
-            <tr><td>Vibrate</td><td>The reminder channel may vibrate.</td></tr>
+            <tr><td>Vibrate</td><td>The reminder channel may vibrate, and seals and taps give a short buzz (Settings can turn that off).</td></tr>
+            <tr><td>Google Play billing (<code>com.android.vending.BILLING</code>)</td><td>Buy and check Echo Plus.</td></tr>
           </tbody>
         </table>
 
@@ -176,7 +191,7 @@
         </p>
 
         <h2>Changes</h2>
-        <p>If this policy changes, the page and the “Last updated” date will change. The current date is 18 November 2026.</p>
+        <p>If this policy changes, the page and the “Last updated” date will change. The current date is 22 December 2026.</p>
       </article>
 
       <article lang="zh-CN" id="zh">
@@ -203,6 +218,10 @@
           <li><code>echo-practice-reminder</code> — 提醒是否打开，以及你选的设备本地时间（<code>HH:MM</code>）。</li>
           <li><code>echo-office-words</code> — 办公词汇的复习进度。</li>
           <li><code>echo-color-theme</code>、<code>echo-landing-dismissed</code>、<code>echo-app-mode</code>、<code>echo-match-tip</code>、<code>echo-whisper-interstitial</code> — 外观和一次性提示。</li>
+          <li><code>echo-prefs</code>、<code>echo-voice-model</code>、<code>echo-slow-hint-seen</code>、<code>echo-outfit</code> — 声音、声调颜色、语音模型的设置，以及课猫的装扮。</li>
+          <li><code>echo-puzzles</code> — 解题等级分、完成每日一题的日期，以及今天的题数。</li>
+          <li><code>echo-line-memory</code>、<code>echo-coach</code>、<code>echo-seals-seen</code> — 哪些练习句该复习，完成的情景对话、课程和热身，以及已经显示过的印章。</li>
+          <li><code>echo-plus</code> — 仅 Android：Google Play 上次告诉应用你拥有哪个 Echo Plus 产品，以及时间。</li>
           <li><code>echo-reminder-test-fired</code> — 一分钟后的测试通知是否已经响过。</li>
           <li>会话存储 <code>echo-session-tally</code> — 这一次打开期间的听清、部分、识别不准次数。关闭页面或进程后消失。</li>
           <li>IndexedDB 数据库 <code>echo-practice-sync</code> — 连续天数和提醒的本地副本，供网站的 Service Worker 显示提醒。Android 安装包不包含这个 Service Worker。</li>
@@ -218,7 +237,7 @@
         <h2>麦克风</h2>
         <p>
           「说一说」，以及翻译页的「说一句」，只在你点下按钮之后使用麦克风。
-          录音在这台设备上用 Whisper tiny 转成文字（模型随应用提供，不允许从远程模型站下载）。
+          录音在这台设备上用 Whisper 转成文字（模型随应用提供，不允许从远程模型站下载）。
           采样只在这次识别的内存里。应用不会把它存成音频文件，也不会发给开发者或语音识别接口。
           「听一听」播放自带录音或设备语音，不用麦克风。
         </p>
@@ -242,6 +261,14 @@
         </p>
         <p>用语音翻译时，先在本机转成文字，发出去的只是文字，不是录音。</p>
 
+        <h2>Echo Plus 和付款</h2>
+        <p>
+          Echo Plus 是安卓应用里的可选购买。付款由 Google Play 处理，订单记录由 Google 按它自己的隐私政策保存。
+          应用会向 Google Play 查询你的 Google 账号拥有哪个 Echo Plus 产品，用来开通内容，并把结果存在这台设备上。
+          开发者看不到你的银行卡，应用也不会把你的购买发给开发者的服务器。Google 会在 Play 管理中心向开发者显示订单信息，
+          例如产品、价格、国家和订单号。网站不卖任何东西。
+        </p>
+
         <h2>通知</h2>
         <p>
           每日提醒和周一的连续天数小结都排在这台设备上，不经过推送服务器。通知标题是固定的「课猫 Echo」，
@@ -263,7 +290,8 @@
             <tr><td>精确闹钟（<code>SCHEDULE_EXACT_ALARM</code>）</td><td>在你选的那一分钟响。Android 12 及以上要在「闹钟和提醒」里允许。不使用 <code>USE_EXACT_ALARM</code>。</td></tr>
             <tr><td>开机完成</td><td>手机重启后恢复你已经打开的提醒。</td></tr>
             <tr><td>唤醒锁</td><td>让已经排好的提醒在手机空闲时仍能响起。</td></tr>
-            <tr><td>振动</td><td>提醒渠道可以振动。</td></tr>
+            <tr><td>振动</td><td>提醒渠道可以振动，盖章和点按时也会轻轻振一下（设置里可以关）。</td></tr>
+            <tr><td>Google Play 结算（<code>com.android.vending.BILLING</code>）</td><td>购买和查询 Echo Plus。</td></tr>
           </tbody>
         </table>
 
@@ -281,7 +309,7 @@
         </p>
 
         <h2>变更</h2>
-        <p>政策如果更改，本页和「最后更新」日期会一起改。当前日期是 2026 年 11 月 18 日。</p>
+        <p>政策如果更改，本页和「最后更新」日期会一起改。当前日期是 2026 年 12 月 22 日。</p>
       </article>
     </main>
     <footer>

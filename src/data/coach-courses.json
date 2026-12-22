@@ -1,0 +1,562 @@
+[
+ {
+  "id": "zh-c-hospital",
+  "lang": "zh",
+  "art": "hospital",
+  "title": "Seeing a doctor",
+  "zhTitle": "看病",
+  "about": "From registration to the pharmacy.",
+  "zhAbout": "从挂号到取药。",
+  "lines": [
+   {
+    "en": "I'd like to register.",
+    "zh": "我想挂号。",
+    "py": "Wǒ xiǎng guà hào."
+   },
+   {
+    "en": "Are there any specialist slots left today?",
+    "zh": "今天还有专家号吗？",
+    "py": "Jīn tiān hái yǒu zhuān jiā hào ma?"
+   },
+   {
+    "en": "I've been coughing for several days.",
+    "zh": "我咳嗽好几天了。",
+    "py": "Wǒ ké sou hǎo jǐ tiān le."
+   },
+   {
+    "en": "My stomach doesn't feel well.",
+    "zh": "我肚子不舒服。",
+    "py": "Wǒ dù zi bù shū fu."
+   },
+   {
+    "en": "Do I need an empty stomach?",
+    "zh": "需要空腹吗？",
+    "py": "Xū yào kōng fù ma?"
+   },
+   {
+    "en": "When will the report be ready?",
+    "zh": "报告什么时候出来？",
+    "py": "Bào gào shén me shí hòu chū lái?"
+   },
+   {
+    "en": "How many times a day do I take this?",
+    "zh": "这个药一天吃几次？",
+    "py": "Zhè ge yào yì tiān chī jǐ cì?"
+   },
+   {
+    "en": "Before or after meals?",
+    "zh": "饭前吃还是饭后吃？",
+    "py": "Fàn qián chī hái shì fàn hòu chī?"
+   },
+   {
+    "en": "Can I use medical insurance?",
+    "zh": "可以用医保吗？",
+    "py": "Kě yǐ yòng yī bǎo ma?"
+   },
+   {
+    "en": "Excuse me, where is the pharmacy?",
+    "zh": "请问药房在哪里？",
+    "py": "Qǐng wèn yào fáng zài nǎ lǐ?"
+   }
+  ]
+ },
+ {
+  "id": "zh-c-rent",
+  "lang": "zh",
+  "art": "home",
+  "title": "Renting a home",
+  "zhTitle": "租房",
+  "about": "Rent, deposit, repairs, moving out.",
+  "zhAbout": "房租、押金、维修、退房。",
+  "lines": [
+   {
+    "en": "I'd like to see the apartment.",
+    "zh": "我想看一下房子。",
+    "py": "Wǒ xiǎng kàn yí xià fáng zi."
+   },
+   {
+    "en": "How much is the rent per month?",
+    "zh": "房租一个月多少钱？",
+    "py": "Fáng zū yí gè yuè duō shǎo qián?"
+   },
+   {
+    "en": "How much is the deposit?",
+    "zh": "押金是多少？",
+    "py": "Yā jīn shì duō shǎo?"
+   },
+   {
+    "en": "How long is the contract?",
+    "zh": "合同签多久？",
+    "py": "Hé tong qiān duō jiǔ?"
+   },
+   {
+    "en": "Can I keep a cat?",
+    "zh": "可以养猫吗？",
+    "py": "Kě yǐ yǎng māo ma?"
+   },
+   {
+    "en": "The air conditioner is broken. Can it be fixed?",
+    "zh": "空调坏了，能修一下吗？",
+    "py": "Kōng tiáo huài le, néng xiū yí xià ma?"
+   },
+   {
+    "en": "When can I move in?",
+    "zh": "什么时候可以搬进来？",
+    "py": "Shén me shí hòu kě yǐ bān jìn lái?"
+   },
+   {
+    "en": "Is there a metro station nearby?",
+    "zh": "附近有地铁站吗？",
+    "py": "Fù jìn yǒu dì tiě zhàn ma?"
+   },
+   {
+    "en": "How do I pay for water and electricity?",
+    "zh": "水电费怎么付？",
+    "py": "Shuǐ diàn fèi zěn me fù?"
+   },
+   {
+    "en": "Do I get the deposit back when I move out?",
+    "zh": "退房的时候押金退吗？",
+    "py": "Tuì fáng de shí hòu yā jīn tuì ma?"
+   }
+  ]
+ },
+ {
+  "id": "zh-c-bank",
+  "lang": "zh",
+  "art": "bank",
+  "title": "Bank and phone card",
+  "zhTitle": "银行和手机卡",
+  "about": "Cards, top-ups, transfers, lost cards.",
+  "zhAbout": "办卡、充值、转账、挂失。",
+  "lines": [
+   {
+    "en": "I'd like to get a SIM card.",
+    "zh": "我想办一张手机卡。",
+    "py": "Wǒ xiǎng bàn yì zhāng shǒu jī kǎ."
+   },
+   {
+    "en": "How much data do I get each month?",
+    "zh": "每个月有多少流量？",
+    "py": "Měi gè yuè yǒu duō shǎo liú liàng?"
+   },
+   {
+    "en": "I want to top up my phone.",
+    "zh": "我要充话费。",
+    "py": "Wǒ yào chōng huà fèi."
+   },
+   {
+    "en": "I lost my bank card.",
+    "zh": "我的银行卡丢了。",
+    "py": "Wǒ de yín háng kǎ diū le."
+   },
+   {
+    "en": "Please help me report it lost.",
+    "zh": "请帮我挂失。",
+    "py": "Qǐng bāng wǒ guà shī."
+   },
+   {
+    "en": "I'd like to exchange money for yuan.",
+    "zh": "我想换人民币。",
+    "py": "Wǒ xiǎng huàn rén mín bì."
+   },
+   {
+    "en": "How much is the service fee?",
+    "zh": "手续费是多少？",
+    "py": "Shǒu xù fèi shì duō shǎo?"
+   },
+   {
+    "en": "I forgot my password.",
+    "zh": "我忘记密码了。",
+    "py": "Wǒ wàng jì mì mǎ le."
+   },
+   {
+    "en": "The transfer didn't go through.",
+    "zh": "转账没有成功。",
+    "py": "Zhuǎn zhàng méi yǒu chéng gōng."
+   },
+   {
+    "en": "Please print my statement for me.",
+    "zh": "请帮我打印流水。",
+    "py": "Qǐng bāng wǒ dǎ yìn liú shuǐ."
+   }
+  ]
+ },
+ {
+  "id": "zh-c-train",
+  "lang": "zh",
+  "art": "train",
+  "title": "Taking the train",
+  "zhTitle": "坐高铁",
+  "about": "Tickets, changes, seats, exits.",
+  "zhAbout": "买票、改签、找座位、出站。",
+  "lines": [
+   {
+    "en": "I'd like to buy a high-speed train ticket.",
+    "zh": "我要买一张高铁票。",
+    "py": "Wǒ yào mǎi yì zhāng gāo tiě piào."
+   },
+   {
+    "en": "What time is the earliest train?",
+    "zh": "最早的一班是几点？",
+    "py": "Zuì zǎo de yì bān shì jǐ diǎn?"
+   },
+   {
+    "en": "I want to change it to tomorrow.",
+    "zh": "我想改签到明天。",
+    "py": "Wǒ xiǎng gǎi qiān dào míng tiān."
+   },
+   {
+    "en": "Excuse me, can I get a refund?",
+    "zh": "请问可以退票吗？",
+    "py": "Qǐng wèn kě yǐ tuì piào ma?"
+   },
+   {
+    "en": "Which platform is this train on?",
+    "zh": "这趟车在哪个站台？",
+    "py": "Zhè tàng chē zài nǎ gè zhàn tái?"
+   },
+   {
+    "en": "Which carriage is my seat in?",
+    "zh": "我的座位在几号车厢？",
+    "py": "Wǒ de zuò wèi zài jǐ hào chē xiāng?"
+   },
+   {
+    "en": "Excuse me, this is my seat.",
+    "zh": "不好意思，这是我的座位。",
+    "py": "Bù hǎo yì si, zhè shì wǒ de zuò wèi."
+   },
+   {
+    "en": "Please help me put up my luggage.",
+    "zh": "请帮我放一下行李。",
+    "py": "Qǐng bāng wǒ fàng yí xià xíng li."
+   },
+   {
+    "en": "Is the train delayed?",
+    "zh": "列车晚点了吗？",
+    "py": "Liè chē wǎn diǎn le ma?"
+   },
+   {
+    "en": "Which way is the exit?",
+    "zh": "出站口在哪边？",
+    "py": "Chū zhàn kǒu zài nǎ biān?"
+   }
+  ]
+ },
+ {
+  "id": "zh-c-home",
+  "lang": "zh",
+  "art": "parcel",
+  "title": "Home and repairs",
+  "zhTitle": "物业和维修",
+  "about": "When something breaks at home.",
+  "zhAbout": "家里东西坏了怎么办。",
+  "lines": [
+   {
+    "en": "The power is out at home.",
+    "zh": "家里停电了。",
+    "py": "Jiā lǐ tíng diàn le."
+   },
+   {
+    "en": "The water pipe is leaking.",
+    "zh": "水管漏水了。",
+    "py": "Shuǐ guǎn lòu shuǐ le."
+   },
+   {
+    "en": "When can the repairman come?",
+    "zh": "师傅什么时候能来？",
+    "py": "Shī fu shén me shí hòu néng lái?"
+   },
+   {
+    "en": "The toilet is blocked.",
+    "zh": "马桶堵了。",
+    "py": "Mǎ tǒng dǔ le."
+   },
+   {
+    "en": "I can't connect to the internet.",
+    "zh": "网络连不上。",
+    "py": "Wǎng luò lián bú shàng."
+   },
+   {
+    "en": "What is the property office's number?",
+    "zh": "请问物业电话是多少？",
+    "py": "Qǐng wèn wù yè diàn huà shì duō shǎo?"
+   },
+   {
+    "en": "Do I need to sort the rubbish?",
+    "zh": "垃圾要分类吗？",
+    "py": "Lā jī yào fēn lèi ma?"
+   },
+   {
+    "en": "The parcel is at the pickup station.",
+    "zh": "快递放在驿站了。",
+    "py": "Kuài dì fàng zài yì zhàn le."
+   },
+   {
+    "en": "Upstairs is too noisy.",
+    "zh": "楼上太吵了。",
+    "py": "Lóu shàng tài chǎo le."
+   },
+   {
+    "en": "Could you please take a look for me?",
+    "zh": "麻烦您帮我看一下。",
+    "py": "Má fan nín bāng wǒ kàn yí xià."
+   }
+  ]
+ },
+ {
+  "id": "en-c-interview",
+  "lang": "en",
+  "art": "interview",
+  "title": "Job interviews",
+  "zhTitle": "求职面试",
+  "about": "Talk about your work with confidence.",
+  "zhAbout": "自信地谈你的工作。",
+  "lines": [
+   {
+    "en": "I'm excited about this opportunity.",
+    "zh": "我很期待这个机会。"
+   },
+   {
+    "en": "I've led a team before.",
+    "zh": "我带过团队。"
+   },
+   {
+    "en": "I learn quickly and ask good questions.",
+    "zh": "我学得快，也会问对问题。"
+   },
+   {
+    "en": "I'm good at solving problems under pressure.",
+    "zh": "我擅长在压力下解决问题。"
+   },
+   {
+    "en": "My last project finished ahead of schedule.",
+    "zh": "我上个项目提前完成了。"
+   },
+   {
+    "en": "I'd like to improve my English for this role.",
+    "zh": "我想为这个岗位提高英语。"
+   },
+   {
+    "en": "I'm looking for a new challenge.",
+    "zh": "我在寻找新的挑战。"
+   },
+   {
+    "en": "Could you tell me more about the team?",
+    "zh": "能多介绍一下团队吗？"
+   },
+   {
+    "en": "When can I expect to hear back?",
+    "zh": "大概什么时候有结果？"
+   },
+   {
+    "en": "Thank you for your time today.",
+    "zh": "谢谢您今天抽时间。"
+   }
+  ]
+ },
+ {
+  "id": "en-c-trip",
+  "lang": "en",
+  "art": "hotel",
+  "title": "Business trips",
+  "zhTitle": "出差",
+  "about": "Airport, hotel, taxi, receipts.",
+  "zhAbout": "机场、酒店、打车、发票。",
+  "lines": [
+   {
+    "en": "I have a reservation for tonight.",
+    "zh": "我订了今晚的房间。"
+   },
+   {
+    "en": "Where is the check-in counter?",
+    "zh": "值机柜台在哪里？"
+   },
+   {
+    "en": "Is this seat taken?",
+    "zh": "这个座位有人吗？"
+   },
+   {
+    "en": "Could I have an aisle seat?",
+    "zh": "能给我靠过道的座位吗？"
+   },
+   {
+    "en": "My flight was delayed.",
+    "zh": "我的航班延误了。"
+   },
+   {
+    "en": "How long does it take to the airport?",
+    "zh": "到机场要多久？"
+   },
+   {
+    "en": "I need a receipt, please.",
+    "zh": "请给我一张收据。"
+   },
+   {
+    "en": "Could you call me a taxi?",
+    "zh": "能帮我叫辆出租车吗？"
+   },
+   {
+    "en": "I'd like to check out.",
+    "zh": "我想退房。"
+   },
+   {
+    "en": "Can I leave my luggage here?",
+    "zh": "行李可以放在这里吗？"
+   }
+  ]
+ },
+ {
+  "id": "en-c-calls",
+  "lang": "en",
+  "art": "call",
+  "title": "Online meetings",
+  "zhTitle": "线上会议",
+  "about": "Phrases for every video call.",
+  "zhAbout": "每次视频会都用得上。",
+  "lines": [
+   {
+    "en": "Can you hear me okay?",
+    "zh": "听得到我说话吗？"
+   },
+   {
+    "en": "Sorry, you're breaking up.",
+    "zh": "抱歉，你的声音断断续续。"
+   },
+   {
+    "en": "Could you say that again, please?",
+    "zh": "能再说一遍吗？"
+   },
+   {
+    "en": "Let me share my screen.",
+    "zh": "我共享一下屏幕。"
+   },
+   {
+    "en": "I think you're on mute.",
+    "zh": "你好像静音了。"
+   },
+   {
+    "en": "Let me get back to you on that.",
+    "zh": "这个我回头答复你。"
+   },
+   {
+    "en": "I'll send a summary after the call.",
+    "zh": "会后我发一份总结。"
+   },
+   {
+    "en": "Could we move the call to tomorrow?",
+    "zh": "电话会能改到明天吗？"
+   },
+   {
+    "en": "Thanks for joining on short notice.",
+    "zh": "谢谢你临时参加。"
+   },
+   {
+    "en": "Let's stay in touch.",
+    "zh": "我们保持联系。"
+   }
+  ]
+ },
+ {
+  "id": "en-c-present",
+  "lang": "en",
+  "art": "present",
+  "title": "Presentations",
+  "zhTitle": "做演示",
+  "about": "Open, explain, and close well.",
+  "zhAbout": "开场、讲解、收尾。",
+  "lines": [
+   {
+    "en": "Thank you all for coming.",
+    "zh": "谢谢大家来。"
+   },
+   {
+    "en": "I'll keep this short and simple.",
+    "zh": "我会讲得简短明了。"
+   },
+   {
+    "en": "Let's look at the first chart.",
+    "zh": "我们来看第一张图表。"
+   },
+   {
+    "en": "As you can see, sales went up.",
+    "zh": "可以看到，销售额上升了。"
+   },
+   {
+    "en": "This is the most important point.",
+    "zh": "这是最重要的一点。"
+   },
+   {
+    "en": "Let me give you an example.",
+    "zh": "我举个例子。"
+   },
+   {
+    "en": "That's a great question.",
+    "zh": "这个问题很好。"
+   },
+   {
+    "en": "I'll come back to that at the end.",
+    "zh": "这个我最后再说。"
+   },
+   {
+    "en": "To sum up, we need your support.",
+    "zh": "总之，我们需要你们的支持。"
+   },
+   {
+    "en": "I'm happy to take questions now.",
+    "zh": "现在欢迎提问。"
+   }
+  ]
+ },
+ {
+  "id": "en-c-deal",
+  "lang": "en",
+  "art": "deal",
+  "title": "Negotiation",
+  "zhTitle": "商务谈判",
+  "about": "Ask for more without being rude.",
+  "zhAbout": "礼貌地争取更多。",
+  "lines": [
+   {
+    "en": "We'd like to work with you long term.",
+    "zh": "我们想和您长期合作。"
+   },
+   {
+    "en": "That price is above our budget.",
+    "zh": "这个价格超出我们的预算。"
+   },
+   {
+    "en": "Is there any room on the price?",
+    "zh": "价格还有空间吗？"
+   },
+   {
+    "en": "What if we order more?",
+    "zh": "如果我们多订一些呢？"
+   },
+   {
+    "en": "Could you include the shipping cost?",
+    "zh": "能包含运费吗？"
+   },
+   {
+    "en": "We need better payment terms.",
+    "zh": "我们需要更好的付款条件。"
+   },
+   {
+    "en": "Let me check with my team first.",
+    "zh": "我先跟团队确认一下。"
+   },
+   {
+    "en": "I think we're close to a deal.",
+    "zh": "我觉得我们快谈成了。"
+   },
+   {
+    "en": "Can we meet in the middle?",
+    "zh": "我们能各让一步吗？"
+   },
+   {
+    "en": "Great, let's put that in writing.",
+    "zh": "太好了，我们写下来吧。"
+   }
+  ]
+ }
+]

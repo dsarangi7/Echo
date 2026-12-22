@@ -5,6 +5,7 @@ import { bootTheme } from "./ui/theme";
 import "./fonts.css";
 import "./index.css";
 import "./design.css";
+import "./play.css";
 
 bootTheme();
 

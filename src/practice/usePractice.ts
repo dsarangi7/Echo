@@ -29,6 +29,7 @@ import { hearFailCopy, setSpeakingRate, speakIntro, speakLine, speakPlain, stopS
 import type { CatMode, Lang, Sentence } from "./types";
 import { loadSoundOf } from "./zhSound";
 import { readPrefs } from "../ui/prefs";
+import { rememberLine } from "../coach/memory";
 
 function micNote(kind: MicFailure): string {
   return micFailureMessage(kind, { secure: isSecurePage() });
@@ -114,6 +115,8 @@ export function usePractice() {
     setSession(next);
     setLineOutcome(outcome);
     writeBrowserSession(next);
+    // The coach brings missed lines back. Word cards are not pack lines.
+    if (!lineRef.current) rememberLine(langRef.current, indexRef.current, outcome);
     if (outcome === "clear") {
       if (!ownStreakRef.current) recordClearMatch(practiceLocalStorage(), new Date());
       playVictory();

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { seasonFor, type Season } from "../ui/season";
+import { useOutfit, type Outfit } from "../ui/wardrobe";
 
 /**
  * 课猫 Echo — an original cat drawn in ink on rice paper.
@@ -14,7 +14,8 @@ type Props = {
   /** 0–1. Mouth opening while talking, mic level while listening. */
   level?: number;
   variant?: "full" | "peek";
-  season?: Season;
+  /** Fixed outfit. Left out, the cat wears the season, or the Plus wardrobe choice. */
+  season?: Outfit;
   className?: string;
   title?: string;
 };
@@ -140,7 +141,7 @@ function Ear({ side, mood, level, calm }: { side: -1 | 1; mood: CatMood; level: 
   );
 }
 
-function Collar({ season }: { season: Season }) {
+function Collar({ season }: { season: Outfit }) {
   if (season === "spring-festival" || season === "winter") {
     return (
       <g>
@@ -163,7 +164,7 @@ function Collar({ season }: { season: Season }) {
   );
 }
 
-function Prop({ season, calm }: { season: Season; calm: boolean }) {
+function Prop({ season, calm }: { season: Outfit; calm: boolean }) {
   if (season === "spring-festival") {
     return (
       <motion.g
@@ -287,7 +288,7 @@ function MoodMarks({ mood, calm }: { mood: CatMood; calm: boolean }) {
   );
 }
 
-function Head({ mood, level, calm, season }: { mood: CatMood; level: number; calm: boolean; season: Season }) {
+function Head({ mood, level, calm, season }: { mood: CatMood; level: number; calm: boolean; season: Outfit }) {
   const tilt = mood === "think" ? 6 : mood === "oops" ? -5 : mood === "sleepy" ? 8 : 0;
   return (
     <motion.g style={{ transformOrigin: "160px 220px" }} animate={{ rotate: calm ? 0 : tilt }} transition={{ type: "spring", stiffness: 160, damping: 14 }}>
@@ -308,7 +309,33 @@ function Head({ mood, level, calm, season }: { mood: CatMood; level: number; cal
           <circle cx="206" cy="64" r="9" fill="#FFFBF2" stroke={INK} strokeWidth="2.5" />
         </g>
       ) : null}
+      {season === "tiger" ? (
+        <g strokeLinejoin="round">
+          <path d="M84 126 Q92 62 160 60 Q228 62 236 126 Q198 100 160 100 Q122 100 84 126 Z" fill="#F0A93C" stroke={INK} strokeWidth="3.5" />
+          <path d="M84 126 Q122 100 160 100 Q198 100 236 126" fill="none" stroke={SEAL} strokeWidth="6" strokeLinecap="round" />
+          <circle cx="98" cy="70" r="14" fill="#F0A93C" stroke={INK} strokeWidth="3" />
+          <circle cx="222" cy="70" r="14" fill="#F0A93C" stroke={INK} strokeWidth="3" />
+          <circle cx="98" cy="70" r="6" fill={SEAL} />
+          <circle cx="222" cy="70" r="6" fill={SEAL} />
+          <path d="M118 78 L128 88 M202 78 L192 88" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+          <text x="160" y="93" textAnchor="middle" fontSize="25" fontWeight="700" fill={INK} fontFamily="'Echo Serif SC', serif">王</text>
+        </g>
+      ) : null}
+      {season === "rider" ? (
+        <g strokeLinejoin="round">
+          <path d="M88 122 Q88 58 160 56 Q232 58 232 122 Q196 104 160 104 Q124 104 88 122 Z" fill={JADE} stroke={INK} strokeWidth="3.5" />
+          <path d="M112 116 Q160 92 208 116 L204 126 Q160 108 116 126 Z" fill="#CDE7E3" stroke={INK} strokeWidth="2.5" opacity="0.92" />
+          <path d="M150 58 Q160 78 170 58" fill="none" stroke="#F4EFE2" strokeWidth="5" strokeLinecap="round" />
+        </g>
+      ) : null}
       <Eyes mood={mood} calm={calm} />
+      {season === "scholar" ? (
+        <g fill="none" stroke={INK} strokeWidth="4">
+          <circle cx="130" cy="152" r="24" fill="#FFFFFF" fillOpacity="0.22" />
+          <circle cx="190" cy="152" r="24" fill="#FFFFFF" fillOpacity="0.22" />
+          <path d="M154 150 Q160 145 166 150 M106 148 L86 142 M214 148 L234 142" strokeLinecap="round" />
+        </g>
+      ) : null}
       <ellipse cx="112" cy="182" rx="14" ry="8" fill={BLUSH} opacity={mood === "happy" ? 0.7 : 0.35} />
       <ellipse cx="208" cy="182" rx="14" ry="8" fill={BLUSH} opacity={mood === "happy" ? 0.7 : 0.35} />
       <path d="M153 174 L167 174 L160 182 Z" fill="#D9776A" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
@@ -326,7 +353,8 @@ function Head({ mood, level, calm, season }: { mood: CatMood; level: number; cal
 export function CatFigure({ mood: rawMood, level = 0, variant = "full", season, className, title }: Props) {
   const calm = Boolean(useReducedMotion());
   const mood = useDozing(rawMood, calm);
-  const outfit = season ?? seasonFor();
+  const worn = useOutfit();
+  const outfit = season ?? worn;
   const bounce = mood === "happy" ? { y: [0, -14, 0] } : mood === "talk" ? { y: [0, -3, 0] } : { y: [0, -4, 0] };
   const bounceTime = mood === "happy" ? 0.55 : mood === "talk" ? 0.42 : mood === "sleepy" ? 5 : 3.4;
 

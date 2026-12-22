@@ -1,0 +1,57 @@
+import { readFileSync } from "node:fs";
+import { beforeAll, describe, expect, it } from "vitest";
+import { loadSoundOf } from "../src/practice/zhSound";
+import { expectedSeconds, hasEnding, needsSecondPass, spokenSeconds, tooShortFor } from "../src/speech/said-all";
+
+/** `quiet` seconds, then `sound` seconds of tone, then `quiet` again. */
+function clip(sound: number, quiet = 0.5): Float32Array {
+  const out = new Float32Array(Math.round((sound + 2 * quiet) * 16_000));
+  for (let i = 0; i < sound * 16_000; i++) out[Math.round(quiet * 16_000) + i] = 0.3 * Math.sin(i / 6);
+  return out;
+}
+
+const EN = "The truck left this morning. It should arrive on Thursday.";
+const ZH = "请帮我确认订单号。";
+
+describe("saying the whole line", () => {
+  beforeAll(() => loadSoundOf());
+
+  it("measures speech without the quiet around it", () => {
+    expect(spokenSeconds(clip(1.5))).toBeCloseTo(1.5, 1);
+    expect(spokenSeconds(clip(1.5, 3))).toBeCloseTo(1.5, 1);
+    expect(spokenSeconds(new Float32Array(16_000))).toBe(0);
+    expect(spokenSeconds(new Float32Array(0))).toBe(0);
+  });
+
+  it("knows a recording that is too short for its line", () => {
+    for (const [lang, line] of [["en", EN], ["zh", ZH]] as const) {
+      const full = expectedSeconds(lang, line);
+      expect(tooShortFor(clip(full), lang, line)).toBe(false);
+      expect(tooShortFor(clip(full * 1.8), lang, line)).toBe(false);
+      expect(tooShortFor(clip(full / 2), lang, line)).toBe(true);
+    }
+  });
+
+  it("looks for the ending of the line, with sound-alikes in Chinese", () => {
+    expect(hasEnding("en", EN, "the truck left this morning")).toBe(false);
+    expect(hasEnding("en", EN, "it should arrive on Thursday")).toBe(true);
+    expect(hasEnding("zh", ZH, "请帮我确认")).toBe(false);
+    expect(hasEnding("zh", ZH, "請幫我確認定單號")).toBe(true);
+    expect(hasEnding("zh", ZH, "")).toBe(false);
+  });
+
+  it("asks for a second pass only when a short recording claims the ending", () => {
+    const half = clip(expectedSeconds("en", EN) / 2);
+    expect(needsSecondPass(half, "en", EN, EN)).toBe(true);
+    expect(needsSecondPass(half, "en", EN, "the truck left this morning")).toBe(false);
+    expect(needsSecondPass(clip(expectedSeconds("en", EN)), "en", EN, EN)).toBe(false);
+    // Free speech, as in Translate, has no line to compare with.
+    expect(needsSecondPass(half, "en", "", EN)).toBe(false);
+  });
+
+  it("is applied inside transcribe, so Practice, Coach and the daily puzzle all get it", () => {
+    const stt = readFileSync("src/speech/stt.ts", "utf8");
+    expect(stt).toContain("needsSecondPass(audio, lang, line, hinted)");
+    expect(stt).toContain('listen(audio, lang, "")');
+  });
+});
