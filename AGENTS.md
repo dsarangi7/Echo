@@ -56,7 +56,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 | Android | `android/`, `capacitor.config.ts`, `docs/android.md` |
 | Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.2.0.md`, `docs/echo-plus.md`, `docs/play-store/` |
 
-## 1.2.0 — puzzles, coach, Echo Plus (branch `claude/laughing-goldberg-u65ul2`)
+## 1.2.0 — puzzles, coach, Echo Plus (merged to `main` 2026-12-23)
 
 **What was added**
 - Tabs: Practice, Translate, Puzzles, Coach.
@@ -137,7 +137,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 ## Open items / next ideas
 
-1. Merge `claude/laughing-goldberg-u65ul2` → `main`, build the signed AAB, start the Play closed test, and create the Echo Plus products (`docs/echo-plus.md`).
+1. Build the signed AAB from `main`, start the Play closed test, and create the Echo Plus products (`docs/echo-plus.md`).
 2. Measure Say it speed on real (older) phones; if Whisper base is often >8 s, make Fast the default.
 3. Real-voice accuracy check (benchmarks used the app's own TTS clips).
 4. Content: more role-plays and courses. Hospital, renting, bank, trains, parcels and home repairs exist since 1.2.0.
