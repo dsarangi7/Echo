@@ -97,6 +97,8 @@ describe("tips", () => {
     expect(tipsFor("en", { text }, wordsOf(text).map(() => true))).toEqual([]);
     const tips = tipsFor("en", { text }, wordsOf(text).map(() => false));
     expect(tips.map((t) => t.word)).toEqual(["morning", "truck"]);
+    const day = "It should arrive on Thursday.";
+    expect(tipsFor("en", { text: day }, wordsOf(day).map(() => false))[0]!.word).toBe("Thursday");
   });
 
   it("gives the tone of a missed Chinese syllable", () => {

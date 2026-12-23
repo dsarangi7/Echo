@@ -43,6 +43,11 @@ function plain(syllable: string): string {
   return syllable.normalize("NFD").replace(/[\u0300-\u0307\u030c]/g, "").normalize("NFC").toLowerCase();
 }
 
+/** The word as the line writes it: "Thursday", where the scorer holds "thursday". */
+function asWritten(line: string, word: string): string {
+  return line.split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")).find((w) => wordsOf(w)[0] === word) ?? word;
+}
+
 /** One tip per missed word, at most `max`. Marks line up with the scorer's words or 字. */
 export function tipsFor(lang: Lang, line: { text: string; py?: string }, marks: readonly boolean[] | null, max = 2): Tip[] {
   if (!marks) return [];
@@ -55,7 +60,7 @@ export function tipsFor(lang: Lang, line: { text: string; py?: string }, marks: 
       .slice(0, max)
       .map((word) => {
         const rule = word.length > 2 ? EN_RULES.find((r) => r.test.test(word)) : undefined;
-        return { word, en: (rule ?? EN_ANY).en, zh: (rule ?? EN_ANY).zh };
+        return { word: asWritten(line.text, word), en: (rule ?? EN_ANY).en, zh: (rule ?? EN_ANY).zh };
       });
   }
   const chars = charsOf(line.text);

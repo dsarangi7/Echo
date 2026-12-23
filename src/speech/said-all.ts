@@ -12,15 +12,21 @@ import type { Lang } from "../practice/types";
  * So a recording that is too short for its line is transcribed a second time with
  * no hint. If that pass did not hear any of the ending, its transcript is the one
  * that counts. A recording of normal length costs nothing extra.
+ *
+ * What this cannot catch: someone who speaks very slowly and also stops early. Their
+ * recording is as long as the whole line.
  */
 const RATE = 16_000;
 const FRAME = 320;
 
-/** Fitted on the app's 240 recordings, which run between 0.7 and 1.7 of this. */
+/** Fitted on 404 of the app's recordings. Nine in ten run between 0.8 and 1.3 of this. */
 export function expectedSeconds(lang: Lang, line: string): number {
-  if (lang === "zh") return 0.2 * charsOf(line).length;
+  const inside = line.trim().slice(0, -1);
+  const stops = inside.match(/[.?!。？！]/g)?.length ?? 0;
+  const commas = inside.match(/[,，、;；:：]/g)?.length ?? 0;
+  if (lang === "zh") return 0.205 * charsOf(line).length + 0.64 * stops + 0.27 * commas;
   const beats = wordsOf(line).reduce((n, word) => n + Math.max(1, word.replace(/e$/, "").match(/[aeiouy]+/g)?.length ?? 1), 0);
-  return 0.147 * beats + 0.418;
+  return 0.168 * beats + 0.304 + 0.71 * stops + 0.48 * commas;
 }
 
 /** From the first sound to the last, without the quiet before and after. */
@@ -40,7 +46,7 @@ export function spokenSeconds(audio: Float32Array): number {
   return ((last - first + 1) * FRAME) / RATE;
 }
 
-export const SHORT_RATIO = 0.85;
+export const SHORT_RATIO = 0.9;
 
 export function tooShortFor(audio: Float32Array, lang: Lang, line: string): boolean {
   return spokenSeconds(audio) < SHORT_RATIO * expectedSeconds(lang, line);

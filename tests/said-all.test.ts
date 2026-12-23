@@ -32,6 +32,12 @@ describe("saying the whole line", () => {
     }
   });
 
+  it("counts the pause between two sentences", () => {
+    const pause = expectedSeconds("en", EN) - expectedSeconds("en", EN.replace(". It", " it"));
+    expect(pause).toBeCloseTo(0.71, 2);
+    expect(expectedSeconds("zh", "谢谢，请帮我们买单。") - expectedSeconds("zh", "谢谢请帮我们买单。")).toBeCloseTo(0.27, 2);
+  });
+
   it("looks for the ending of the line, with sound-alikes in Chinese", () => {
     expect(hasEnding("en", EN, "the truck left this morning")).toBe(false);
     expect(hasEnding("en", EN, "it should arrive on Thursday")).toBe(true);

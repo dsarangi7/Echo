@@ -68,7 +68,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 **Faults found in 1.1.0 and fixed here**
 - Pinyin tone marks sat on the wrong letter. The Fraunces subset claimed loose combining accents, so Chromium split ā into a + accent. `scripts/build-pinyin-font.py` makes the missing letters and `build-fonts.mjs` writes `unicode-range` without the loose accents. Do not add them back.
-- Half a line could be marked Clear, because Whisper finished the sentence from its hint. `src/speech/said-all.ts` runs a second pass without the hint when a recording is too short for its line. Taking the hint away altogether was measured and is worse: in noise, Whisper tiny dropped from 83% to 50% of Chinese syllables. Scrambling the hint is worse too.
+- Half a line could be marked Clear, because Whisper finished the sentence from its hint. `src/speech/said-all.ts` runs a second pass without the hint when a recording is too short for its line (the expected length counts pauses between sentences). On the app's own clips, half lines marked Clear fell from 15 of 88 to 5 of 88, and whole lines scored the same (79 of 89 Clear before and after). All 5 left were cut at about two thirds; 3 are English on the Fast model. Taking the hint away altogether was measured and is worse: in noise, Whisper tiny dropped from 83% to 50% of Chinese syllables. Scrambling the hint is worse too.
 - The landing Start button stretched to fill the screen.
 
 **Rules for this part**
