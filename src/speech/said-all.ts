@@ -10,8 +10,8 @@ import type { Lang } from "../practice/types";
  * morning" it can write all of it, and half a line would be marked Clear.
  *
  * So a recording that is too short for its line is transcribed a second time with
- * no hint. If that pass did not hear any of the ending, its transcript is the one
- * that counts. A recording of normal length costs nothing extra.
+ * no hint. If that pass did not hear the last word, its transcript is the one that
+ * counts. A recording of normal length costs nothing extra.
  *
  * What this cannot catch: someone who speaks very slowly and also stops early. Their
  * recording is as long as the whole line.
@@ -19,7 +19,7 @@ import type { Lang } from "../practice/types";
 const RATE = 16_000;
 const FRAME = 320;
 
-/** Fitted on 404 of the app's recordings. Nine in ten run between 0.8 and 1.3 of this. */
+/** Fitted on 404 of the app's recordings. Nine in ten run between 0.85 and 1.4 of this. */
 export function expectedSeconds(lang: Lang, line: string): number {
   const inside = line.trim().slice(0, -1);
   const stops = inside.match(/[.?!。？！]/g)?.length ?? 0;
@@ -52,11 +52,17 @@ export function tooShortFor(audio: Float32Array, lang: Lang, line: string): bool
   return spokenSeconds(audio) < SHORT_RATIO * expectedSeconds(lang, line);
 }
 
-/** Is any word in the last third of the line in this transcript? */
+/**
+ * Does this transcript reach the end of the line? English: the last word. Chinese: one of
+ * the last two characters, because a soft 了 or 吗 is easily missed.
+ *
+ * Measured on 445 recordings: accepting any word near the end let 25 of 267 half lines
+ * through, this lets 10 through, and lines said whole but fast scored the same.
+ */
 export function hasEnding(lang: Lang, line: string, transcript: string): boolean {
   const units = (text: string) => (lang === "en" ? wordsOf(text) : charsOf(toSimplified(text)));
   const marks = matchSeq(units(line), units(transcript), lang === "zh" ? sameSound : undefined);
-  return marks.slice(-Math.max(1, Math.round(marks.length / 3))).some(Boolean);
+  return marks.slice(lang === "en" ? -1 : -2).some(Boolean);
 }
 
 /** The hinted transcript claims the ending. Only then is the second pass worth its time. */

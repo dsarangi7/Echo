@@ -40,7 +40,9 @@ describe("saying the whole line", () => {
 
   it("looks for the ending of the line, with sound-alikes in Chinese", () => {
     expect(hasEnding("en", EN, "the truck left this morning")).toBe(false);
+    expect(hasEnding("en", EN, "the truck left this morning it should arrive")).toBe(false);
     expect(hasEnding("en", EN, "it should arrive on Thursday")).toBe(true);
+    expect(hasEnding("zh", "卡车到了吗？", "卡车到了")).toBe(true);
     expect(hasEnding("zh", ZH, "请帮我确认")).toBe(false);
     expect(hasEnding("zh", ZH, "請幫我確認定單號")).toBe(true);
     expect(hasEnding("zh", ZH, "")).toBe(false);

@@ -8,7 +8,7 @@
 - **Echo Plus.** An optional purchase in the Android app through Google Play. Everything free in 1.1.0 is still free. What is in it, and how the owner puts it on sale: [docs/echo-plus.md](docs/echo-plus.md). The website sells nothing.
 - **Fixed.** Pinyin tone marks were drawn over the wrong letter (dan̄ for dān) because the Latin font had no combining accents that fit. `scripts/build-pinyin-font.py` builds the missing letters.
 
-All progress stays on the device. New recordings (`public/audio/coach/`) use Piper voices with clear licences: `en_US-kristin` and `en_US-norman` (public domain), `zh_CN-chaowen` (CC0).
+All progress stays on the device. Every recording uses a voice that may be used in a paid app: Piper's `en_US-kristin` and `en_US-norman` for English (public-domain recordings) and Kokoro v1.1-zh for Chinese (Apache 2.0).
 
 **1.1.0 — the redesign.** Ink on rice paper with one red seal. Echo the cat is a character now: it listens (ears up, reacting to your voice), thinks while Whisper works, cheers on a clear line, worries on a miss, naps when left alone, and wears a scarf and lantern at Spring Festival (Asia/Shanghai calendar). A Clear presses a 很好 seal onto the card; a Partial presses 加油. Pinyin can be tone-colored. Taps and stamps have sound and vibration (Settings can turn each off). Fonts are self-hosted (Fraunces + a Noto Serif SC subset, `npm run fonts`) because Google Fonts does not load in mainland China. Icons, splash and Play graphics come from `scripts/make-brand-art.cjs`. Closed-testing steps: `docs/closed-testing-1.2.0.md`.
 
@@ -43,24 +43,26 @@ No paid API keys. Nothing is sent to Google Cloud, Azure, or OpenAI.
 - Whisper tiny is the small multilingual model, on purpose, so phones can hold it. It will miss words, especially in Chinese. Misses are missing words or 字, marked on the pinyin syllables, not a fake accent score.
 - If the copy on this site cannot be loaded, the status line says so in English and 中文 and says that Hear it still plays. Refresh and tap Say it to try again.
 
-Chinese pinyin is pack data, not something the page builds. Each line in `src/data/pack-zh.json` has `py` (what you read) and `zh` (the characters). Hear it plays the Piper clip for that line, and if the clip cannot play the device voice speaks `zh`. Say it asks Whisper to transcribe Chinese and compares that transcript to `zh`, then paints the matching pinyin syllables. The cat's Chinese greeting is the same: `py` on `src/data/intro.json` is what you read, and the spoken line stays `zh`. `npm run pinyin` rewrites `py` with pinyin-pro (tone marks, neutral tone, and 一/不 sandhi) after a sentence edit. A few office words are overridden in that script — 重开, 公差, 超差, 起订量, 零点一, 送货单一起, 课猫 — and 这儿 is written `zhèr`. Class lines also override 买东西, 裙子, 华为, 试试, and 点儿.
+Chinese pinyin is pack data, not something the page builds. Each line in `src/data/pack-zh.json` has `py` (what you read) and `zh` (the characters). Hear it plays the recorded clip for that line, and if the clip cannot play the device voice speaks `zh`. Say it asks Whisper to transcribe Chinese and compares that transcript to `zh`, then paints the matching pinyin syllables. The cat's Chinese greeting is the same: `py` on `src/data/intro.json` is what you read, and the spoken line stays `zh`. `npm run pinyin` rewrites `py` with pinyin-pro (tone marks, neutral tone, and 一/不 sandhi) after a sentence edit. A few office words are overridden in that script — 重开, 公差, 超差, 起订量, 零点一, 送货单一起, 课猫 — and 这儿 is written `zhèr`. Class lines also override 买东西, 裙子, 华为, 试试, and 点儿.
 
-**Hear it** plays a small pack of MP3s, about **3 MB for all 240 lines**. They were made with free [Piper](https://github.com/rhasspy/piper) voices:
+**Hear it** plays a small pack of MP3s, about **3 MB for all 240 lines**. They were made with free voices:
 
-- English: `en_US-lessac-medium` (female, US)
-- 中文: `zh_CN-huayan-medium` (female, Mandarin)
+- English: [Piper](https://github.com/rhasspy/piper) `en_US-kristin-medium` (female, US, public-domain recordings)
+- 中文: [Kokoro v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) `zf_003` (female, Mandarin, Apache 2.0)
 
-Any browser that can play MP3 can speak the lines, including Safari, Edge, Chrome, and Firefox, on desktop and on a phone. The clips are a little slower than conversation (`length_scale` 1.05) so a class can hear each word.
+The Mandarin voice reads the pinyin on the card, so what a learner hears is what the card shows.
+
+Any browser that can play MP3 can speak the lines, including Safari, Edge, Chrome, and Firefox, on desktop and on a phone. The clips are a little slower than conversation so a class can hear each word.
 
 **Hear it pace** sits above the buttons: Slow / 慢, Normal / 正常, Fast / 快. It changes `playbackRate` and keeps pitch (`preservesPitch`). The choice is saved per language in this browser (`echo-hear-pace`), so slowing 中文 does not slow English. English starts on Normal, which is the clip’s own speed (`1`). 中文 starts on Slow, `0.75` — 25% lower rate, about 33% longer — so the Mandarin line is easier to shadow. Fast is `1.25`. The same pace is used for the cat’s introduction and, if the clip cannot play, for the device voice (its Normal rate stays `0.92`, multiplied by the pace). The Piper files themselves are unchanged.
 
-On open, the cat says a short introduction in the current language (English in English mode, 中文 in 中文 mode). Tap the cat or the Echo nameplate to hear it again. Switching language speaks that introduction in the new language. The introduction is a Piper clip, same as Hear it, and it does not wait for the Say it model.
+On open, the cat says a short introduction in the current language (English in English mode, 中文 in 中文 mode). Tap the cat or the Echo nameplate to hear it again. Switching language speaks that introduction in the new language. The introduction is a recorded clip, same as Hear it, and it does not wait for the Say it model.
 
 The clip plays from the same tap that hit Hear it (`playsInline`, `preload="auto"`). On iOS the page asks for playback audio so the ringer switch does not mute it. Say it switches that session to `play-and-record` before it opens the microphone, so the playback session does not block recording. The next Hear it sets playback again. If the clip does not start, Hear it tries the device `speechSynthesis` voice and prefers a sweet female voice when the system has one (Samantha, Aria, Jenny, Tingting, Xiaoxiao, and the other names in `src/practice/voices.ts`). That fallback is free and uses whatever the browser already has. It is not required for the 240 built-in sentences. If the clip and the device voice both fail, the page names the reason in English and 中文, and leaves the cat idle only after that note: the sound file is missing, playback was blocked, this line’s audio is still loading, or the device voice could not speak. That note does not say Hear it needs the voice model, and it does not say Hear it does not need it, so it does not clash with the Say it download line. Hear it still never uses the Whisper model.
 
-Piper is not run as WASM inside the page. A live Piper voice is about 60 MB per language, and it would be a second ONNX runtime next to Whisper. The same free voices, saved as 40 kbps MP3, stay small and play everywhere.
+The voices are not run inside the page. A live voice is 60 MB or more per language, and it would be a second ONNX runtime next to Whisper. The same free voices, saved as 40 kbps MP3, stay small and play everywhere.
 
-To rebuild the clips after a sentence edit, install Piper and ffmpeg, then run `scripts/generate-audio.py`. The model files stay outside the repo.
+To rebuild the clips after a sentence edit, install the voices and ffmpeg, then run `scripts/generate-audio.py` (setup is in `scripts/echo_voices.py`). The model files stay outside the repo.
 
 ## Translate
 

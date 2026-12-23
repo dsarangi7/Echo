@@ -14,7 +14,7 @@ Handover notes for any coding agent working on this repo. Read this first, then 
 
 - React 19 + TypeScript + Vite 7, framer-motion for animation.
 - Speech recognition: **Whisper in the browser** via `@xenova/transformers` (ONNX, WASM, 1 thread). No cloud APIs, no keys. Weights are vendored under `public/models/Xenova/`.
-- Hear it: pre-generated Piper MP3s in `public/audio/{en,zh}/NNN.mp3` (`scripts/generate-audio.py`).
+- Hear it: pre-generated MP3s in `public/audio/{en,zh}/NNN.mp3` (`scripts/generate-audio.py`). Voices for every clip: `scripts/echo_voices.py`.
 - Role-play, course and coach clips: `public/audio/coach/{en,zh}/<fnv1a of the text>.mp3` (`scripts/generate-coach-audio.py`).
 - Android: Capacitor 8 shell in `android/` (local notifications, haptics, app/Back button, Google Play Billing through `@capgo/native-purchases`).
 - Tests: Vitest (`tests/`), ~240 tests. PWA via vite-plugin-pwa (web only, not in the Capacitor build).
@@ -68,14 +68,17 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 **Faults found in 1.1.0 and fixed here**
 - Pinyin tone marks sat on the wrong letter. The Fraunces subset claimed loose combining accents, so Chromium split ā into a + accent. `scripts/build-pinyin-font.py` makes the missing letters and `build-fonts.mjs` writes `unicode-range` without the loose accents. Do not add them back.
-- Half a line could be marked Clear, because Whisper finished the sentence from its hint. `src/speech/said-all.ts` runs a second pass without the hint when a recording is too short for its line (the expected length counts pauses between sentences). On the app's own clips, half lines marked Clear fell from 15 of 88 to 5 of 88, and whole lines scored the same (79 of 89 Clear before and after). All 5 left were cut at about two thirds; 3 are English on the Fast model. Taking the hint away altogether was measured and is worse: in noise, Whisper tiny dropped from 83% to 50% of Chinese syllables. Scrambling the hint is worse too.
+- Half a line could be marked Clear, because Whisper finished the sentence from its hint. `src/speech/said-all.ts` runs a second pass without the hint when a recording is too short for its line (the expected length counts pauses between sentences). If that pass does not reach the last word, its transcript counts. On 445 recordings made from the app's own clips, cut lines marked Clear fell from 44 of 267 to 10 of 267, and whole lines said fast stayed level (154 and 151 of 178 Clear). The 10 left are all English. Taking the hint away altogether was measured and is worse: in noise, Whisper tiny dropped from 83% to 50% of Chinese syllables. Scrambling the hint is worse too.
 - The landing Start button stretched to fill the screen.
 
 **Rules for this part**
 - Everything that was free in 1.1.0 stays free. `PLUS_TABLE` must match the real limits (`tests/plus.test.ts`).
 - Never write a price in the app, and never unlock Plus on anything but Google Play's answer. `VITE_ECHO_PLUS_PREVIEW=1` is for the owner's private look only.
 - Puzzles and coach are our own design. Do not use another product's name, art or look.
-- Voices for new clips: `en_US-kristin`, `en_US-norman` (public domain), `zh_CN-chaowen` (CC0). The older 240 practice clips, the intro and the encouragement use `en_US-lessac-medium` (research licence) and `zh_CN-huayan-medium` (licence unknown). See open item 1.
+- Voices, all in `scripts/echo_voices.py`: English is Piper `en_US-kristin` (learner) and `en_US-norman` (other person), both public domain. Mandarin is Kokoro v1.1-zh `zf_003` (learner) and `zm_063` (other person), Apache 2.0. Check the licence of any new voice before using it.
+- Voices we dropped, do not bring back: Piper `en_US-lessac` (research licence), `zh_CN-huayan` (licence unknown), `zh_CN-chaowen` (clean licence, but it says 了 like 呢 and 牌 like 台).
+- Mandarin clips are read from the card's `py`, never from the characters. A voice left to guess can pick Taiwan readings: 和 hàn, 微信 wéi xìn, 垃圾 lè sè.
+- After recording, let Whisper base transcribe the new clips without a hint and look at every miss before you commit.
 
 ## Change log of 1.1.0 (merged to `main`)
 
@@ -115,7 +118,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 ### Commit 4 — "Try again" voice
 - Clear line → the existing success chime (`public/assets/victory.wav`, `playVictory`).
-- Partial / miss / unclear line → after 450 ms a spoken encouragement in the learner's **other** language (`playEncourage` in `src/speech/victory.ts`): English learners hear 中文 "没关系，我们再试一次。" (`public/audio/encourage/zh.mp3`); Chinese learners hear "Good try! Let's try again." (`public/audio/encourage/en.mp3`). Piper voices `zh_CN-huayan-medium` / `en_US-lessac-medium`, length scale 1.05. Muted when Settings → Sounds & vibration is off.
+- Partial / miss / unclear line → after 450 ms a spoken encouragement in the learner's **other** language (`playEncourage` in `src/speech/victory.ts`): English learners hear 中文 "没关系，我们再试一次。" (`public/audio/encourage/zh.mp3`); Chinese learners hear "Good try! Let's try again." (`public/audio/encourage/en.mp3`). Voices as in the 1.2.0 rules above. Muted when Settings → Sounds & vibration is off.
 
 ## Rules and gotchas
 
@@ -134,8 +137,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 ## Open items / next ideas
 
-1. **Voice licences before charging money.** Re-record the 240 practice clips, the intro and the encouragement with the clean voices above, or confirm the licences of the two old ones.
-   Then merge `claude/laughing-goldberg-u65ul2` → `main`, build the signed AAB, start the Play closed test, and create the Echo Plus products (`docs/echo-plus.md`).
+1. Merge `claude/laughing-goldberg-u65ul2` → `main`, build the signed AAB, start the Play closed test, and create the Echo Plus products (`docs/echo-plus.md`).
 2. Measure Say it speed on real (older) phones; if Whisper base is often >8 s, make Fast the default.
 3. Real-voice accuracy check (benchmarks used the app's own TTS clips).
 4. Content: more role-plays and courses. Hospital, renting, bank, trains, parcels and home repairs exist since 1.2.0.
