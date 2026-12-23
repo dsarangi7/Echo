@@ -1,6 +1,6 @@
 import type { Lang } from "../practice/types";
 import { loadSoundOf } from "../practice/zhSound";
-import { hasEnding, needsSecondPass } from "./said-all";
+import { better, hasEnding, lostOpening, needsSecondPass } from "./said-all";
 import {
   DOWNLOAD_LABEL,
   MODEL_LOAD_ERROR,
@@ -214,9 +214,12 @@ export function ensureModel(): Promise<void> {
 export async function transcribe(audio: Float32Array, lang: Lang, line = ""): Promise<string> {
   const hinted = await listen(audio, lang, line);
   if (line && lang === "zh") await loadSoundOf();
-  if (!needsSecondPass(audio, lang, line, hinted)) return hinted;
-  const plain = await listen(audio, lang, "");
-  return hasEnding(lang, line, plain) ? hinted : plain;
+  if (needsSecondPass(audio, lang, line, hinted)) {
+    const plain = await listen(audio, lang, "");
+    return hasEnding(lang, line, plain) ? better(lang, line, hinted, plain) : plain;
+  }
+  if (line && lostOpening(lang, line, hinted)) return better(lang, line, hinted, await listen(audio, lang, ""));
+  return hinted;
 }
 
 function listen(audio: Float32Array, lang: Lang, initialPrompt: string): Promise<string> {

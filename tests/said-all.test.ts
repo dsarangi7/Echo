@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadSoundOf } from "../src/practice/zhSound";
-import { expectedSeconds, hasEnding, needsSecondPass, spokenSeconds, tooShortFor } from "../src/speech/said-all";
+import { better, expectedSeconds, hasEnding, lostOpening, needsSecondPass, spokenSeconds, tooShortFor } from "../src/speech/said-all";
 
 /** `quiet` seconds, then `sound` seconds of tone, then `quiet` again. */
 function clip(sound: number, quiet = 0.5): Float32Array {
@@ -57,9 +57,23 @@ describe("saying the whole line", () => {
     expect(needsSecondPass(half, "en", "", EN)).toBe(false);
   });
 
+  it("listens again when the hint made Whisper skip a short first sentence", () => {
+    const line = "Of course. I'll call you if anything changes.";
+    const skipped = "I'll call you if anything changes.";
+    expect(lostOpening("en", line, skipped)).toBe(true);
+    expect(lostOpening("en", line, line)).toBe(false);
+    expect(lostOpening("en", line, "of course")).toBe(false);
+    // One sentence has no opening to skip, so a missed first word costs no extra time.
+    expect(lostOpening("en", "The truck is waiting at the gate.", "truck is waiting at the gate")).toBe(false);
+    expect(lostOpening("zh", "好的。我马上来。", "我马上来")).toBe(true);
+    expect(better("en", line, skipped, "Of course, I'll call you if anything changes.")).toContain("Of course");
+    expect(better("en", line, skipped, "call you")).toBe(skipped);
+  });
+
   it("is applied inside transcribe, so Practice, Coach and the daily puzzle all get it", () => {
     const stt = readFileSync("src/speech/stt.ts", "utf8");
     expect(stt).toContain("needsSecondPass(audio, lang, line, hinted)");
+    expect(stt).toContain("lostOpening(lang, line, hinted)");
     expect(stt).toContain('listen(audio, lang, "")');
   });
 });

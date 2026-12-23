@@ -70,3 +70,19 @@ export function needsSecondPass(audio: Float32Array, lang: Lang, line: string, h
   if (!line || !tooShortFor(audio, lang, line)) return false;
   return Boolean(gradeTranscript(lang, line, hinted).marks) && hasEnding(lang, line, hinted);
 }
+
+/**
+ * The hint can also cost words. On a line of two sentences Whisper sometimes starts at the
+ * second one: "Of course. I'll call you" comes back as "I'll call you", although the learner
+ * said it all. Without the hint the opening is there, so it is worth another listen.
+ */
+export function lostOpening(lang: Lang, line: string, hinted: string): boolean {
+  if (!/[.?!。？！]/.test(line.trim().slice(0, -1))) return false;
+  const marks = gradeTranscript(lang, line, hinted).marks;
+  return Boolean(marks) && marks![0] === false && hasEnding(lang, line, hinted);
+}
+
+/** A second transcript, made without the hint, only counts here if it matches more of the line. */
+export function better(lang: Lang, line: string, hinted: string, plain: string): string {
+  return gradeTranscript(lang, line, plain).good > gradeTranscript(lang, line, hinted).good ? plain : hinted;
+}
