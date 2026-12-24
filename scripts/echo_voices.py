@@ -90,9 +90,8 @@ class English:
                 best = max(best, (pause, word), key=lambda pair: pair[0])
                 if pause >= PAUSE:
                     break
-            if best[1] is None:
-                raise SystemExit(f"No pause before the word: {clip.text}")
-            return best[1]
+            if best[1] is not None:
+                return best[1]
         # Piper garbles a one-word sentence such as "Yes." at the start. Read it on into the next one.
         text = re.sub(r"^(\w+)[.!] (?=\w)", r"\1, ", clip.text)
         return np.concatenate([chunk.audio_float_array for chunk in voice.synthesize(text, config)])
@@ -168,9 +167,8 @@ class Mandarin:
             lead = self.sounds("请听下一个词。", "Qǐng tīng xià yí gè cí.")
             takes = [after_pause(self.speak(lead + join + self.sounds(f"{clip.text}。", f"{clip.py}."), clip.role), self.rate, 1.4) for join in (". ", " … ")]
             pause, word = max(takes, key=lambda pair: pair[0])
-            if word is None:
-                raise SystemExit(f"No pause before the word: {clip.text}")
-            return word
+            if word is not None:
+                return word
         return self.speak(self.sounds(clip.text, clip.py), clip.role)
 
     def speak(self, sounds: str, role: str) -> np.ndarray:

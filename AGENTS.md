@@ -4,10 +4,10 @@ Handover notes for any coding agent working on this repo. Read this first, then 
 
 ## What the app is
 
-课猫 Echo is a free speaking-practice app for **English and Chinese**, built for people living and working in China (office/factory English; Chinese for work documents, Didi, Meituan, shopping, tea house, supermarket). One sentence card at a time: **Hear it** plays a recorded clip, **Say it** records the learner and marks matched words (English) or pinyin syllables (Chinese). Scoring is a count of matches, never an accent percentage. A **Translate** tab translates EN↔中文. **Puzzles** and **Coach** (1.2.0) turn the same lines into puzzles, a daily warm-up, role-plays and study courses. **Echo Plus** is an optional Google Play purchase.
+课猫 Echo is a free speaking-practice app for **English and Chinese**, built for two groups: people in China learning English (the main market), and English speakers, many in the USA, learning Chinese. One sentence card at a time: **Hear it** plays a recorded clip, **Say it** records the learner and marks matched words (English) or pinyin syllables (Chinese). Scoring is a count of matches, never an accent percentage. 1.3.0 has five tabs at the bottom: **Home, Puzzles, Learn, Watch, More**. Around the lessons there are puzzles, word games, a coach, role-plays, study courses, animated shows, friends and challenges, and Translate. **Echo Plus** is an optional Google Play purchase.
 
 - Owner's goal: a polished **Google Play** app (closed testing first), and later Chinese Android stores.
-- Package `com.ayk.echo`. Current version **1.2.0 / versionCode 9**.
+- Package `com.ayk.echo`. Current version **1.3.0 / versionCode 10**.
 - Live web: GitHub Pages `https://dsarangi7.github.io/Echo/` (base `/Echo/`, deploys from `main` only) and Vercel `https://echo-psi-ashen.vercel.app` (base `/`; previews per branch).
 
 ## Stack
@@ -17,7 +17,8 @@ Handover notes for any coding agent working on this repo. Read this first, then 
 - Hear it: pre-generated MP3s in `public/audio/{en,zh}/NNN.mp3` (`scripts/generate-audio.py`). Voices for every clip: `scripts/echo_voices.py`.
 - Role-play, course and coach clips: `public/audio/coach/{en,zh}/<fnv1a of the text>.mp3` (`scripts/generate-coach-audio.py`).
 - Android: Capacitor 8 shell in `android/` (local notifications, haptics, app/Back button, Google Play Billing through `@capgo/native-purchases`).
-- Tests: Vitest (`tests/`), ~240 tests. PWA via vite-plugin-pwa (web only, not in the Capacitor build).
+- Friends server: `server/` (plain `Request` → `Response`, Postgres), served by `api/echo.ts` on Vercel or `server/node.ts` anywhere. Closed until `DATABASE_URL` exists. See `docs/friends-server.md`.
+- Tests: Vitest (`tests/`), ~290 tests. `tests/community.test.ts` runs the real SQL on PGlite. PWA via vite-plugin-pwa (web only, not in the Capacitor build).
 
 ## Commands
 
@@ -28,6 +29,7 @@ npm test               # vitest run — must stay green
 npm run build          # web build (Whisper tiny only)
 CAPACITOR=1 npm run build && npx cap sync android   # app build (tiny + base)
 npm run android:bundle # signed AAB — needs Android SDK + the owner's `echo` keystore (owner's machine only)
+npm run server         # friends server on :8787, in memory without DATABASE_URL (then VITE_ECHO_API=http://localhost:8787/api/echo npm run dev)
 npm run fonts          # re-subset Chinese serif font after editing sentence text
 npm run pinyin         # regenerate `py` pinyin and the Chinese word tiles after editing sentences
 node scripts/play-screenshots.cjs   # retake the eight Play phone screenshots (steps in the file)
@@ -38,7 +40,11 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 | Area | Files |
 | --- | --- |
-| App shell, top tabs | `src/App.tsx`, `src/components/ModeNav.tsx` |
+| App shell, tabs | `src/App.tsx`, `src/ui/go.tsx` (`useGo()` opens any screen), `src/components/home/` (`Bars.tsx`, `HomePanel.tsx`, `PlaySheet.tsx`), `LearnPanel.tsx`, `WatchPanel.tsx`, `MorePanel.tsx`, `ProfilePage.tsx` |
+| Two editions | `src/ui/first.tsx`: write labels as `<Two en zh>` (bold + small), `<Both>` (one line) or `<One>`; `src/practice/goals.ts` (what for, which lessons first) |
+| Word games | `src/games/` (`bank.ts` words, `pairs.ts`, `families.ts`, `ink.ts`, `lesson.ts`, `store.ts` daily marks and limits), `src/components/games/` |
+| Friends | `src/friends/` (`code.ts` challenge codes, `duels.ts`, `account.ts`, `api.ts`), `src/components/friends/`, `server/`, `api/echo.ts` |
+| Watch | `src/coach/watch.ts`, `src/components/play/WatchPlayer.tsx` |
 | Practice screen | `src/components/PracticePanel.tsx`, `FlashCard.tsx`, `TargetSentence.tsx`, `PackPicker.tsx` |
 | Practice state / Say it flow | `src/practice/usePractice.ts` |
 | Scoring | `src/practice/score.ts`, `src/practice/zhSound.ts`, `src/data/t2s.json` |
@@ -51,15 +57,32 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 | Cat character | `src/components/CatFigure.tsx` (drawing + moods), `CatMascot.tsx` (landing), `src/ui/season.ts` |
 | Stamp / sound / haptics | `src/components/SealStamp.tsx`, `src/ui/feedback.ts` |
 | Settings & prefs | `src/components/SettingsSheet.tsx`, `src/ui/prefs.ts`, `src/ui/theme.ts` |
-| Styles | `src/index.css` (base, older), `src/design.css` (1.1.0 design layer), `src/play.css` (1.2.0 screens, loaded last), `src/fonts.css` (generated) |
-| Sentence data | `src/data/pack-en.json`, `pack-zh.json` (`zh`, `py`, `en`, `set`, `zhSet`), `intro.json`, `coach-scenes.json`, `coach-courses.json`, `twin-sounds.json`, `zh-words.json` (word tiles, generated) |
+| Styles | `src/index.css` (base, older), `src/design.css` (1.1.0 design layer), `src/play.css` (1.2.0 screens), `src/shell.css` (1.3.0, loaded last), `src/fonts.css` (generated) |
+| Sentence data | `src/data/pack-en.json`, `pack-zh.json` (`zh`, `py`, `en`, `set`, `zhSet`), `intro.json`, `coach-scenes.json`, `coach-courses.json`, `twin-sounds.json`, `zh-words.json` (word tiles, generated), `word-topics.json` (word bank), `en-guess.json` (words Ink word accepts) |
 | Android | `android/`, `capacitor.config.ts`, `docs/android.md` |
-| Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.2.0.md`, `docs/echo-plus.md`, `docs/play-store/` |
+| Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.3.0.md`, `docs/echo-plus.md`, `docs/play-store/` |
+
+## 1.3.0 — new Home, word games, friends, Watch, two editions
+
+**Decisions**
+- The owner wanted the *layout* of a well-known chess app's home screen. Only the layout is shared. Every drawing, name, color and text is ours. Keep it that way: copied art can get the app removed from Google Play, and a test forbids other products' names in `src`.
+- **Accounts are a name and a password.** No email, no phone, no chat. If you add any of those, the privacy page, the delete-data page, the Data safety answers and the content rating all change.
+- **Challenge codes work without a server** (`EC1.…` = game, seed, name, score, checksum). The game is rebuilt from the seed, so both people must have the same word bank and the same rules. When you change `word-topics.json`, the packs, or how a game is made, people on two versions get different games for one code. Then raise `MARK` in `src/friends/code.ts` to `EC2`, so an old app refuses the code and does not show a wrong game.
+- The other player's score stays hidden until you have played, both in the app and on the server.
+- The cat opponent says it is the cat. Never dress up a bot as a person.
+- Days follow the phone's time zone (`followDeviceCalendar` in `src/practice/shanghai.ts`). The old function names still say Shanghai.
+- Word decks (`WordCard`, `useWordDeck`) are still in the code but nothing opens them. The word games took their place.
+
+**Rules**
+- New pack lines go at the **end** of the pack. The index is the clip's file name and the learner's saved place.
+- A word for the bank needs English, 汉字 and pinyin in `word-topics.json`. Then run `npm run pinyin` (it fills `also`, so that a word never fits two families, and fails on a misfit), `scripts/generate-coach-audio.py`, and the tests.
+- Single words are recorded with a lead-in ("The next word is, …") that is cut off afterwards (`after_pause` in `scripts/echo_voices.py`). Both voices mumble a word that stands alone.
+- Imports in `server/` and `api/` need the `.js` ending, or Vercel cannot load them.
 
 ## 1.2.0 — puzzles, coach, Echo Plus (merged to `main` 2026-12-23)
 
 **What was added**
-- Tabs: Practice, Translate, Puzzles, Coach.
+- Tabs then: Practice, Translate, Puzzles, Coach.
 - Puzzles: order, ear, gap, tone (中文 only), twin, reply. Everything is made from the app's own lines and clips, so a new sentence joins by itself. "order" has two decoy tiles in hard mode. Ratings are Elo-style, 400–2400, start 800.
 - Daily puzzle: seeded by language + Shanghai day, so everyone gets the same one and no server is needed.
 - Coach: warm-up (5 lines), 16 role-plays, 10 courses, tips that name the missed word.
@@ -108,10 +131,10 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 **Android / Play**
 - New adaptive launcher icon (cat in red seal) incl. monochrome (themed icons), round icon, splash (paper), Android 12 splash attributes, notification color → seal red.
 - Web icons, favicon, Play hi-res icon, feature graphic, phone screenshots (1080×2160) regenerated.
-- versionCode 8 / versionName 1.1.0. `docs/closed-testing-1.2.0.md` (was 1.1.0): build steps, release notes (EN/中文), tester checklist. New personal Play accounts need **12 testers opted in for 14 consecutive days** before production.
+- versionCode 8 / versionName 1.1.0. `docs/closed-testing-1.3.0.md` (was 1.1.0): build steps, release notes (EN/中文), tester checklist. New personal Play accounts need **12 testers opted in for 14 consecutive days** before production.
 
 ### Commit 2 — "Hide Word decks" (`fa59ea2`)
-- Top tabs are now **Practice first, Translate second**. Word decks are hidden with `SHOW_WORD_DECKS = false` in `src/App.tsx` (code kept; flip to `true` to restore). A saved "words" mode falls back to Practice.
+- Practice first, Translate second, word decks hidden. (Replaced by the tabs of 1.3.0.)
 - Play screenshots/listing/release notes updated to match.
 
 ### Commit 3 — AGENTS.md (`06b73b4`)
@@ -137,7 +160,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 ## Open items / next ideas
 
-1. Build the signed AAB from `main`, start the Play closed test, and create the Echo Plus products (`docs/echo-plus.md`).
+1. Build the signed AAB from `main`, start the Play closed test (`docs/closed-testing-1.3.0.md`), create the Echo Plus products (`docs/echo-plus.md`), and connect a database to open friends accounts (`docs/friends-server.md`). In mainland China `*.vercel.app` is often blocked, so accounts there need another address.
 2. Measure Say it speed on real (older) phones; if Whisper base is often >8 s, make Fast the default.
 3. Real-voice accuracy check (benchmarks used the app's own TTS clips).
 4. Content: more role-plays and courses. Hospital, renting, bank, trains, parcels and home repairs exist since 1.2.0.

@@ -74,12 +74,10 @@ export function ReminderControl({ enabled, time, note, onChange }: Props) {
       <p className="reminder-note" id="reminder-note" role="status">
         {status ? (
           <>
-            <span className="saved">{status.en}</span>
-            <small>{status.zh}</small>
+            <Two as="span" en={status.en} zh={status.zh} />
           </>
         ) : null}
-        <span className="hint">{REMINDER_HONESTY.en}</span>
-        <small>{REMINDER_HONESTY.zh}</small>
+        <Two as="span" en={REMINDER_HONESTY.en} zh={REMINDER_HONESTY.zh} />
       </p>
     </div>
   );

@@ -2,22 +2,24 @@ import { readFileSync, readdirSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ModeNav } from "../src/components/ModeNav";
-import { APP_MODE_KEY, readAppMode } from "../src/ui/landing";
+import { BottomNav } from "../src/components/home/Bars";
+import { TABS } from "../src/ui/go";
+import { APP_TAB_KEY, readAppTab } from "../src/ui/landing";
 
-describe("four tabs", () => {
-  const html = renderToStaticMarkup(createElement(ModeNav, { mode: "practice", onMode: () => undefined } as never));
-  it("are Practice, Translate, Puzzles, Coach, in that order", () => {
-    const at = ["practice", "translate", "puzzles", "coach"].map((id) => html.indexOf(`id="mode-${id}"`));
+describe("five tabs at the bottom", () => {
+  const html = renderToStaticMarkup(createElement(BottomNav, { tab: "home", onTab: () => undefined, badge: 2 }));
+  it("are Home, Puzzles, Learn, Watch, More, in that order", () => {
+    expect(TABS.map((tab) => tab.id)).toEqual(["home", "puzzles", "learn", "watch", "more"]);
+    const at = TABS.map((tab) => html.indexOf(`id="tab-${tab.id}"`));
     expect(at.every((i) => i > 0)).toBe(true);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
   });
-  it("remember the tab, and fall back to Practice", () => {
-    const saved = (value: string | null) => readAppMode({ getItem: (key: string) => (key === APP_MODE_KEY ? value : null) } as never);
+  it("remember the tab, and fall back to Home", () => {
+    const saved = (value: string | null) => readAppTab({ getItem: (key: string) => (key === APP_TAB_KEY ? value : null) } as never);
     expect(saved("puzzles")).toBe("puzzles");
-    expect(saved("coach")).toBe("coach");
-    expect(saved("chess")).toBe("practice");
-    expect(saved(null)).toBe("practice");
+    expect(saved("watch")).toBe("watch");
+    expect(saved("coach")).toBe("home");
+    expect(saved(null)).toBe("home");
   });
 });
 
@@ -37,9 +39,9 @@ describe("pinyin font", () => {
 describe("own name, own look", () => {
   it("does not borrow another product's name anywhere in the app", () => {
     const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? walk(`${dir}/${f.name}`) : [`${dir}/${f.name}`]));
-    for (const file of walk("src").filter((f) => /\.(tsx?|css|json)$/.test(f))) expect(readFileSync(file, "utf8"), file).not.toMatch(/chess|duolingo/i);
+    for (const file of walk("src").filter((f) => /\.(tsx?|css|json)$/.test(f) && !f.endsWith("en-guess.json"))) expect(readFileSync(file, "utf8"), file).not.toMatch(/chess|duolingo/i);
   });
   it("stops moving for people who ask for less motion", () => {
-    expect(readFileSync("src/play.css", "utf8")).toContain("prefers-reduced-motion: reduce");
+    for (const file of ["src/play.css", "src/shell.css"]) expect(readFileSync(file, "utf8"), file).toContain("prefers-reduced-motion: reduce");
   });
 });

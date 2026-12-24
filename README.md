@@ -1,6 +1,15 @@
 # 课猫 Echo
 
-**1.2.0 — puzzles, a coach, and Echo Plus.** Four tabs: Practice, Translate, Puzzles, Coach.
+**1.3.0 — a new Home, word games, friends, and Watch.** Tabs at the bottom: Home, Puzzles, Learn, Watch, More.
+
+- **Two editions of one app.** Someone learning Chinese reads the app in English with small Chinese. Someone learning English reads it in Chinese with small English. Settings → App language can fix it either way. The welcome screen asks what you are learning and what for, and puts those lessons first.
+- **Word games.** Quick pairs 快手配对 (one minute), Four families 四家团圆 (sixteen words, four hidden groups), Ink word 墨猜 (a hidden word, letter by letter; for Chinese its pinyin), and Speak-off 口语对决 (the same five lines, said out loud). Daily ones are the same for everyone. They use a bank of about 500 words in `src/data/word-topics.json`, each with a recorded clip.
+- **Friends.** A challenge travels as a code in any chat app, with no account and no server. With an account (a name and a password, nothing else) learners add friends, find someone at their level and see results. There is no chat. The server is `api/echo.ts` + `server/`, and stays closed until a database is connected: [docs/friends-server.md](docs/friends-server.md).
+- **Watch 看戏.** Every role-play as a short animated show with subtitles, slow speed, and “play a part yourself”.
+- **100 new lines.** Chinese: first words, eating out, family dinner, making friends, getting around. English: everyday chat, cafes, travel, school and exams, talking about China. Four new role-plays.
+- **The day is the learner's own.** Streaks and daily games follow the time zone of the phone, not Shanghai.
+
+**1.2.0 — puzzles, a coach, and Echo Plus.**
 
 - **Puzzles 解题.** Six kinds made from the app's own lines: Build it (word order), Good ear (which line did you hear), Fill the gap, Hear the tone (Chinese), Twin sounds, Best reply. Each has a rating and so does the learner (Elo-style, Paper → Bamboo → Ink → Silk → Jade → Master seal). One daily puzzle, the same for everyone that Shanghai day: hear it, build it, say it. One incense 一炷香 is three minutes or three misses.
 - **Coach 教练.** The cat in glasses. A five-line warm-up each day from what is due (a clear line returns after 1, 3, 7, 16, 35 days; a missed one the same day), 16 role-plays (8 per language) where the other person talks and you answer out loud, and 10 study courses. After a miss it names the words that did not come through and gives the usual fix for that sound. It never claims to have heard an accent.
@@ -10,7 +19,7 @@
 
 All progress stays on the device. Every recording uses a voice that may be used in a paid app: Piper's `en_US-kristin` and `en_US-norman` for English (public-domain recordings) and Kokoro v1.1-zh for Chinese (Apache 2.0).
 
-**1.1.0 — the redesign.** Ink on rice paper with one red seal. Echo the cat is a character now: it listens (ears up, reacting to your voice), thinks while Whisper works, cheers on a clear line, worries on a miss, naps when left alone, and wears a scarf and lantern at Spring Festival (Asia/Shanghai calendar). A Clear presses a 很好 seal onto the card; a Partial presses 加油. Pinyin can be tone-colored. Taps and stamps have sound and vibration (Settings can turn each off). Fonts are self-hosted (Fraunces + a Noto Serif SC subset, `npm run fonts`) because Google Fonts does not load in mainland China. Icons, splash and Play graphics come from `scripts/make-brand-art.cjs`. Closed-testing steps: `docs/closed-testing-1.2.0.md`.
+**1.1.0 — the redesign.** Ink on rice paper with one red seal. Echo the cat is a character now: it listens (ears up, reacting to your voice), thinks while Whisper works, cheers on a clear line, worries on a miss, naps when left alone, and wears a scarf and lantern at Spring Festival (Asia/Shanghai calendar). A Clear presses a 很好 seal onto the card; a Partial presses 加油. Pinyin can be tone-colored. Taps and stamps have sound and vibration (Settings can turn each off). Fonts are self-hosted (Fraunces + a Noto Serif SC subset, `npm run fonts`) because Google Fonts does not load in mainland China. Icons, splash and Play graphics come from `scripts/make-brand-art.cjs`. Closed-testing steps: `docs/closed-testing-1.3.0.md`.
 
 **Speech scoring.** Whisper often writes traditional characters (會議) and picks a homophone for a syllable you said right (才购 for 采购). Chinese scoring now folds both sides to simplified (OpenCC character table, `src/data/t2s.json`) and compares toneless pinyin readings (pinyin-pro, loaded on the first Chinese Say it). On the app's own clips this took Whisper tiny from about 60% to 91% of syllables matched. The Android app also bundles **Whisper base** as the default *Accurate* model (93%, about 1.5× slower, +77 MB); *Fast* (tiny) is one tap away in Settings. The website ships tiny only — the build deletes `models/Xenova/whisper-base` unless `CAPACITOR=1`.
 
@@ -45,7 +54,7 @@ No paid API keys. Nothing is sent to Google Cloud, Azure, or OpenAI.
 
 Chinese pinyin is pack data, not something the page builds. Each line in `src/data/pack-zh.json` has `py` (what you read) and `zh` (the characters). Hear it plays the recorded clip for that line, and if the clip cannot play the device voice speaks `zh`. Say it asks Whisper to transcribe Chinese and compares that transcript to `zh`, then paints the matching pinyin syllables. The cat's Chinese greeting is the same: `py` on `src/data/intro.json` is what you read, and the spoken line stays `zh`. `npm run pinyin` rewrites `py` with pinyin-pro (tone marks, neutral tone, and 一/不 sandhi) after a sentence edit. A few office words are overridden in that script — 重开, 公差, 超差, 起订量, 零点一, 送货单一起, 课猫 — and 这儿 is written `zhèr`. Class lines also override 买东西, 裙子, 华为, 试试, and 点儿.
 
-**Hear it** plays a small pack of MP3s, about **3 MB for all 240 lines**. They were made with free voices:
+**Hear it** plays a small pack of MP3s, about **5 MB for all 340 lines**. They were made with free voices:
 
 - English: [Piper](https://github.com/rhasspy/piper) `en_US-kristin-medium` (female, US, public-domain recordings)
 - 中文: [Kokoro v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) `zf_003` (female, Mandarin, Apache 2.0)

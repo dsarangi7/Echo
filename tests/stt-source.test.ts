@@ -65,7 +65,7 @@ describe("Say it does not use Google speech recognition", () => {
     expect(readFileSync("src/components/PracticePanel.tsx", "utf8")).toContain("Try again");
     expect(readFileSync("src/components/PracticePanel.tsx", "utf8")).toContain("recognition_fail");
     expect(readFileSync("src/components/TargetSentence.tsx", "utf8")).toContain('"unk"');
-    expect(readFileSync("src/App.tsx", "utf8")).toContain("practice.introduce()");
+    expect(readFileSync("src/App.tsx", "utf8")).toContain("onIntroduce={practice.introduce}");
     expect(readFileSync("src/components/CatMascot.tsx", "utf8")).toContain('id="cat-intro"');
   });
 });
@@ -91,8 +91,8 @@ describe("vendored whisper tiny", () => {
 });
 
 describe("bundled voice pack", () => {
-  it("has 100 English and 140 Chinese clips", () => {
-    const expected: Record<string, number> = { en: 100, zh: 140 };
+  it("has 150 English and 190 Chinese clips", () => {
+    const expected: Record<string, number> = { en: 150, zh: 190 };
     for (const lang of ["en", "zh"]) {
       const count = expected[lang];
       const names = readdirSync(`public/audio/${lang}`).filter((name) => name.endsWith(".mp3")).sort();

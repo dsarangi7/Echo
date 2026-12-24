@@ -51,7 +51,7 @@ export function useFirst(): Lang {
       };
     },
     readFirst,
-    () => "en" as const,
+    readFirst,
   );
 }
 

@@ -216,15 +216,5 @@ describe("word practice wiring", () => {
     expect(panel).not.toContain("recordPracticeClearOrPartial");
     expect(panel).not.toContain("openPack");
     expect(panel).not.toContain("closePack");
-    const app = readFileSync("src/App.tsx", "utf8");
-    expect(app).toContain("wordDecksFor");
-    expect(app).toContain('wordDeck={shownMode === "words"}');
-    const nav = readFileSync("src/components/ModeNav.tsx", "utf8");
-    const translateAt = nav.indexOf('id="mode-translate"');
-    const practiceAt = nav.indexOf('id="mode-practice"');
-    const wordsAt = nav.indexOf('id="mode-words"');
-    expect(translateAt).toBeGreaterThan(-1);
-    expect(practiceAt).toBeLessThan(translateAt);
-    expect(translateAt).toBeLessThan(wordsAt);
   });
 });

@@ -23,7 +23,7 @@ import { HelpBlock } from "./HelpBlock";
 import { Gem } from "./Icons";
 import { ReminderControl } from "./ReminderControl";
 import { Wardrobe } from "./Wardrobe";
-import { Both, Two } from "../ui/first";
+import { Both, One, Two } from "../ui/first";
 
 type Props = {
   open: boolean;
@@ -145,7 +145,8 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
           <button type="button" className={plus.active ? "plus-banner is-on" : "plus-banner"} id="settings-plus" onClick={onPlus}>
             <Gem size={44} />
             <span>
-              <Two en={<>Echo Plus{plus.active ? " is on" : ""}</>} zh={plus.active ? "已开通 · 管理或恢复购买" : "More study content, no puzzle limits. 更多学习内容，不限题数。"} />
+              <b>Echo Plus</b>
+              <small>{plus.active ? <One en="Active. Manage or restore your purchase." zh="已开通。管理或恢复购买。" /> : <One en="Every role-play and course, and no limits on games." zh="全部情景和课程，游戏不限次数。" />}</small>
             </span>
           </button>
         ) : null}
@@ -190,7 +191,8 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
           id="tones"
           en="Tone colors"
           zh="声调颜色"
-          hint="Pinyin tones: 1 red · 2 amber · 3 jade · 4 indigo"
+          hint="Pinyin: 1 red, 2 amber, 3 jade, 4 indigo"
+          zhHint="拼音：一声红，二声黄，三声绿，四声蓝"
           on={prefs.toneColors}
           onChange={(toneColors) => setPrefs({ toneColors })}
         />
@@ -199,10 +201,11 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
           en="Sounds & vibration"
           zh="声音和振动"
           hint="Stamp, page flip, and a light buzz"
+          zhHint="盖章、翻页和轻轻振动"
           on={prefs.feedback}
           onChange={(feedback) => setPrefs({ feedback })}
         />
-        <PrefSwitch id="characters" en="Characters" zh="显示汉字" hint="Under the pinyin on practice cards" on={prefs.characters} onChange={(characters) => setPrefs({ characters })} />
+        <PrefSwitch id="characters" en="Characters" zh="显示汉字" hint="Under the pinyin on lesson cards" zhHint="课文卡片上，拼音下面" on={prefs.characters} onChange={(characters) => setPrefs({ characters })} />
         <section className="theme-block" id="app-language" aria-labelledby="app-language-label">
           <p className="theme-label" id="app-language-label">
             <Two en="App language" zh="界面语言" />
@@ -219,7 +222,7 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
         {accurateModelBundled() ? (
           <section className="theme-block" id="voice-model" aria-labelledby="voice-model-label">
             <p className="theme-label" id="voice-model-label">
-              <Two en="Voice model" zh="识别模型 · on this phone" />
+              <Two en="Voice model" zh="识别模型" />
             </p>
             <div className="theme-switch" role="group" aria-labelledby="voice-model-label">
               <button
@@ -229,7 +232,7 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
                 aria-pressed={voice === "accurate"}
                 onClick={() => pickVoice("accurate")}
               >
-                <Two as="span" en="Accurate" zh="准确 · base" />
+                <Two as="span" en="Accurate" zh="准确" />
               </button>
               <button
                 type="button"
@@ -238,7 +241,7 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
                 aria-pressed={voice === "fast"}
                 onClick={() => pickVoice("fast")}
               >
-                <Two as="span" en="Fast" zh="快速 · tiny" />
+                <Two as="span" en="Fast" zh="快速" />
               </button>
             </div>
           </section>
@@ -264,6 +267,7 @@ function PrefSwitch({
   en,
   zh,
   hint,
+  zhHint,
   on,
   onChange,
 }: {
@@ -271,13 +275,17 @@ function PrefSwitch({
   en: string;
   zh: string;
   hint: string;
+  zhHint: string;
   on: boolean;
   onChange: (next: boolean) => void;
 }) {
   return (
     <section className="theme-block pref-block" id={`pref-${id}`}>
       <p className="theme-label" id={`pref-${id}-label`}>
-        <Two en={en} zh={<>{zh} · {hint}</>} />
+        <Two en={en} zh={zh} />
+        <small className="pref-hint">
+          <One en={hint} zh={zhHint} />
+        </small>
       </p>
       <button
         type="button"

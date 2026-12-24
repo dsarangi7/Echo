@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig } from "framer-motion";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { Scene } from "./coach/content";
 import type { Run } from "./coach/plan";
 import { FriendsPage, type FriendsView } from "./components/friends/FriendsPage";
@@ -33,7 +33,7 @@ import { usePractice } from "./practice/usePractice";
 import { introLine, introReading } from "./speech/intro";
 import { useTranslate } from "./translate/useTranslate";
 import { startBackButton, useBack } from "./ui/back";
-import { setLearning } from "./ui/first";
+import { Both, Two, setLearning } from "./ui/first";
 import { GoContext, type GameStart, type Go, type Tab } from "./ui/go";
 import { clearLandingDismissed, readAppTab, readLandingDismissed, writeAppTab, writeLandingDismissed } from "./ui/landing";
 
@@ -43,8 +43,12 @@ type Over = { game: GameStart } | { run: Run } | { puzzles: PuzzleMode } | { wat
 /** A challenge link opens the app with the code after the #. */
 function codeInAddress(): string {
   if (typeof location === "undefined" || !location.hash.includes("EC1.")) return "";
-  const text = decodeURIComponent(location.hash.slice(1));
-  return decodeChallenge(text) ? text : "";
+  try {
+    const text = decodeURIComponent(location.hash.slice(1));
+    return decodeChallenge(text) ? text : "";
+  } catch {
+    return "";
+  }
 }
 
 export function App() {
@@ -54,7 +58,7 @@ export function App() {
   const [tab, setTab] = useState<Tab>(() => readAppTab(practiceLocalStorage()));
   const [page, setPage] = useState<"practice" | "translate" | null>(null);
   const [over, setOver] = useState<Over | null>(null);
-  const [linkCode] = useState(codeInAddress);
+  const [linkCode, setLinkCode] = useState(codeInAddress);
   const [friends, setFriends] = useState<FriendsView | null>(linkCode ? "code" : null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [plusOpen, setPlusOpen] = useState(false);
@@ -64,13 +68,10 @@ export function App() {
   const waiting = waitingCount(useCommunity());
   // Someone who opened a friend's challenge wants to play it, not to read a welcome.
   const [showLanding, setShowLanding] = useState(() => !linkCode && !readLandingDismissed(practiceLocalStorage()));
-  const shownLang = useRef<string | null>(null);
+  // Before the first render, so no label starts in the wrong language. Then before each paint.
+  useState(() => setLearning(lang));
+  useLayoutEffect(() => setLearning(lang), [lang]);
   const [startGoal] = useState(() => goalStore.read());
-  // Before the first paint, and again when the learner switches.
-  if (lang !== shownLang.current) {
-    shownLang.current = lang;
-    setLearning(lang);
-  }
 
   useEffect(() => startReminderRuntime(), []);
   useEffect(() => {
@@ -79,7 +80,16 @@ export function App() {
   }, []);
   useEffect(() => startBackButton(), []);
   useEffect(() => {
+    // The code leaves the address, so a reload does not open the same challenge again.
     if (linkCode) history.replaceState(null, "", location.pathname + location.search);
+    const follow = () => {
+      const code = codeInAddress();
+      if (!code) return;
+      setLinkCode(code);
+      setFriends("code");
+    };
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
   }, [linkCode]);
 
   // Friends: once at the start, then while Home is open and in front.
@@ -177,6 +187,10 @@ export function App() {
   const catFromTranslate = translate.catMode !== "idle";
   const practicing = page === "practice";
   const close = () => setOver(null);
+  const closeFriends = () => {
+    setFriends(null);
+    setLinkCode("");
+  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -243,14 +257,12 @@ export function App() {
             ) : null}
             {practice.slowHint ? (
               <p className="slow-hint" id="slow-hint" role="status">
-                <span>Say it is slow on this phone. Switch to the Fast voice model? 这台手机识别有点慢，换成快速模型吗？</span>
+                <Both en="Say it is slow on this phone. Switch to the Fast voice model?" zh="这台手机识别有点慢，换成快速模型吗？" />
                 <button type="button" className="act primary" onClick={practice.useFastModel}>
-                  <b>Use Fast</b>
-                  <small>换成快速</small>
+                  <Two en="Use Fast" zh="换成快速" />
                 </button>
                 <button type="button" className="act ghost" onClick={practice.dismissSlowHint}>
-                  <b>Keep</b>
-                  <small>不用了</small>
+                  <Two en="Keep" zh="不用了" />
                 </button>
               </p>
             ) : null}
@@ -265,7 +277,7 @@ export function App() {
 
         <AnimatePresence>
           {statsOpen ? <ProfilePage key="stats" lang={lang} onClose={() => setStatsOpen(false)} /> : null}
-          {friends && !showLanding ? <FriendsPage key="friends" lang={lang} view={friends} code={linkCode} onClose={() => setFriends(null)} /> : null}
+          {friends && !showLanding ? <FriendsPage key={`friends-${linkCode}`} lang={lang} view={friends} code={linkCode} onClose={closeFriends} /> : null}
           {over && "puzzles" in over ? <PuzzlePlay key={`p-${over.puzzles}`} mode={over.puzzles} lang={lang} plus={plus.active} onClose={close} onPlus={go.plus} /> : null}
           {over && "game" in over ? <GamePlay key={`g-${over.game.game}-${over.game.serverId ?? over.game.duel?.id ?? over.game.to?.id ?? ""}`} start={over.game} lang={lang} set={practice.item.set} plus={plus.active} onClose={close} /> : null}
           {over && "run" in over ? <CoachRun key={over.run.id} run={over.run} plus={plus.active} onClose={close} onPlus={go.plus} /> : null}

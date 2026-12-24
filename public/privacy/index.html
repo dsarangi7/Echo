@@ -57,7 +57,7 @@
     <header>
       <p class="kicker">课猫 Echo · com.ayk.echo</p>
       <h1>Privacy policy</h1>
-      <p class="kicker">隐私政策 · Last updated 22 December 2026</p>
+      <p class="kicker">隐私政策 · Last updated 24 December 2026</p>
       <nav>
         <a href="#en">English</a>
         <a href="#zh">中文</a>
@@ -77,7 +77,22 @@
         </p>
 
         <h2>What the app does not do</h2>
-        <p>There is no account, sign-in, or profile. The app does not show ads, and it does not include an analytics, advertising, or crash-reporting SDK. It does not ask for your name, email, phone number, contacts, photos, or location. It does not sell data. Practice audio is not uploaded.</p>
+        <p>You do not need an account. Lessons, puzzles, games, Watch and Translate work without one. The app does not show ads, and it does not include an analytics, advertising, or crash-reporting SDK. It never asks for your email, phone number, contacts, photos, or location. It does not sell data. Practice audio is not uploaded. There is no chat, so nobody can send you a message.</p>
+
+        <h2>Friends: an account is your choice</h2>
+        <p>If you join to play with friends, the app sends the following to the Echo friends server, over HTTPS, and the server keeps it until you delete your account:</p>
+        <ul>
+          <li>The name you choose (it does not have to be your own), the animal face, and the language you are learning.</li>
+          <li>Your password and recovery code, stored only in a scrambled form (scrypt) that cannot be read back.</li>
+          <li>Your puzzle ratings and your current streak.</li>
+          <li>Friend requests, friends, the people you block or report, and the scores of your challenges.</li>
+          <li>When you joined and when the app last connected.</li>
+        </ul>
+        <p>Other learners can see your name, face, ratings and streak. “Suggest me to other learners” can be turned off in Friends, and then only people who know your name can find you. Your lines, recordings, translations and purchases are never sent.</p>
+        <p>To stop password guessing and spam, the server counts tries for each connection. It keeps the internet address only as a scrambled code that changes every hour or sooner, and clears old codes regularly. The company that hosts the server handles the address too, as with any website.</p>
+        <p>The server is a service run by the developer on Vercel, with a hosted Postgres database. They can be outside your country. If the friends server is switched off, the app says so and everything else works.</p>
+        <p>Delete the account at any time in the app: Friends → My account → Delete account. It is erased at once, with your friends list and scores.</p>
+        <p>A <b>challenge code</b> needs no account. The code itself holds the game, your score, and the name and face you chose on this device. It goes only where you paste it.</p>
 
         <h2>Data that stays on this device</h2>
         <p>Progress is stored in the browser or WebView on the device, not on a server run by the developer. Clearing the site data, or uninstalling the Android app, deletes it. The keys are:</p>
@@ -85,10 +100,13 @@
           <li><code>echo-practice-lang</code> — English or 中文.</li>
           <li><code>echo-practice-index</code> — which sentence card was open.</li>
           <li><code>echo-hear-pace</code> — Hear it speed, per language.</li>
-          <li><code>echo-practice-streak</code> — current streak, best streak, and the Shanghai calendar days that counted.</li>
+          <li><code>echo-practice-streak</code> — current streak, best streak, and the days that counted.</li>
           <li><code>echo-practice-reminder</code> — whether the reminder is on, and the clock time you picked (<code>HH:MM</code> on the device).</li>
           <li><code>echo-office-words</code> — Office words review progress.</li>
-          <li><code>echo-color-theme</code>, <code>echo-landing-dismissed</code>, <code>echo-app-mode</code>, <code>echo-match-tip</code>, <code>echo-whisper-interstitial</code> — appearance and one-time notices.</li>
+          <li><code>echo-app-tab</code>, <code>echo-goal</code>, <code>echo-watched</code> — the open tab, what you are learning for, and the shows you have seen.</li>
+          <li><code>echo-games</code>, <code>echo-duels</code> — your best word-game scores, today’s games, and challenges on this device.</li>
+          <li><code>echo-profile</code>, <code>echo-account</code> — the name and face you chose, and, if you joined, the key that keeps you signed in.</li>
+          <li><code>echo-color-theme</code>, <code>echo-landing-dismissed</code>, <code>echo-match-tip</code>, <code>echo-whisper-interstitial</code> — appearance and one-time notices.</li>
           <li><code>echo-prefs</code>, <code>echo-voice-model</code>, <code>echo-slow-hint-seen</code>, <code>echo-outfit</code> — sound, tone-color and voice-model settings, and what the cat wears.</li>
           <li><code>echo-puzzles</code> — puzzle rating, the days you solved the daily puzzle, and today’s puzzle count.</li>
           <li><code>echo-line-memory</code>, <code>echo-coach</code>, <code>echo-seals-seen</code> — which practice lines are due again, finished role-plays, courses and warm-ups, and the seals already shown.</li>
@@ -151,7 +169,7 @@
         <p>
           The daily reminder and the Monday streak summary are scheduled on the device. Nothing is sent to a
           push service. The notification shows a fixed title (<code>课猫 Echo</code>) and a sentence that can
-          include how many Shanghai days you practiced. You choose the clock time. Leaving the switch off
+          include how many days you practiced. You choose the clock time. Leaving the switch off
           schedules nothing. The website may also show a local notification through the browser’s service
           worker. That still does not contact a developer server.
         </p>
@@ -163,7 +181,7 @@
             <tr><th>Permission</th><th>Why it is there</th></tr>
           </thead>
           <tbody>
-            <tr><td>Internet</td><td>Translate calls MyMemory. The website also loads its own speech-model files on first use. The Android package already contains those files.</td></tr>
+            <tr><td>Internet</td><td>Translate calls MyMemory. Friends calls the Echo friends server, if you join. The website also loads its own speech-model files on first use. The Android package already contains those files.</td></tr>
             <tr><td>Microphone (<code>RECORD_AUDIO</code>)</td><td>Say it and Translate’s Speak button. A microphone is not required to install the app.</td></tr>
             <tr><td>Modify audio settings</td><td>Switch Hear it to playback and Say it to play-and-record. The app does not record phone calls.</td></tr>
             <tr><td>Notifications (<code>POST_NOTIFICATIONS</code>)</td><td>Show the reminder you turned on. Android 13+ asks you first.</td></tr>
@@ -176,11 +194,11 @@
         </table>
 
         <h2>Children</h2>
-        <p>课猫 Echo is not directed at children under 13. It does not knowingly collect personal information from children. The sentences are office, shopping, taxi, and class phrases.</p>
+        <p>课猫 Echo is not directed at children under 13. It does not knowingly collect personal information from children. An account is for people aged 16 or older, and the app asks before it makes one.</p>
 
         <h2>Deletion and retention</h2>
         <p>
-          The developer does not keep an account or a copy of your practice data. Delete on-device data by
+          If you joined Friends, delete the account in the app and the server copy is gone at once. The developer keeps no other copy of your practice data. Delete on-device data by
           clearing the site’s storage, or by uninstalling the Android app. Turn off Android backup if you do
           not want Google to keep a backup in your Google account. For a Translate sentence already sent to
           MyMemory, contact MyMemory; the developer cannot erase their logs. Steps:
@@ -191,7 +209,7 @@
         </p>
 
         <h2>Changes</h2>
-        <p>If this policy changes, the page and the “Last updated” date will change. The current date is 22 December 2026.</p>
+        <p>If this policy changes, the page and the “Last updated” date will change. The current date is 24 December 2026.</p>
       </article>
 
       <article lang="zh-CN" id="zh">
@@ -206,7 +224,22 @@
         </p>
 
         <h2>应用不做什么</h2>
-        <p>没有账号、登录或个人资料。没有广告，也没有统计、广告或崩溃上报组件。不会向你索取姓名、邮箱、电话、通讯录、照片或位置。不出售数据。练习时的录音不会上传。</p>
+        <p>不需要账号。课文、解题、游戏、看戏和翻译都可以直接用。没有广告，也没有统计、广告或崩溃上报组件。不会向你索取邮箱、电话、通讯录、照片或位置。不出售数据。练习时的录音不会上传。应用里没有聊天，没有人能给你发消息。</p>
+
+        <h2>好友：账号由你选择</h2>
+        <p>如果你为了和好友一起玩而加入，应用会通过 HTTPS 把下面这些发给 Echo 好友服务器，服务器会保存到你删除账号为止：</p>
+        <ul>
+          <li>你取的名字（不必是真名）、动物头像，以及你在学哪种语言。</li>
+          <li>密码和找回码。只保存加密后的结果（scrypt），无法还原。</li>
+          <li>解题等级分和当前连续天数。</li>
+          <li>好友申请、好友、你屏蔽或举报的人，以及挑战的成绩。</li>
+          <li>加入的时间和应用最近一次连接的时间。</li>
+        </ul>
+        <p>其他学习者能看到你的名字、头像、等级分和连续天数。你可以在「好友」里关掉「把我推荐给其他学习者」，这样只有知道你名字的人才能找到你。你练的句子、录音、翻译和购买都不会发送。</p>
+        <p>为了防止猜密码和骚扰，服务器会按连接计算尝试次数。网络地址只以加密后的代码保存，最多一小时就换一次，旧的会定期清除。和任何网站一样，托管服务器的公司也会处理这个地址。</p>
+        <p>服务器由开发者运行在 Vercel 上，并使用托管的 Postgres 数据库。它们可能在你所在的国家或地区以外。如果好友服务器没有开放，应用会说明，其他功能照常可用。</p>
+        <p>你可以随时在应用里删除账号：好友 → 我的账号 → 删除账号。账号、好友列表和成绩会立刻清除。</p>
+        <p><b>挑战码</b>不需要账号。代码里有这局游戏、你的成绩，以及你在这台设备上取的名字和头像。它只会到你粘贴的地方。</p>
 
         <h2>留在这台设备上的数据</h2>
         <p>进度存在这台设备的浏览器或 WebView 里，不在开发者的服务器上。清除网站数据，或卸载 Android 应用，就会删掉。键名如下：</p>
@@ -214,10 +247,13 @@
           <li><code>echo-practice-lang</code> — 英语或中文。</li>
           <li><code>echo-practice-index</code> — 当前句子卡片。</li>
           <li><code>echo-hear-pace</code> — 每种语言的「听一听」语速。</li>
-          <li><code>echo-practice-streak</code> — 当前连续天数、最佳天数，以及按上海日历记下的练习日。</li>
+          <li><code>echo-practice-streak</code> — 当前连续天数、最佳天数，以及记下的练习日。</li>
           <li><code>echo-practice-reminder</code> — 提醒是否打开，以及你选的设备本地时间（<code>HH:MM</code>）。</li>
           <li><code>echo-office-words</code> — 办公词汇的复习进度。</li>
-          <li><code>echo-color-theme</code>、<code>echo-landing-dismissed</code>、<code>echo-app-mode</code>、<code>echo-match-tip</code>、<code>echo-whisper-interstitial</code> — 外观和一次性提示。</li>
+          <li><code>echo-app-tab</code>、<code>echo-goal</code>、<code>echo-watched</code> — 打开的标签页、你的学习目标，以及看过的剧目。</li>
+          <li><code>echo-games</code>、<code>echo-duels</code> — 单词游戏的最好成绩、今天的游戏，以及这台设备上的挑战。</li>
+          <li><code>echo-profile</code>、<code>echo-account</code> — 你取的名字和头像；如果加入了，还有保持登录的密钥。</li>
+          <li><code>echo-color-theme</code>、<code>echo-landing-dismissed</code>、<code>echo-match-tip</code>、<code>echo-whisper-interstitial</code> — 外观和一次性提示。</li>
           <li><code>echo-prefs</code>、<code>echo-voice-model</code>、<code>echo-slow-hint-seen</code>、<code>echo-outfit</code> — 声音、声调颜色、语音模型的设置，以及课猫的装扮。</li>
           <li><code>echo-puzzles</code> — 解题等级分、完成每日一题的日期，以及今天的题数。</li>
           <li><code>echo-line-memory</code>、<code>echo-coach</code>、<code>echo-seals-seen</code> — 哪些练习句该复习，完成的情景对话、课程和热身，以及已经显示过的印章。</li>
@@ -272,7 +308,7 @@
         <h2>通知</h2>
         <p>
           每日提醒和周一的连续天数小结都排在这台设备上，不经过推送服务器。通知标题是固定的「课猫 Echo」，
-          正文里可以带上你在上海日历中练习了多少天。时间由你选定。开关关掉就不会安排。
+          正文里可以带上你练习了多少天。时间由你选定。开关关掉就不会安排。
           网站也可能通过浏览器的 Service Worker 显示一条本地通知，同样不会联系开发者的服务器。
         </p>
 
@@ -283,7 +319,7 @@
             <tr><th>权限</th><th>为什么需要</th></tr>
           </thead>
           <tbody>
-            <tr><td>互联网</td><td>翻译会访问 MyMemory。网站第一次使用时还会从本站加载语音模型。Android 安装包里已经带有这些文件。</td></tr>
+            <tr><td>互联网</td><td>翻译会访问 MyMemory。如果你加入了，好友功能会访问 Echo 好友服务器。网站第一次使用时还会从本站加载语音模型。Android 安装包里已经带有这些文件。</td></tr>
             <tr><td>麦克风（<code>RECORD_AUDIO</code>）</td><td>「说一说」和翻译的「说一句」。没有麦克风也可以安装。</td></tr>
             <tr><td>修改音频设置</td><td>让「听一听」走播放、「说一说」走录音。应用不会录电话。</td></tr>
             <tr><td>通知（<code>POST_NOTIFICATIONS</code>）</td><td>显示你打开的提醒。Android 13 及以上会先询问。</td></tr>
@@ -296,11 +332,11 @@
         </table>
 
         <h2>儿童</h2>
-        <p>课猫 Echo 不以 13 岁以下儿童为对象，也不会故意收集儿童的个人信息。句子是办公、购物、打车和课堂用语。</p>
+        <p>课猫 Echo 不以 13 岁以下儿童为对象，也不会故意收集儿童的个人信息。账号只给 16 岁及以上的人使用，创建前会先询问。</p>
 
         <h2>删除和保存期限</h2>
         <p>
-          开发者不保存账号，也不留一份你的练习数据。清除网站存储，或卸载 Android 应用，即可删除设备上的数据。
+          如果你加入了好友，在应用里删除账号，服务器上的那份会立刻清除。除此之外，开发者不留你的练习数据。清除网站存储，或卸载 Android 应用，即可删除设备上的数据。
           如果不希望 Google 把备份留在你的 Google 账号里，请关闭 Android 备份。
           已经发给 MyMemory 的句子，请联系 MyMemory；开发者无法删除他们的日志。
           步骤：<a href="../delete-data/">删除数据</a>
@@ -309,7 +345,7 @@
         </p>
 
         <h2>变更</h2>
-        <p>政策如果更改，本页和「最后更新」日期会一起改。当前日期是 2026 年 12 月 22 日。</p>
+        <p>政策如果更改，本页和「最后更新」日期会一起改。当前日期是 2026 年 12 月 24 日。</p>
       </article>
     </main>
     <footer>

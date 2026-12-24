@@ -7,6 +7,10 @@ import { PracticePanel } from "../src/components/PracticePanel";
 import { CARD_TONES, cardTone, directionWithin, stepWithinSet, swipeDecision } from "../src/practice/cards";
 import { emptySession } from "../src/practice/session";
 import type { Sentence } from "../src/practice/types";
+import { setLearning } from "../src/ui/first";
+
+// Someone learning Chinese reads the app in English first.
+setLearning("zh");
 
 const taxi: Sentence = {
   set: "Taxi / Didi",
@@ -99,9 +103,10 @@ describe("flash card practice", () => {
     expect(html).toContain(">diàn</span>");
     expect(html).toContain(">huà</span>");
     expect(html).not.toContain("<span>师</span>");
-    expect(html).not.toContain("师傅，我打你电话了");
+    // The characters sit under the pinyin, small. Settings can hide them.
+    expect(html).toContain("师傅，我打你电话了");
     expect(html).toContain("I called you.");
-    expect(html).toContain("这个音节");
+    expect(html).toContain("not your accent");
     expect(html).not.toContain("请在这儿等我。");
     expect(html).not.toContain("外卖到了，下楼取。");
     expect(html).not.toContain("外卖骑手");
@@ -114,7 +119,7 @@ describe("flash card practice", () => {
     expect(html).toContain('id="match-tip"');
     expect(html).not.toContain("arrow keys change the sentence");
     expect(html).not.toContain("左右滑动");
-    expect(html).toMatch(/id="progress">\s*1 \/ 3\s*</);
+    expect(html).toMatch(/id="progress">\s*1 \/ 2\s*</);
     expect(html).not.toContain('id="streak-strip"');
     expect(html).not.toContain('id="day-task"');
     const earned = panel({ session: { clear: 2, partial: 0, unsure: 0, streak: 2, started: true } });
@@ -145,7 +150,7 @@ describe("flash card practice", () => {
     );
     expect(html).toContain("打车");
     expect(html).toContain("外卖骑手");
-    expect(html).toContain("2 句");
+    expect(html).toContain("2 lines");
     expect(html).not.toContain(taxi.zh);
     expect(html).not.toContain(rider.zh);
     expect(html).not.toContain(taxi.en);
