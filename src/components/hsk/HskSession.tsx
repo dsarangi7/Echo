@@ -240,23 +240,27 @@ function NewStep({ open, at, voice, tally, move, done, frame }: Framed) {
   if (slide.kind === "word") {
     return frame(
       <NewWord key={slide.id} id={slide.id} level={level} voice={voice} />,
+      level === 2 ? (
+        // The learner should talk about as much as they listen: every new word ends with its sentence out loud.
+        <SayDock key={slide.id} voice={voice} zh={exampleOf(slide.id).zh} onNext={next} next="Next" nextZh="下一个" />
+      ) : (
       <div className="play-acts">
-        {level > 0 ? <HearButton voice={voice} zh={level === 1 ? wordOf(slide.id).hanzi : exampleOf(slide.id).zh} id="new-hear" /> : null}
+        {level > 0 ? <HearButton voice={voice} zh={wordOf(slide.id).hanzi} id="new-hear" /> : null}
         <button
           type="button"
           className="act primary"
           id="new-next"
           onClick={() => {
-            if (level === 2) return next();
             if (level === 0) hearHsk(voice, wordOf(slide.id).hanzi);
             else hearHsk(voice, exampleOf(slide.id).zh);
             setLevel(level + 1);
           }}
         >
-          <b>{level === 0 ? "Show pinyin" : level === 1 ? "Show meaning" : "Next"}</b>
-          <small>{level === 0 ? "看拼音" : level === 1 ? "看意思" : "下一个"}</small>
+          <b>{level === 0 ? "Show pinyin" : "Show meaning"}</b>
+          <small>{level === 0 ? "看拼音" : "看意思"}</small>
         </button>
-      </div>,
+      </div>
+      ),
       `${at + 1}/${words}`,
     );
   }
@@ -315,6 +319,7 @@ function NewWord({ id, level, voice }: { id: number; level: number; voice: Voice
           </div>
         </>
       ) : null}
+      {voice.note ? <p className="play-note" role="status">{voice.note}</p> : null}
     </section>
   );
 }

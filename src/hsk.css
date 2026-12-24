@@ -60,6 +60,9 @@ html[data-tones="on"] .hsk-py [data-t="4"] { color: var(--tone-4); }
 .hsk-card { position: relative; display: grid; gap: 10px; margin-top: 52px !important; padding: 18px 18px 22px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--shadow-card); }
 .hsk-card .your-cat { justify-self: end; margin-top: -72px; }
 .hsk-card .seal-stamp { mix-blend-mode: normal; }
+/* Room for the seal under the line, not on it. */
+#hsk-aloud:has(.seal-stamp) { padding-bottom: 96px; }
+#say-result { margin: 0 0 10px; }
 .hsk-reading { margin: 0; min-height: 40px; text-align: center; font: 600 28px/1.3 var(--font-display); }
 .hsk-reading.is-small { min-height: 0; text-align: left; font-size: 17px; }
 .hsk-wait { color: var(--muted); font: 600 15px/1.4 var(--font-ui); }
