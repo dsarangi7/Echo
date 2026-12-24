@@ -6,6 +6,7 @@ import { KIND_LABEL, orderIsRight, withoutTone, type Choice, type ChoicePuzzle, 
 import { buzz } from "../../ui/feedback";
 import { CatFigure } from "../CatFigure";
 import { SayLine } from "./SayLine";
+import { Both, Two } from "../../ui/first";
 
 type Props = {
   puzzle: Puzzle;
@@ -43,7 +44,7 @@ export function PuzzleCard({ puzzle, voice, result, onAnswer }: Props) {
         <span>{KIND_LABEL[puzzle.kind].zh}</span>
       </p>
       <h2 className="puzzle-ask">
-        {ASK[puzzle.kind].en} <small>{ASK[puzzle.kind].zh}</small>
+        <Both en={ASK[puzzle.kind].en} zh={ASK[puzzle.kind].zh} />
       </h2>
       {listens ? <Listen puzzle={puzzle} voice={voice} result={result} /> : null}
       {puzzle.kind === "order" ? <OrderBoard puzzle={puzzle} result={result} onAnswer={onAnswer} /> : null}
@@ -79,7 +80,7 @@ function Listen({ puzzle, voice, result }: { puzzle: Puzzle; voice: VoiceTurn; r
         </div>
       ) : null}
       <button type="button" className="slow-chip" onClick={() => play(0.75)}>
-        Slowly <small>慢一点</small>
+        <Both en="Slowly" zh="慢一点" />
       </button>
     </div>
   );
@@ -140,13 +141,12 @@ function OrderBoard({ puzzle, result, onAnswer }: { puzzle: OrderPuzzle; result:
       </div>
       {puzzle.tiles.length > puzzle.solution.length && !locked ? (
         <p className="puzzle-note">
-          Two words do not belong. <small>有两个词用不上。</small>
+          <Both en="Two words do not belong." zh="有两个词用不上。" />
         </p>
       ) : null}
       {!locked ? (
         <button type="button" className="act primary puzzle-check" id="puzzle-check" disabled={!full} onClick={() => onAnswer(orderIsRight(puzzle, picked))}>
-          <b>Check</b>
-          <small>看看对不对</small>
+          <Two en="Check" zh="看看对不对" />
         </button>
       ) : null}
     </LayoutGroup>
@@ -266,8 +266,7 @@ function ToneBoard({ puzzle, result, onAnswer }: { puzzle: TonePuzzle; result: b
               }}
             >
               <ToneCurve tone={tone} />
-              <b>{TONE_NAME[tone].en}</b>
-              <small>{TONE_NAME[tone].zh}</small>
+              <Two en={TONE_NAME[tone].en} zh={TONE_NAME[tone].zh} />
             </button>
           );
         })}

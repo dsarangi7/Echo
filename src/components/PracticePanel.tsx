@@ -7,6 +7,7 @@ import { micHeardLine } from "../practice/score";
 import { practiceLocalStorage } from "../practice/streak";
 import { usePracticeStreak } from "../practice/usePracticeSignals";
 import { lessonsForDeck } from "../practice/families";
+import { byGoal, goalFor, useGoals } from "../practice/goals";
 import { useWordDeck } from "../practice/useWordDeck";
 import type { usePractice } from "../practice/usePractice";
 import { DAILY_WORD_COUNT, WORD_PACK_NAME, WORD_PACK_ZH, meaningChoices, officeWords, practicePacks, spokenOf, wordDeckById } from "../practice/words";
@@ -22,6 +23,8 @@ import { SessionStrip } from "./SessionStrip";
 import { StreakChrome } from "./StreakChrome";
 import { FamilyCard } from "./FamilyCard";
 import { WordCard } from "./WordCard";
+import { One, Two } from "../ui/first";
+import { usePrefs } from "../ui/prefs";
 
 type Practice = ReturnType<typeof usePractice>;
 
@@ -158,7 +161,9 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
     finishWord(activeWord.id, false);
   }, [activeWord, finishWord, gradedPlain, gradedText, lineOutcome, wordMode]);
 
-  const sets = useMemo(() => practicePacks(pack), [pack]);
+  const goals = useGoals();
+  const sets = useMemo(() => byGoal(practicePacks(pack), goalFor(lang, goals[lang])), [goals, lang, pack]);
+  const { characters } = usePrefs();
 
   const found = pack.findIndex((row) => row.set === item.set);
   const setStart = found < 0 ? 0 : found;
@@ -168,8 +173,8 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
   const setPos = Math.min(setCount, Math.max(1, index - setStart + 1));
   const primary = readingText(lang, item);
   const meaning = lang === "en" ? item.zh : item.en;
-  const setTitle = wordDeck ? (chosenDeck?.name ?? WORD_PACK_NAME) : lang === "zh" ? item.zhSet : item.set;
-  const setSub = wordDeck ? (chosenDeck?.zh ?? WORD_PACK_ZH) : lang === "zh" ? item.set : item.zhSet;
+  const setTitle = wordDeck ? (chosenDeck?.name ?? WORD_PACK_NAME) : lang === "en" ? item.zhSet : item.set;
+  const setSub = wordDeck ? (chosenDeck?.zh ?? WORD_PACK_ZH) : lang === "en" ? item.set : item.zhSet;
   const quietStart =
     (kicker === "Hello" || kicker === "Practice" || kicker === "Note") &&
     outcome !== "recognition_fail" &&
@@ -244,10 +249,12 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
             aria-expanded={showPacks}
             onClick={() => setPicking((open) => !open)}
           >
-            <span className="pack-kicker">{showPacks ? "Card · 返回" : "Packs · 选一组"}</span>
+            <span className="pack-kicker">
+              <One en={showPacks ? "Back to the card" : "Change lesson"} zh={showPacks ? "返回卡片" : "换一组"} />
+            </span>
             <b id="setlabel">{setTitle}</b>
             <small>
-              {setSub} · {setPos} / {setCount}
+              {setSub}
             </small>
           </button>
         )}
@@ -256,7 +263,7 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
             id="progress"
             aria-label={wordMode ? `${words.doneCount} of ${DAILY_WORD_COUNT} words done today. 今天完成 ${words.doneCount} 个。` : undefined}
           >
-            {wordMode ? `${words.doneCount}/${DAILY_WORD_COUNT}` : `${index + 1} / ${pack.length}`}
+            {wordMode ? `${words.doneCount}/${DAILY_WORD_COUNT}` : `${setPos} / ${setCount}`}
           </p>
         )}
       </div>
@@ -315,6 +322,7 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
           lang={lang}
           primary={primary}
           meaning={meaning}
+          hanzi={lang === "zh" && characters ? item.zh : undefined}
           marks={marks}
           unrecognized={outcome === "recognition_fail"}
           onJump={move}
@@ -348,12 +356,10 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
                   </p>
                   <div className="fail-actions">
                     <button type="button" className="act primary" id="retry-hear" onClick={() => { dismissTip(); hear(); }}>
-                      <b>Hear it</b>
-                      <small>听一听</small>
+                      <Two en="Hear it" zh="听一听" />
                     </button>
                     <button type="button" className="act ghost" id="retry-say" onClick={() => { dismissTip(); sayIt(); }}>
-                      <b>Try again</b>
-                      <small>再说一次</small>
+                      <Two en="Try again" zh="再说一次" />
                     </button>
                   </div>
                 </>
@@ -365,8 +371,9 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
           <DayTask view={day} />
           <div className="pace">
             <p className="pace-label" id="pace-label">
-              <b>Hear it pace</b>
-              <span>听的语速</span>
+              <b>
+                <One en="Pace" zh="语速" />
+              </b>
             </p>
             <div className="pace-switch" role="group" aria-labelledby="pace-label">
               {HEAR_PACES.map((id) => (
@@ -378,8 +385,7 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
                   aria-pressed={pace === id}
                   onClick={() => setPace(id)}
                 >
-                  <span>{HEAR_PACE_LABEL[id].en}</span>
-                  <small>{HEAR_PACE_LABEL[id].zh}</small>
+                  <Two as="span" en={HEAR_PACE_LABEL[id].en} zh={HEAR_PACE_LABEL[id].zh} />
                 </button>
               ))}
             </div>
@@ -387,12 +393,10 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
 
           <div className="actions">
             <button type="button" className="act primary" id="hear" onClick={() => { dismissTip(); hear(); }}>
-              <b>Hear it</b>
-              <small>听一听</small>
+              <Two en="Hear it" zh="听一听" />
             </button>
             <button type="button" className={listening ? "act primary live" : "act primary"} id="say" aria-pressed={listening} onClick={() => { dismissTip(); sayIt(); }}>
-              <b>{listening ? "Stop" : "Say it"}</b>
-              <small>{listening ? "点此结束" : "说一说"}</small>
+              <Two en={listening ? "Stop" : "Say it"} zh={listening ? "点此结束" : "说一说"} />
             </button>
           </div>
         </div>
@@ -400,31 +404,18 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
 
       {!showPacks && !wordDeck && outcome !== "recognition_fail" && !tipSeen ? (
         <div className="match-tip" id="match-tip" role="status">
-          <p className="match-tip-kicker">Matching · 怎么比对</p>
-          {lang === "en" ? (
-            <p className="legend" id="legend-match">
-              <span className="sw ok" />
-              matched word
-              <span className="sw bad" />
-              missing word · 对上了 / 没对上
-            </p>
-          ) : (
-            <p className="legend" id="legend-match">
-              <span className="sw ok" />
-              对上了这个音节 matched
-              <span className="sw bad" />
-              没对上 missing
-            </p>
-          )}
-          {lang === "en" ? (
-            <p className="legend" id="legend-score">
-              It checks words, not an accent score. 按词比对，不是口音分数。
-            </p>
-          ) : (
-            <p className="legend" id="legend-score">
-              按字比对，标在拼音上，不是口音分数。It checks characters and marks the pinyin, not an accent score.
-            </p>
-          )}
+          <p className="match-tip-kicker">
+            <One en="What the marks mean" zh="这些标记是什么" />
+          </p>
+          <p className="legend" id="legend-match">
+            <span className="sw ok" />
+            <One en="matched" zh="对上了" />
+            <span className="sw bad" />
+            <One en="missed" zh="没对上" />
+          </p>
+          <p className="legend" id="legend-score">
+            <One en={lang === "en" ? "It checks words, not your accent." : "It checks each syllable, not your accent."} zh={lang === "en" ? "按词比对，不给口音打分。" : "按字比对，不给口音打分。"} />
+          </p>
         </div>
       ) : null}
       {!showPacks && !familyLesson && outcome === "recognition_fail" ? (

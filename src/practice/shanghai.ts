@@ -1,22 +1,38 @@
-/** Calendar math for Asia/Shanghai. China has no daylight-saving time; the offset is UTC+8. */
+/**
+ * Calendar math for practice days, the streak and the daily puzzle.
+ *
+ * The app was first made for China, so the default calendar, and every name here, is
+ * Asia/Shanghai (UTC+8, no daylight-saving time). On a device the app and its service
+ * worker call `followDeviceCalendar()`, so a learner in New York gets a new day at their
+ * own midnight. In China nothing changes.
+ */
 
 export const SHANGHAI_TZ = "Asia/Shanghai";
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-const dateParts = new Intl.DateTimeFormat("en-US", {
-  timeZone: SHANGHAI_TZ,
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
+const dateFormat = (timeZone: string) => new Intl.DateTimeFormat("en-US", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
+const clockFormat = (timeZone: string) => new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
-const clockParts = new Intl.DateTimeFormat("en-GB", {
-  timeZone: SHANGHAI_TZ,
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
+let zone: string = SHANGHAI_TZ;
+let dateParts = dateFormat(zone);
+let clockParts = clockFormat(zone);
+
+export function setCalendarZone(next: string): void {
+  try {
+    const date = dateFormat(next);
+    const clock = clockFormat(next);
+    zone = next;
+    dateParts = date;
+    clockParts = clock;
+  } catch {
+    /* An unknown zone name keeps the calendar that works. */
+  }
+}
+
+export function followDeviceCalendar(): void {
+  setCalendarZone(new Intl.DateTimeFormat().resolvedOptions().timeZone || SHANGHAI_TZ);
+}
 
 /** YYYY-MM-DD in Asia/Shanghai. */
 export function shanghaiDateKey(now: Date): string {
@@ -41,23 +57,29 @@ export function isShanghaiDayKey(value: string): boolean {
   return DAY.test(value);
 }
 
-/** Move a Shanghai calendar day by `delta` days. */
+/** Move a calendar day by `delta` days. Pure date math, so no time zone can shift it. */
 export function addShanghaiDays(day: string, delta: number): string {
   const [year, month, date] = day.split("-").map(Number);
-  // 04:00 UTC is noon in Shanghai, so the calendar day does not flip on the way.
-  const instant = Date.UTC(year, month - 1, date, 4, 0, 0) + delta * 86_400_000;
-  return shanghaiDateKey(new Date(instant));
+  return new Date(Date.UTC(year, month - 1, date + delta)).toISOString().slice(0, 10);
 }
 
 /**
- * Epoch milliseconds for HH:MM on a Shanghai calendar day.
+ * Epoch milliseconds for HH:MM on a calendar day in the app's zone.
  * `time` is 24-hour "HH:MM" or "H:MM".
  */
 export function shanghaiInstant(day: string, time: string): number {
   const parsed = parseClock(time);
   const [year, month, date] = day.split("-").map(Number);
   if (!parsed || !isShanghaiDayKey(day)) return Number.NaN;
-  return Date.UTC(year, month - 1, date, parsed.hour - 8, parsed.minute, 0, 0);
+  const wall = Date.UTC(year, month - 1, date, parsed.hour, parsed.minute, 0, 0);
+  if (zone === SHANGHAI_TZ) return wall - 8 * 3_600_000;
+  // What the zone's clock shows at a first guess gives the offset. Twice, for daylight-saving days.
+  const shownAt = (instant: number) => {
+    const [y, m, d] = shanghaiDateKey(new Date(instant)).split("-").map(Number);
+    return Date.UTC(y, m - 1, d) + shanghaiMinutes(new Date(instant)) * 60_000;
+  };
+  const guess = wall - (shownAt(wall) - wall);
+  return guess - (shownAt(guess) - wall);
 }
 
 /** 0 = Monday … 6 = Sunday. 2024-01-01 was a Monday. */

@@ -7,6 +7,7 @@ import {
   type DirectionChoice,
 } from "../translate/engine";
 import type { TranslatePhase, TranslateTone } from "../translate/useTranslate";
+import { Two } from "../ui/first";
 
 export type TranslatePanelProps = {
   choice: DirectionChoice;
@@ -78,8 +79,7 @@ export function TranslatePanel({
           ))}
         </div>
         <button type="button" className="act ghost translate-swap" id="translate-swap" disabled={locked} onClick={onSwap}>
-          <b>Swap</b>
-          <small>对调</small>
+          <Two en="Swap" zh="对调" />
         </button>
       </div>
 
@@ -90,8 +90,7 @@ export function TranslatePanel({
       {hint ? <p className="translate-mismatch">{hint}</p> : null}
 
       <label className="translate-label" htmlFor="translate-source">
-        <b>Sentence</b>
-        <small>句子</small>
+        <Two en="Sentence" zh="句子" />
       </label>
       <textarea
         id="translate-source"
@@ -117,8 +116,7 @@ export function TranslatePanel({
 
       <div className="actions">
         <button type="button" className="act primary" id="translate-go" disabled={locked} onClick={onTranslate}>
-          <b>{phase === "translating" ? "Translating" : "Translate"}</b>
-          <small>{phase === "translating" ? "翻译中" : "翻译"}</small>
+          <Two en={phase === "translating" ? "Translating" : "Translate"} zh={phase === "translating" ? "翻译中" : "翻译"} />
         </button>
         <button
           type="button"
@@ -150,12 +148,10 @@ export function TranslatePanel({
             </p>
             <div className="actions">
               <button type="button" className="act primary" id="translate-hear" disabled={locked} onClick={onHear}>
-                <b>Hear it</b>
-                <small>听一听</small>
+                <Two en="Hear it" zh="听一听" />
               </button>
               <button type="button" className="act ghost" id="translate-copy" disabled={locked} onClick={onCopy}>
-                <b>Copy</b>
-                <small>复制</small>
+                <Two en="Copy" zh="复制" />
               </button>
             </div>
           </div>

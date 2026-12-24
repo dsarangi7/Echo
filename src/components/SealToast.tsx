@@ -6,6 +6,7 @@ import { useAllPuzzles } from "../puzzles/store";
 import { buzz, stampSound } from "../ui/feedback";
 import { SEALS, earnedSeals, readSeenSeals, writeSeenSeals } from "../ui/seals";
 import { SealMark } from "./SealMark";
+import { Two } from "../ui/first";
 
 const SHOW_MS = 3600;
 
@@ -65,8 +66,7 @@ export function SealToast() {
             </motion.span>
             <span>
               <em>New seal 新印章</em>
-              <b>{seal.en}</b>
-              <small>{seal.zh}</small>
+              <Two en={seal.en} zh={seal.zh} />
             </span>
           </motion.div>
         ) : null}

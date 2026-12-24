@@ -598,5 +598,305 @@
     "zhSet": "订单单据",
     "en": "Please follow the latest revision.",
     "zh": "请按最新版本来做。"
+  },
+  {
+    "set": "Everyday chat",
+    "zhSet": "日常聊天",
+    "en": "How's it going?",
+    "zh": "最近怎么样？"
+  },
+  {
+    "set": "Everyday chat",
+    "zhSet": "日常聊天",
+    "en": "Long time no see!",
+    "zh": "好久不见！"
+  },
+  {
+    "set": "Everyday chat",
+    "zhSet": "日常聊天",
+    "en": "What are you up to this weekend?",
+    "zh": "你周末打算做什么？"
+  },
+  {
+    "set": "Everyday chat",
+    "zhSet": "日常聊天",
+    "en": "I was just about to call you.",
+    "zh": "我正要给你打电话。"
+  },
+  {
+    "set": "Everyday chat",
+    "zhSet": "日常聊天",
+    "en": "That sounds like fun.",
+    "zh": "听起来很有意思。"
+  },
+  {
+    "set": "Everyday chat",
+    "zhSet": "日常聊天",
+    "en": "I'm not a morning person.",
+    "zh": "我早上起不来。"
+  },
+  {
+    "set": "Everyday chat",
+    "zhSet": "日常聊天",
+    "en": "It's on me this time.",
+    "zh": "这次我请客。"
+  },
+  {
+    "set": "Everyday chat",
+    "zhSet": "日常聊天",
+    "en": "I'm running a little late.",
+    "zh": "我会晚一点到。"
+  },
+  {
+    "set": "Everyday chat",
+    "zhSet": "日常聊天",
+    "en": "Sorry, I didn't catch that.",
+    "zh": "不好意思，我没听清。"
+  },
+  {
+    "set": "Everyday chat",
+    "zhSet": "日常聊天",
+    "en": "Let's keep in touch.",
+    "zh": "我们保持联系。"
+  },
+  {
+    "set": "Coffee & restaurants",
+    "zhSet": "咖啡馆和餐厅",
+    "en": "Can I get a small latte, please?",
+    "zh": "请给我一杯小杯拿铁。"
+  },
+  {
+    "set": "Coffee & restaurants",
+    "zhSet": "咖啡馆和餐厅",
+    "en": "For here or to go?",
+    "zh": "在这儿吃还是带走？"
+  },
+  {
+    "set": "Coffee & restaurants",
+    "zhSet": "咖啡馆和餐厅",
+    "en": "Could I have less ice?",
+    "zh": "可以少放点冰吗？"
+  },
+  {
+    "set": "Coffee & restaurants",
+    "zhSet": "咖啡馆和餐厅",
+    "en": "A table for four, please.",
+    "zh": "请给我们一张四人桌。"
+  },
+  {
+    "set": "Coffee & restaurants",
+    "zhSet": "咖啡馆和餐厅",
+    "en": "What do you recommend?",
+    "zh": "你有什么推荐？"
+  },
+  {
+    "set": "Coffee & restaurants",
+    "zhSet": "咖啡馆和餐厅",
+    "en": "I'll have the same.",
+    "zh": "我要一样的。"
+  },
+  {
+    "set": "Coffee & restaurants",
+    "zhSet": "咖啡馆和餐厅",
+    "en": "Is this dish very spicy?",
+    "zh": "这道菜很辣吗？"
+  },
+  {
+    "set": "Coffee & restaurants",
+    "zhSet": "咖啡馆和餐厅",
+    "en": "Could we get the check, please?",
+    "zh": "麻烦结一下账。"
+  },
+  {
+    "set": "Coffee & restaurants",
+    "zhSet": "咖啡馆和餐厅",
+    "en": "Can we split the bill?",
+    "zh": "我们可以分开付吗？"
+  },
+  {
+    "set": "Coffee & restaurants",
+    "zhSet": "咖啡馆和餐厅",
+    "en": "Keep the change.",
+    "zh": "不用找了。"
+  },
+  {
+    "set": "Traveling abroad",
+    "zhSet": "出国旅行",
+    "en": "I'm here on vacation.",
+    "zh": "我是来度假的。"
+  },
+  {
+    "set": "Traveling abroad",
+    "zhSet": "出国旅行",
+    "en": "Where is the baggage claim?",
+    "zh": "行李提取处在哪里？"
+  },
+  {
+    "set": "Traveling abroad",
+    "zhSet": "出国旅行",
+    "en": "My suitcase didn't arrive.",
+    "zh": "我的行李箱没有到。"
+  },
+  {
+    "set": "Traveling abroad",
+    "zhSet": "出国旅行",
+    "en": "How do I get downtown?",
+    "zh": "去市中心怎么走？"
+  },
+  {
+    "set": "Traveling abroad",
+    "zhSet": "出国旅行",
+    "en": "Is breakfast included?",
+    "zh": "包含早餐吗？"
+  },
+  {
+    "set": "Traveling abroad",
+    "zhSet": "出国旅行",
+    "en": "Could you take a photo of us?",
+    "zh": "可以帮我们拍张照吗？"
+  },
+  {
+    "set": "Traveling abroad",
+    "zhSet": "出国旅行",
+    "en": "I'd like to check out, please.",
+    "zh": "我想退房。"
+  },
+  {
+    "set": "Traveling abroad",
+    "zhSet": "出国旅行",
+    "en": "I think I'm lost.",
+    "zh": "我好像迷路了。"
+  },
+  {
+    "set": "Traveling abroad",
+    "zhSet": "出国旅行",
+    "en": "Do you have this in a larger size?",
+    "zh": "这个有大一号的吗？"
+  },
+  {
+    "set": "Traveling abroad",
+    "zhSet": "出国旅行",
+    "en": "Can I get a tax refund?",
+    "zh": "可以退税吗？"
+  },
+  {
+    "set": "School & exams",
+    "zhSet": "校园和考试",
+    "en": "What's your major?",
+    "zh": "你学什么专业？"
+  },
+  {
+    "set": "School & exams",
+    "zhSet": "校园和考试",
+    "en": "When is the assignment due?",
+    "zh": "作业什么时候交？"
+  },
+  {
+    "set": "School & exams",
+    "zhSet": "校园和考试",
+    "en": "Could you explain that again?",
+    "zh": "你可以再讲一遍吗？"
+  },
+  {
+    "set": "School & exams",
+    "zhSet": "校园和考试",
+    "en": "I have an exam next Monday.",
+    "zh": "我下周一有考试。"
+  },
+  {
+    "set": "School & exams",
+    "zhSet": "校园和考试",
+    "en": "Let's study together at the library.",
+    "zh": "我们一起去图书馆学习吧。"
+  },
+  {
+    "set": "School & exams",
+    "zhSet": "校园和考试",
+    "en": "I passed the exam!",
+    "zh": "我考试通过了！"
+  },
+  {
+    "set": "School & exams",
+    "zhSet": "校园和考试",
+    "en": "Can I borrow your notes?",
+    "zh": "可以借你的笔记看看吗？"
+  },
+  {
+    "set": "School & exams",
+    "zhSet": "校园和考试",
+    "en": "I'm applying to a university abroad.",
+    "zh": "我在申请国外的大学。"
+  },
+  {
+    "set": "School & exams",
+    "zhSet": "校园和考试",
+    "en": "My English is getting better.",
+    "zh": "我的英语在进步。"
+  },
+  {
+    "set": "School & exams",
+    "zhSet": "校园和考试",
+    "en": "Practice makes perfect.",
+    "zh": "熟能生巧。"
+  },
+  {
+    "set": "Talking about China",
+    "zhSet": "用英语聊中国",
+    "en": "Have you ever been to China?",
+    "zh": "你去过中国吗？"
+  },
+  {
+    "set": "Talking about China",
+    "zhSet": "用英语聊中国",
+    "en": "You should try real Sichuan food.",
+    "zh": "你应该尝尝地道的川菜。"
+  },
+  {
+    "set": "Talking about China",
+    "zhSet": "用英语聊中国",
+    "en": "Spring Festival is our biggest holiday.",
+    "zh": "春节是我们最大的节日。"
+  },
+  {
+    "set": "Talking about China",
+    "zhSet": "用英语聊中国",
+    "en": "We give red envelopes for good luck.",
+    "zh": "我们发红包，图个吉利。"
+  },
+  {
+    "set": "Talking about China",
+    "zhSet": "用英语聊中国",
+    "en": "The high-speed train is really fast.",
+    "zh": "高铁真的很快。"
+  },
+  {
+    "set": "Talking about China",
+    "zhSet": "用英语聊中国",
+    "en": "We pay for almost everything by phone.",
+    "zh": "我们几乎什么都用手机付款。"
+  },
+  {
+    "set": "Talking about China",
+    "zhSet": "用英语聊中国",
+    "en": "This tea is from my hometown.",
+    "zh": "这茶是我老家产的。"
+  },
+  {
+    "set": "Talking about China",
+    "zhSet": "用英语聊中国",
+    "en": "The Great Wall gets very crowded.",
+    "zh": "长城人特别多。"
+  },
+  {
+    "set": "Talking about China",
+    "zhSet": "用英语聊中国",
+    "en": "Let me teach you to use chopsticks.",
+    "zh": "我来教你用筷子。"
+  },
+  {
+    "set": "Talking about China",
+    "zhSet": "用英语聊中国",
+    "en": "Let me show you around the city.",
+    "zh": "我带你逛逛这座城市。"
   }
 ]

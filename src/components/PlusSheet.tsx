@@ -4,6 +4,8 @@ import { PLAN_COPY, PLUS_LIFETIME, PLUS_TABLE, type PlanId } from "../plus/plans
 import { buyPlus, managePlus, refreshPlus, restorePlus, usePlus, type PlusState } from "../plus/store";
 import { useBack } from "../ui/back";
 import { CatFigure } from "./CatFigure";
+import { Gem } from "./Icons";
+import { Both, Two } from "../ui/first";
 
 const NOTE: Record<Exclude<PlusState["note"], "">, { en: string; zh: string }> = {
   thanks: { en: "Thank you! Echo Plus is on.", zh: "谢谢支持！Echo Plus 已开通。" },
@@ -43,12 +45,15 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
               </svg>
             </button>
             <div className="scroll-head">
-              <CatFigure variant="peek" mood={bought ? "happy" : "idle"} season="scholar" />
+              <span className="scroll-gem">
+                <CatFigure variant="peek" mood={bought ? "happy" : "idle"} season="scholar" />
+                <Gem size={64} />
+              </span>
               <h2 id="plus-title">
-                Echo Plus <small>{plus.active ? "已开通" : "整套学习"}</small>
+                <Both en="Echo Plus" zh={plus.active ? "已开通" : "整套学习"} />
               </h2>
               <p>
-                Practice stays free. Plus adds the study content. <small>练习照样免费，Plus 多了整套学习内容。</small>
+                <Both en="Practice stays free. Plus adds the study content." zh="练习照样免费，Plus 多了整套学习内容。" />
               </p>
             </div>
 
@@ -59,7 +64,7 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
                     <span className="sr-only">Feature 功能</span>
                   </th>
                   <th scope="col">
-                    Free <small>免费</small>
+                    <Both en="Free" zh="免费" />
                   </th>
                   <th scope="col">Plus</th>
                 </tr>
@@ -68,7 +73,7 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
                 {PLUS_TABLE.map((row) => (
                   <tr key={row.en}>
                     <th scope="row">
-                      {row.en} <small>{row.zh}</small>
+                      <Both en={row.en} zh={row.zh} />
                     </th>
                     <td>{row.free}</td>
                     <td className="is-plus">{row.plus}</td>
@@ -79,25 +84,23 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
 
             {plus.note ? (
               <p className="plus-note" id="plus-note" role="status">
-                <b>{NOTE[plus.note].en}</b> <small>{NOTE[plus.note].zh}</small>
+                <Two en={NOTE[plus.note].en} zh={NOTE[plus.note].zh} gap />
               </p>
             ) : null}
 
             {plus.preview ? (
               <p className="plus-note" id="plus-preview" role="status">
-                <b>Preview build. Everything is unlocked and nothing was bought.</b> <small>预览版：内容已全部打开，没有产生购买。</small>
+                <Two en="Preview build. Everything is unlocked and nothing was bought." zh="预览版：内容已全部打开，没有产生购买。" gap />
               </p>
             ) : bought ? (
               <div className="play-acts">
                 {plus.product !== PLUS_LIFETIME ? (
                   <button type="button" className="act ghost" id="plus-manage" onClick={() => void managePlus()}>
-                    <b>Manage or cancel</b>
-                    <small>管理或取消订阅</small>
+                    <Two en="Manage or cancel" zh="管理或取消订阅" />
                   </button>
                 ) : null}
                 <button type="button" className="act primary" onClick={onClose}>
-                  <b>Keep learning</b>
-                  <small>继续学习</small>
+                  <Two en="Keep learning" zh="继续学习" />
                 </button>
               </div>
             ) : plus.status === "ready" && offer ? (
@@ -106,41 +109,39 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
                   {plus.offers.map((o) => (
                     <button key={o.plan} type="button" role="radio" aria-checked={o.plan === offer.plan} data-plan={o.plan} className={o.plan === offer.plan ? "plan on" : "plan"} onClick={() => setPick(o.plan)}>
                       <b>
-                        {PLAN_COPY[o.plan].en} <small>{PLAN_COPY[o.plan].zh}</small>
+                        <Both en={PLAN_COPY[o.plan].en} zh={PLAN_COPY[o.plan].zh} />
                       </b>
                       <strong>{o.price}</strong>
                       <span>
-                        {PLAN_COPY[o.plan].per} <small>{PLAN_COPY[o.plan].perZh}</small>
+                        <Both en={PLAN_COPY[o.plan].per} zh={PLAN_COPY[o.plan].perZh} />
                       </span>
                     </button>
                   ))}
                 </div>
                 <button type="button" className="act primary plus-buy" id="plus-buy" disabled={plus.busy} onClick={() => void buyPlus(offer)}>
-                  <b>{plus.busy ? "Opening Google Play…" : `Get Plus for ${offer.price}`}</b>
-                  <small>{plus.busy ? "正在打开 Google Play" : `用 Google Play 付款 · ${PLAN_COPY[offer.plan].zh}`}</small>
+                  <Two en={<>{plus.busy ? "Opening Google Play…" : `Get Plus for ${offer.price}`}</>} zh={<>{plus.busy ? "正在打开 Google Play" : `用 Google Play 付款 · ${PLAN_COPY[offer.plan].zh}`}</>} />
                 </button>
                 <p className="fine">
-                  Google Play takes the payment. {offer.plan === "lifetime" ? "You pay once." : "It renews until you cancel in Google Play → Subscriptions."}{" "}
-                  <small>由 Google Play 收款。{offer.plan === "lifetime" ? "只付一次。" : "会自动续订，可在 Google Play → 订阅 中取消。"}</small>
+                  <Both en={<>Google Play takes the payment. {offer.plan === "lifetime" ? "You pay once." : "It renews until you cancel in Google Play → Subscriptions."}</>} zh={<>由 Google Play 收款。{offer.plan === "lifetime" ? "只付一次。" : "会自动续订，可在 Google Play → 订阅 中取消。"}</>} />
                 </p>
               </>
             ) : (
               <p className="plus-note" id="plus-status" role="status">
                 {plus.status === "loading" ? (
                   <>
-                    <b>Asking Google Play…</b> <small>正在连接 Google Play</small>
+                    <Two en="Asking Google Play…" zh="正在连接 Google Play" gap />
                   </>
                 ) : plus.status === "offline" ? (
                   <>
-                    <b>Google Play did not answer. Check the network and open this page again.</b> <small>连接不上 Google Play，请检查网络后重新打开。</small>
+                    <Two en="Google Play did not answer. Check the network and open this page again." zh="连接不上 Google Play，请检查网络后重新打开。" gap />
                   </>
                 ) : plus.status === "closed" ? (
                   <>
-                    <b>Echo Plus is not on sale yet. Everything free stays open.</b> <small>Echo Plus 还没有开售，免费内容照常使用。</small>
+                    <Two en="Echo Plus is not on sale yet. Everything free stays open." zh="Echo Plus 还没有开售，免费内容照常使用。" gap />
                   </>
                 ) : (
                   <>
-                    <b>Echo Plus is sold in the Android app, not on the website.</b> <small>Echo Plus 在安卓应用里购买，网站不收款。</small>
+                    <Two en="Echo Plus is sold in the Android app, not on the website." zh="Echo Plus 在安卓应用里购买，网站不收款。" gap />
                   </>
                 )}
               </p>
@@ -148,7 +149,7 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
 
             {plus.status !== "web" && !bought && !plus.preview ? (
               <button type="button" className="quiet-link" id="plus-restore" disabled={plus.busy} onClick={() => void restorePlus()}>
-                Restore a purchase <small>恢复购买</small>
+                <Both en="Restore a purchase" zh="恢复购买" />
               </button>
             ) : null}
           </div>

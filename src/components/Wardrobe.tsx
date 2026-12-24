@@ -1,6 +1,7 @@
 import { usePlus } from "../plus/store";
 import { OUTFITS, setOutfit, useOutfitChoice } from "../ui/wardrobe";
 import { CatFigure } from "./CatFigure";
+import { Two } from "../ui/first";
 
 /** Dress the cat. By season is free. The other outfits are Echo Plus. */
 export function Wardrobe({ onPlus }: { onPlus?: () => void }) {
@@ -10,8 +11,7 @@ export function Wardrobe({ onPlus }: { onPlus?: () => void }) {
   return (
     <section className="theme-block wardrobe" id="wardrobe" aria-labelledby="wardrobe-label">
       <p className="theme-label" id="wardrobe-label">
-        <b>Cat wardrobe</b>
-        <small>课猫衣柜{active ? "" : " · Echo Plus"}</small>
+        <Two en="Cat wardrobe" zh={<>课猫衣柜{active ? "" : " · Echo Plus"}</>} />
       </p>
       <div className="outfits" role="group" aria-labelledby="wardrobe-label">
         {OUTFITS.map((outfit) => {
@@ -26,8 +26,7 @@ export function Wardrobe({ onPlus }: { onPlus?: () => void }) {
               onClick={() => (locked ? onPlus?.() : setOutfit(outfit.id))}
             >
               <CatFigure mood="idle" variant="peek" season={outfit.id === "auto" ? undefined : outfit.id} />
-              <b>{outfit.en}</b>
-              <small>{outfit.zh}</small>
+              <Two en={outfit.en} zh={outfit.zh} />
             </button>
           );
         })}

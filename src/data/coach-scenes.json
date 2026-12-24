@@ -1,5 +1,169 @@
 [
  {
+  "id": "zh-friend",
+  "lang": "zh",
+  "art": "friend",
+  "plus": false,
+  "title": "A new friend",
+  "zhTitle": "交个新朋友",
+  "goal": "Say where you are from and swap WeChat.",
+  "zhGoal": "说说你是哪里人，再加个微信。",
+  "partner": "New friend",
+  "zhPartner": "新朋友",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hi! Where are you from?",
+    "zh": "你好！你是哪里人？",
+    "py": "Nǐ hǎo! Nǐ shì nǎ lǐ rén?"
+   },
+   {
+    "who": "you",
+    "en": "I'm American. I'm learning Chinese.",
+    "zh": "我是美国人，在学中文。",
+    "no": {
+     "en": "I want two bowls of rice.",
+     "zh": "我要两碗米饭。",
+     "py": "Wǒ yào liǎng wǎn mǐ fàn."
+    },
+    "py": "Wǒ shì měi guó rén, zài xué zhōng wén."
+   },
+   {
+    "who": "them",
+    "en": "Your Chinese is great! How long have you studied?",
+    "zh": "你的中文真好！学了多久了？",
+    "py": "Nǐ de zhōng wén zhēn hǎo! Xué le duō jiǔ le?"
+   },
+   {
+    "who": "you",
+    "en": "Not really. Only half a year.",
+    "zh": "哪里哪里，才学了半年。",
+    "no": {
+     "en": "Thanks, I don't need a bag.",
+     "zh": "谢谢，我不要袋子。",
+     "py": "Xiè xiè, wǒ bú yào dài zi."
+    },
+    "py": "Nǎ li nǎ li, cái xué le bàn nián."
+   },
+   {
+    "who": "them",
+    "en": "What do you like to do on weekends?",
+    "zh": "周末你喜欢做什么？",
+    "py": "Zhōu mò nǐ xǐ huan zuò shén me?"
+   },
+   {
+    "who": "you",
+    "en": "I like hiking. How about you?",
+    "zh": "我喜欢爬山，你呢？",
+    "no": {
+     "en": "You can't pay by card on weekends.",
+     "zh": "周末不能刷卡。",
+     "py": "Zhōu mò bù néng shuā kǎ."
+    },
+    "py": "Wǒ xǐ huan pá shān, nǐ ne?"
+   },
+   {
+    "who": "them",
+    "en": "Me too! Let's add each other on WeChat.",
+    "zh": "我也喜欢！我们加个微信吧。",
+    "py": "Wǒ yě xǐ huan! Wǒ men jiā ge wēi xìn ba."
+   },
+   {
+    "who": "you",
+    "en": "Sure, I'll scan your code.",
+    "zh": "好啊，我扫你的码。",
+    "no": {
+     "en": "Sure, please pack this to go.",
+     "zh": "好啊，请帮我打包。",
+     "py": "Hǎo a, qǐng bāng wǒ dǎ bāo."
+    },
+    "py": "Hǎo a, wǒ sǎo nǐ de mǎ."
+   }
+  ]
+ },
+ {
+  "id": "zh-family",
+  "lang": "zh",
+  "art": "family",
+  "plus": false,
+  "title": "Dinner with the family",
+  "zhTitle": "去家里吃饭",
+  "goal": "Greet the parents, enjoy the food, and say when you are full.",
+  "zhGoal": "跟叔叔阿姨打招呼，好好吃饭，吃饱了要会说。",
+  "partner": "Auntie",
+  "zhPartner": "阿姨",
+  "turns": [
+   {
+    "who": "them",
+    "en": "You're here! Come in, come in.",
+    "zh": "你来了！快请进。",
+    "py": "Nǐ lái le! Kuài qǐng jìn."
+   },
+   {
+    "who": "you",
+    "en": "Hello, Auntie. I brought some fruit.",
+    "zh": "阿姨好，这是我带的水果。",
+    "no": {
+     "en": "Hello, Auntie. I want a refund.",
+     "zh": "阿姨好，我要退货。",
+     "py": "Ā yí hǎo, wǒ yào tuì huò."
+    },
+    "py": "Ā yí hǎo, zhè shì wǒ dài de shuǐ guǒ."
+   },
+   {
+    "who": "them",
+    "en": "You're too kind! Can you use chopsticks?",
+    "zh": "你太客气了！会用筷子吗？",
+    "py": "Nǐ tài kè qi le! Huì yòng kuài zi ma?"
+   },
+   {
+    "who": "you",
+    "en": "A little. I'm still learning.",
+    "zh": "会一点，还在学。",
+    "no": {
+     "en": "Yes, by subway.",
+     "zh": "会，坐地铁来的。",
+     "py": "Huì, zuò dì tiě lái de."
+    },
+    "py": "Huì yì diǎn, hái zài xué."
+   },
+   {
+    "who": "them",
+    "en": "Eat more! Is this dish too spicy?",
+    "zh": "多吃点！这个菜辣不辣？",
+    "py": "Duō chī diǎn! Zhè ge cài là bu là?"
+   },
+   {
+    "who": "you",
+    "en": "Not at all. It's delicious!",
+    "zh": "不辣，真好吃！",
+    "no": {
+     "en": "Not at all. See you tomorrow!",
+     "zh": "不辣，明天见！",
+     "py": "Bú là, míng tiān jiàn!"
+    },
+    "py": "Bú là, zhēn hǎo chī!"
+   },
+   {
+    "who": "them",
+    "en": "How about one more bowl of rice?",
+    "zh": "再来一碗米饭吧？",
+    "py": "Zài lái yì wǎn mǐ fàn ba?"
+   },
+   {
+    "who": "you",
+    "en": "Thank you, Auntie. I'm really full.",
+    "zh": "谢谢阿姨，我真的吃饱了。",
+    "no": {
+     "en": "Thank you, Auntie. I lost my bag.",
+     "zh": "谢谢阿姨，我的包丢了。",
+     "py": "Xiè xiè ā yí, wǒ de bāo diū le."
+    },
+    "py": "Xiè xiè ā yí, wǒ zhēn de chī bǎo le."
+   }
+  ]
+ },
+ {
   "id": "zh-rider",
   "lang": "zh",
   "art": "rider",
@@ -75,7 +239,7 @@
     "no": {
      "en": "Never mind, maybe next time.",
      "zh": "没关系，下次吧。",
-     "py": "Méi guān xì, xià cì ba."
+     "py": "Méi guān xi, xià cì ba."
     },
     "py": "Xiè xiè, xīn kǔ le."
    }
@@ -652,6 +816,146 @@
      "py": "Wǒ xiǎng mǎi liǎng gè."
     },
     "py": "Wǒ xiān lián xì mài jiā, xiè xiè."
+   }
+  ]
+ },
+ {
+  "id": "en-cafe",
+  "lang": "en",
+  "art": "cafe",
+  "plus": false,
+  "title": "Ordering coffee",
+  "zhTitle": "点杯咖啡",
+  "goal": "Order a drink the way you like it.",
+  "zhGoal": "按自己的口味点一杯咖啡。",
+  "partner": "Barista",
+  "zhPartner": "咖啡师",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Hi there! What can I get you?",
+    "zh": "你好！想喝点什么？"
+   },
+   {
+    "who": "you",
+    "en": "Can I get a small latte, please?",
+    "zh": "请给我一杯小杯拿铁。",
+    "no": {
+     "en": "Can I get a window seat, please?",
+     "zh": "请给我一个靠窗的座位。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Sure. Hot or iced?",
+    "zh": "好的。热的还是冰的？"
+   },
+   {
+    "who": "you",
+    "en": "Iced, please, with less sugar.",
+    "zh": "冰的，少放点糖。",
+    "no": {
+     "en": "Next Tuesday, please, after lunch.",
+     "zh": "下周二，午饭以后。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "For here or to go?",
+    "zh": "在这儿喝还是带走？"
+   },
+   {
+    "who": "you",
+    "en": "To go, please.",
+    "zh": "带走，谢谢。",
+    "no": {
+     "en": "To the airport, please.",
+     "zh": "去机场，谢谢。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Can I have a name for the order?",
+    "zh": "请问怎么称呼您？"
+   },
+   {
+    "who": "you",
+    "en": "It's David. Thank you!",
+    "zh": "我叫大卫，谢谢！",
+    "no": {
+     "en": "It's raining. Thank you!",
+     "zh": "下雨了，谢谢！"
+    }
+   }
+  ]
+ },
+ {
+  "id": "en-airport",
+  "lang": "en",
+  "art": "airport",
+  "plus": false,
+  "title": "At passport control",
+  "zhTitle": "入境检查",
+  "goal": "Answer the officer calmly and clearly.",
+  "zhGoal": "从容、清楚地回答入境官员的问题。",
+  "partner": "Officer",
+  "zhPartner": "入境官员",
+  "turns": [
+   {
+    "who": "them",
+    "en": "Good morning. What's the purpose of your visit?",
+    "zh": "早上好。你这次来的目的是什么？"
+   },
+   {
+    "who": "you",
+    "en": "I'm here on vacation.",
+    "zh": "我是来度假的。",
+    "no": {
+     "en": "I'm allergic to peanuts.",
+     "zh": "我对花生过敏。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "How long will you be staying?",
+    "zh": "你会待多久？"
+   },
+   {
+    "who": "you",
+    "en": "About a week. Here is my return ticket.",
+    "zh": "一个星期左右，这是我的回程票。",
+    "no": {
+     "en": "About two hundred dollars, please.",
+     "zh": "大概两百美元。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "Where are you staying?",
+    "zh": "你住在哪里？"
+   },
+   {
+    "who": "you",
+    "en": "At a hotel downtown.",
+    "zh": "住在市中心的一家酒店。",
+    "no": {
+     "en": "At half past eight.",
+     "zh": "八点半。"
+    }
+   },
+   {
+    "who": "them",
+    "en": "All right. Enjoy your trip.",
+    "zh": "好的，祝你旅途愉快。"
+   },
+   {
+    "who": "you",
+    "en": "Thank you very much.",
+    "zh": "非常感谢。",
+    "no": {
+     "en": "You're late again.",
+     "zh": "你又迟到了。"
+    }
    }
   ]
  },

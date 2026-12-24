@@ -7,7 +7,7 @@ import { InkBurst } from "../../motion/InkBurst";
 import { RollNumber } from "../../motion/RollNumber";
 import type { Lang } from "../../practice/types";
 import { dailyFor } from "../../puzzles/daily";
-import { nextPuzzle, type Puzzle } from "../../puzzles/puzzles";
+import { makePuzzle, nextPuzzle, type Puzzle } from "../../puzzles/puzzles";
 import {
   FREE_RATED_PER_DAY,
   START_RATING,
@@ -28,12 +28,14 @@ import { playVictory } from "../../speech/victory";
 import { buzz, flipSound, stampSound } from "../../ui/feedback";
 import { readPrefs } from "../../ui/prefs";
 import { CatFigure } from "../CatFigure";
+import { ChainLine } from "../ChainLine";
 import { SealStamp } from "../SealStamp";
 import { PuzzleCard } from "./PuzzleCard";
 import { SayLine } from "./SayLine";
 import { Stage } from "./Stage";
+import { Both, One, Two } from "../../ui/first";
 
-export type PuzzleMode = "rated" | "run" | "daily";
+export type PuzzleMode = "rated" | "run" | "daily" | "tones";
 type Props = { mode: PuzzleMode; lang: Lang; plus: boolean; onClose: () => void; onPlus: () => void };
 
 function cheer(right: boolean) {
@@ -46,6 +48,7 @@ function cheer(right: boolean) {
 export function PuzzlePlay(props: Props) {
   if (props.mode === "run") return <IncenseRun {...props} />;
   if (props.mode === "daily") return <DailyPlay {...props} />;
+  if (props.mode === "tones") return <TonesPlay {...props} />;
   return <RatedPlay {...props} />;
 }
 
@@ -56,7 +59,7 @@ function Verdict({ puzzle, right, change, voice, onNext, next }: { puzzle: Puzzl
   return (
     <motion.div className={right ? "verdict is-right" : "verdict is-wrong"} id="verdict" role="status" initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 420, damping: 34 }}>
       <p className="verdict-head">
-        <b>{right ? "Right" : "Not this time"}</b> <small>{right ? "对了" : "再接再厉"}</small>
+        <Two en={right ? "Right" : "Not this time"} zh={right ? "对了" : "再接再厉"} gap />
         {change !== undefined ? <span className="verdict-change">{change > 0 ? `+${change}` : change === 0 ? "0" : `−${-change}`}</span> : null}
       </p>
       <div className="verdict-line">
@@ -64,20 +67,18 @@ function Verdict({ puzzle, right, change, voice, onNext, next }: { puzzle: Puzzl
         <p className="verdict-mean">{puzzle.answer.meaning}</p>
         {tip ? (
           <p className="verdict-tip">
-            {tip.en} <small>{tip.zh}</small>
+            <Both en={tip.en} zh={tip.zh} />
           </p>
         ) : null}
       </div>
       <div className="play-acts">
         {saysBack ? null : (
           <button type="button" className="act ghost" id="verdict-hear" onClick={() => voice.hear({ lang: puzzle.lang, text: puzzle.answer.text, clip: puzzle.clip })}>
-            <b>Hear it</b>
-            <small>听一听</small>
+            <Two en="Hear it" zh="听一听" />
           </button>
         )}
         <button type="button" className="act primary" id="verdict-next" onClick={onNext}>
-          <b>{next.en}</b>
-          <small>{next.zh}</small>
+          <Two en={next.en} zh={next.zh} />
         </button>
       </div>
     </motion.div>
@@ -125,25 +126,26 @@ function RatedPlay({ lang, plus, onClose, onPlus }: Props) {
       onClose={onClose}
       top={
         <p className="rating-pill">
-          <RollNumber value={record.rating} id="play-rating" /> <small>rating 等级分</small>
+          <RollNumber value={record.rating} id="play-rating" />{" "}
+          <small>
+            <One en="rating" zh="等级分" />
+          </small>
         </p>
       }
-      side={plus || out ? null : <span className="left-chip" id="rated-left">{left} left</span>}
+      side={plus || out ? null : <span className="left-chip" id="rated-left"><One en={`${left} left`} zh={`剩 ${left} 题`} /></span>}
       foot={!out && result !== null ? <Verdict puzzle={puzzle} right={result} change={change} voice={voice} onNext={next} next={{ en: "Next", zh: "下一题" }} /> : null}
     >
       {out ? (
         <EndCard mood="happy" title="That's today's free puzzles." zh="今天的免费题做完了。">
           <p>
-            {FREE_RATED_PER_DAY} new ones come tomorrow. The daily puzzle, the warm-up, and every practice line stay open. <small>明天再来 {FREE_RATED_PER_DAY} 题。每日一题、教练热身和全部练习句随时可用。</small>
+            <Both en={<>{FREE_RATED_PER_DAY} new ones come tomorrow. The daily puzzle, the warm-up, and every practice line stay open.</>} zh={<>明天再来 {FREE_RATED_PER_DAY} 题。每日一题、教练热身和全部练习句随时可用。</>} />
           </p>
           <div className="play-acts">
             <button type="button" className="act ghost" onClick={onPlus}>
-              <b>Echo Plus</b>
-              <small>不限题数</small>
+              <Two en="Echo Plus" zh="不限题数" />
             </button>
             <button type="button" className="act primary" onClick={onClose}>
-              <b>Done</b>
-              <small>好的</small>
+              <Two en="Done" zh="好的" />
             </button>
           </div>
         </EndCard>
@@ -178,10 +180,99 @@ function EndCard({ mood, title, zh, children, stamp }: { mood: "happy" | "idle" 
         {stamp ? <SealStamp kind="clear" /> : null}
       </div>
       <h2>
-        {title} <small>{zh}</small>
+        <Both en={title} zh={zh} />
       </h2>
       {children}
     </motion.section>
+  );
+}
+
+/* ---------- Tone trainer ---------- */
+
+const TONE_ROUNDS = 10;
+
+/** Ten tone questions, easy ones first. No rating and no limit: this is where Chinese starts. */
+function TonesPlay({ lang, onClose }: Props) {
+  const voice = useVoiceTurn();
+  const deal = useCallback(() => {
+    const seen = new Set<string>();
+    const out: Puzzle[] = [];
+    for (let tries = 0; out.length < TONE_ROUNDS && tries < 200; tries++) {
+      const made = makePuzzle(out.length % 3 === 2 ? "twin" : "tone", lang, Math.random);
+      if (seen.has(made.id)) continue;
+      seen.add(made.id);
+      out.push(made);
+    }
+    return out;
+  }, [lang]);
+  const [puzzles, setPuzzles] = useState(deal);
+  const [at, setAt] = useState(0);
+  const [results, setResults] = useState<boolean[]>([]);
+  const [burst, setBurst] = useState(0);
+  const result = results[at] ?? null;
+  const puzzle = puzzles[at];
+  const right = results.filter(Boolean).length;
+  const answer = (ok: boolean) => {
+    setResults([...results, ok]);
+    cheer(ok);
+    if (ok) setBurst((n) => n + 1);
+  };
+  const next = () => {
+    voice.quiet();
+    flipSound();
+    if (at + 1 >= puzzles.length) {
+      stampSound();
+      buzz("stamp");
+    }
+    setAt(at + 1);
+  };
+  return (
+    <Stage
+      id="puzzle-play"
+      label="Tone trainer. 声调小课"
+      onClose={onClose}
+      top={
+        puzzle ? (
+          <ol className="dots" aria-label={`Question ${at + 1} of ${puzzles.length}`}>
+            {puzzles.map((p, i) => (
+              <li key={p.id} className={`${results[i] === undefined ? "" : results[i] ? "clear" : "miss"}${i === at ? " on" : ""}`.trim() || undefined} />
+            ))}
+          </ol>
+        ) : (
+          <p className="play-name">
+            <Two en="Tone trainer" zh="声调小课" gap />
+          </p>
+        )
+      }
+      foot={puzzle && result !== null ? <Verdict puzzle={puzzle} right={result} voice={voice} onNext={next} next={{ en: "Next", zh: "下一题" }} /> : null}
+    >
+      {puzzle ? (
+        <Flip id={puzzle.id}>
+          <PuzzleCard puzzle={puzzle} voice={voice} result={result} onAnswer={answer} />
+        </Flip>
+      ) : (
+        <EndCard mood="happy" title={`${right} of ${puzzles.length} right`} zh={`${puzzles.length} 题答对 ${right} 题`} stamp={right >= 8}>
+          <div className="play-acts">
+            <button
+              type="button"
+              className="act ghost"
+              id="tones-again"
+              onClick={() => {
+                setPuzzles(deal());
+                setResults([]);
+                setAt(0);
+              }}
+            >
+              <Two en="Ten more" zh="再来十题" />
+            </button>
+            <button type="button" className="act primary" id="tones-done" onClick={onClose}>
+              <Two en="Done" zh="好的" />
+            </button>
+          </div>
+        </EndCard>
+      )}
+      <InkBurst burst={burst} />
+    </Stage>
   );
 }
 
@@ -290,7 +381,7 @@ function IncenseRun({ lang, plus, onClose, onPlus }: Props) {
           <IncenseTimer left={left / RUN_MS} label={`${clock} left`} />
         ) : (
           <p className="play-name">
-            <b>One incense</b> <small>一炷香</small>
+            <Two en="One incense" zh="一炷香" gap />
           </p>
         )
       }
@@ -306,12 +397,11 @@ function IncenseRun({ lang, plus, onClose, onPlus }: Props) {
         <EndCard mood="idle" title="One stick of incense" zh="一炷香的工夫">
           <IncenseTimer left={0.82} label="Three minutes" />
           <p>
-            Three minutes. Answer as many as you can. {RUN_MISSES} misses put it out. <small>三分钟，能答多少答多少，错 {RUN_MISSES} 次就结束。</small>
+            <Both en={<>Three minutes. Answer as many as you can. {RUN_MISSES} misses put it out.</>} zh={<>三分钟，能答多少答多少，错 {RUN_MISSES} 次就结束。</>} />
           </p>
           {canStart ? (
             <button type="button" className="act primary" id="run-start" onClick={start}>
-              <b>Light it</b>
-              <small>点香</small>
+              <Two en="Light it" zh="点香" />
             </button>
           ) : (
             <NoRuns onPlus={onPlus} onClose={onClose} />
@@ -342,20 +432,21 @@ function IncenseRun({ lang, plus, onClose, onPlus }: Props) {
       {phase === "over" ? (
         <EndCard mood={score > 0 ? "happy" : "idle"} title={score > bestBefore ? "New best!" : "Time's up."} zh={score > bestBefore ? "新纪录！" : "香燃尽了。"} stamp={score > bestBefore}>
           <p className="big-score" id="run-total">
-            <RollNumber value={score} /> <small>right 答对</small>
+            <RollNumber value={score} />{" "}
+            <small>
+              <One en="right" zh="答对" />
+            </small>
           </p>
           <p>
-            Your best: {Math.max(bestBefore, score)} <small>最好成绩 {Math.max(bestBefore, score)}</small>
+            <Both en={<>Your best: {Math.max(bestBefore, score)}</>} zh={<>最好成绩 {Math.max(bestBefore, score)}</>} />
           </p>
           {runsLeft(record, todayKey(), plus) > 0 ? (
             <div className="play-acts">
               <button type="button" className="act ghost" onClick={onClose}>
-                <b>Done</b>
-                <small>好的</small>
+                <Two en="Done" zh="好的" />
               </button>
               <button type="button" className="act primary" id="run-again" onClick={start}>
-                <b>Light another</b>
-                <small>再点一炷</small>
+                <Two en="Light another" zh="再点一炷" />
               </button>
             </div>
           ) : (
@@ -372,16 +463,14 @@ function NoRuns({ onPlus, onClose }: { onPlus: () => void; onClose: () => void }
   return (
     <>
       <p>
-        Your next free stick is tomorrow. <small>明天可以再点一炷。</small>
+        <Both en="Your next free stick is tomorrow." zh="明天可以再点一炷。" />
       </p>
       <div className="play-acts">
         <button type="button" className="act ghost" onClick={onPlus}>
-          <b>Echo Plus</b>
-          <small>不限次数</small>
+          <Two en="Echo Plus" zh="不限次数" />
         </button>
         <button type="button" className="act primary" onClick={onClose}>
-          <b>Done</b>
-          <small>好的</small>
+          <Two en="Done" zh="好的" />
         </button>
       </div>
     </>
@@ -451,9 +540,9 @@ function DailyPlay({ lang, onClose }: Props) {
       onClose={onClose}
       top={
         <ol className="steps" aria-label={`Step ${Math.min(step + 1, 3)} of 3`}>
-          {["Hear 听", "Build 排", "Say 说"].map((name, i) => (
+          {[["Hear", "听"], ["Build", "排"], ["Say", "说"]].map(([name, zh], i) => (
             <li key={name} className={i < step ? "done" : i === step ? "on" : undefined}>
-              {name}
+              <One en={name} zh={zh} />
             </li>
           ))}
         </ol>
@@ -465,12 +554,11 @@ function DailyPlay({ lang, onClose }: Props) {
           ) : (
             <motion.div className="verdict is-wrong" id="verdict" role="status" initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
               <p className="verdict-head">
-                <b>Not yet</b> <small>还差一点</small>
+                <Two en="Not yet" zh="还差一点" gap />
               </p>
               <div className="play-acts">
                 <button type="button" className="act primary" id="verdict-next" onClick={next}>
-                  <b>Try again</b>
-                  <small>再试一次</small>
+                  <Two en="Try again" zh="再试一次" />
                 </button>
               </div>
             </motion.div>
@@ -491,7 +579,7 @@ function DailyPlay({ lang, onClose }: Props) {
               <span>说出来</span>
             </p>
             <h2 className="puzzle-ask">
-              Now say the whole line. <small>现在把整句说出来。</small>
+              <Both en="Now say the whole line." zh="现在把整句说出来。" />
             </h2>
             <div className="say-cat">
               <CatFigure variant="peek" level={voice.level} mood={voice.phase === "listening" ? "listen" : voice.phase === "thinking" ? "think" : voice.phase === "speaking" ? "talk" : said ? "oops" : "idle"} />
@@ -506,16 +594,14 @@ function DailyPlay({ lang, onClose }: Props) {
             {voice.note ? <p className="play-note" role="status">{voice.note}</p> : null}
             <div className="play-acts">
               <button type="button" className="act ghost" id="daily-hear" disabled={voice.phase === "listening" || voice.phase === "thinking"} onClick={() => voice.hear({ lang, text: daily.line.text, clip: daily.line.clip })}>
-                <b>Hear it</b>
-                <small>听一听</small>
+                <Two en="Hear it" zh="听一听" />
               </button>
               <button type="button" className={voice.phase === "listening" ? "act primary live" : "act primary"} id="daily-say" disabled={voice.phase === "thinking"} onClick={say}>
-                <b>{voice.phase === "listening" ? "Listening…" : voice.phase === "thinking" ? "Checking…" : "Say it"}</b>
-                <small>{voice.phase === "listening" ? "在听" : voice.phase === "thinking" ? "在核对" : "说一说"}</small>
+                <Two en={voice.phase === "listening" ? "Listening…" : voice.phase === "thinking" ? "Checking…" : "Say it"} zh={voice.phase === "listening" ? "在听" : voice.phase === "thinking" ? "在核对" : "说一说"} />
               </button>
             </div>
             <button type="button" className="quiet-link" id="daily-skip" onClick={finish}>
-              Can't talk now. Finish without it. <small>现在不方便说话，直接完成</small>
+              <Both en="Can't talk now. Finish without it." zh="现在不方便说话，直接完成" />
             </button>
           </section>
         </Flip>
@@ -524,12 +610,9 @@ function DailyPlay({ lang, onClose }: Props) {
         <EndCard mood="happy" title="Daily puzzle done" zh="今日一题完成" stamp>
           <SayLine lang={lang} text={daily.line.text} py={daily.line.py} />
           <p className="puzzle-meaning">{daily.line.meaning}</p>
-          <p className="chain-line" id="daily-chain">
-            <RollNumber value={chain} /> {chain === 1 ? "day" : "days"} in a row <small>连续 {chain} 天</small>
-          </p>
+          <ChainLine days={chain} id="daily-chain" />
           <button type="button" className="act primary" id="daily-done" onClick={onClose}>
-            <b>Done</b>
-            <small>明天见</small>
+            <Two en="Done" zh="明天见" />
           </button>
         </EndCard>
       ) : null}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { UNSURE_TIP, feedbackLines, orderedFeedback } from "../practice/feedback";
 import type { SessionTally } from "../practice/session";
 import type { Lang } from "../practice/types";
+import { Two } from "../ui/first";
 
 type Props = {
   lang: Lang;
@@ -18,13 +19,11 @@ export function SessionStrip({ lang, session, onReset }: Props) {
       <div className="session-counts" aria-label="This session">
         <span className="session-count clear">
           <b>{session.clear}</b>
-          <span>Clear</span>
-          <small>听清</small>
+          <Two as="span" en="Clear" zh="听清" />
         </span>
         <span className="session-count partial">
           <b>{session.partial}</b>
-          <span>Partial</span>
-          <small>部分</small>
+          <Two as="span" en="Partial" zh="部分" />
         </span>
         <button
           type="button"
@@ -34,8 +33,7 @@ export function SessionStrip({ lang, session, onReset }: Props) {
           onClick={() => setTipOpen((open) => !open)}
         >
           <b>{session.unsure}</b>
-          <span>Mic unsure</span>
-          <small>识别不准</small>
+          <Two as="span" en="Mic unsure" zh="识别不准" />
         </button>
         {session.streak > 0 ? (
           <span className="session-stars" id="session-stars" title="Practice encouragement for clear lines">
@@ -45,8 +43,7 @@ export function SessionStrip({ lang, session, onReset }: Props) {
       </div>
       <details className="session-more">
         <summary>
-          <span>Notes</span>
-          <small>本局说明</small>
+          <Two as="span" en="Notes" zh="本局说明" />
         </summary>
         <div className="session-summary" id="session-summary">
           {summary.primary.map((line) => (
@@ -63,13 +60,11 @@ export function SessionStrip({ lang, session, onReset }: Props) {
       </details>
       {tipOpen ? (
         <p className="unsure-tip" id="unsure-tip" role="status">
-          <b>{UNSURE_TIP.en}</b>
-          <small>{UNSURE_TIP.zh}</small>
+          <Two en={UNSURE_TIP.en} zh={UNSURE_TIP.zh} />
         </p>
       ) : null}
       <button type="button" className="act ghost session-reset" id="reset-session" onClick={onReset}>
-        <b>Reset session</b>
-        <small>重置本局</small>
+        <Two en="Reset session" zh="重置本局" />
       </button>
     </div>
   );

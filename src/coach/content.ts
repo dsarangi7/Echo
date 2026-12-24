@@ -14,7 +14,8 @@ export type Turn = Line & {
 
 export type SceneArtId =
   | "rider" | "taxi" | "tea" | "hospital" | "home" | "bank" | "train" | "parcel"
-  | "office" | "truck" | "inspect" | "interview" | "hotel" | "call" | "present" | "deal";
+  | "office" | "truck" | "inspect" | "interview" | "hotel" | "call" | "present" | "deal"
+  | "friend" | "family" | "cafe" | "airport";
 
 export type Scene = {
   id: string;

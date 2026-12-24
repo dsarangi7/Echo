@@ -17,6 +17,8 @@ type Props = {
   lang: Lang;
   primary: string;
   meaning: string;
+  /** 汉字 under the pinyin. Settings → Characters. */
+  hanzi?: string;
   marks: boolean[] | null;
   unrecognized: boolean;
   onJump: (delta: -1 | 1) => void;
@@ -47,6 +49,7 @@ export function FlashCard({
   lang,
   primary,
   meaning,
+  hanzi,
   marks,
   unrecognized,
   onJump,
@@ -190,6 +193,11 @@ export function FlashCard({
           <div aria-live="polite">
             <TargetSentence lang={lang} text={primary} marks={marks} unrecognized={unrecognized} />
           </div>
+          {hanzi ? (
+            <p className="card-hanzi" id="hanzi" lang="zh-CN">
+              {hanzi}
+            </p>
+          ) : null}
           <p className="meaning" id="meaning" lang={lang === "en" ? "zh-CN" : "en-US"}>
             {meaning}
           </p>

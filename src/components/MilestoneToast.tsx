@@ -1,6 +1,7 @@
 import type { StreakMilestone } from "../practice/streak";
 import type { Lang } from "../practice/types";
 import { milestoneLines } from "../ui/streakCopy";
+import { Two } from "../ui/first";
 
 type Props = {
   day: StreakMilestone;
@@ -23,8 +24,7 @@ export function MilestoneToast({ day, lang, onDismiss }: Props) {
         {lines.secondary}
       </p>
       <button type="button" className="milestone-dismiss" id="milestone-dismiss" onClick={onDismiss}>
-        <b>Got it</b>
-        <small>知道了</small>
+        <Two en="Got it" zh="知道了" />
       </button>
     </aside>
   );

@@ -14,9 +14,10 @@ export const packs = {
 
 export function packError(): string {
   const err: string[] = [];
-  if (packEn.length !== 100) err.push(`EN pack is ${packEn.length}`);
-  // 100 AYK / Meituan / Didi lines, plus 40 class sentences. Meituan and Rider stay.
-  if (packZh.length !== 140) err.push(`ZH pack is ${packZh.length}`);
+  if (packEn.length !== 150) err.push(`EN pack is ${packEn.length}`);
+  // 100 AYK / Meituan / Didi lines, 40 class sentences, and 50 everyday lines. New lines
+  // go at the end: a line's place in the file is the name of its recording.
+  if (packZh.length !== 190) err.push(`ZH pack is ${packZh.length}`);
   if (packZh.some((row) => !row.py?.trim())) err.push("ZH pack is missing pinyin");
   const words = wordDeckIssues(officeWords);
   if (words) err.push(words);

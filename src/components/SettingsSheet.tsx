@@ -20,8 +20,10 @@ import { setVoiceModelChoice, voiceModelChoice } from "../speech/stt";
 import { usePlus } from "../plus/store";
 import { useBack } from "../ui/back";
 import { HelpBlock } from "./HelpBlock";
+import { Gem } from "./Icons";
 import { ReminderControl } from "./ReminderControl";
 import { Wardrobe } from "./Wardrobe";
+import { Both, Two } from "../ui/first";
 
 type Props = {
   open: boolean;
@@ -133,43 +135,35 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
       >
         <div className="settings-head">
           <h2 id="settings-title">
-            Settings <small>设置</small>
+            <Both en="Settings" zh="设置" />
           </h2>
           <button type="button" className="settings-close" id="settings-close" onClick={onClose}>
-            <b>Close</b>
-            <small>关闭</small>
+            <Two en="Close" zh="关闭" />
           </button>
         </div>
         {onPlus ? (
           <button type="button" className={plus.active ? "plus-banner is-on" : "plus-banner"} id="settings-plus" onClick={onPlus}>
-            <span className="plus-seal" aria-hidden="true">
-              全
-            </span>
+            <Gem size={44} />
             <span>
-              <b>Echo Plus{plus.active ? " is on" : ""}</b>
-              <small>{plus.active ? "已开通 · 管理或恢复购买" : "More study content, no puzzle limits. 更多学习内容，不限题数。"}</small>
+              <Two en={<>Echo Plus{plus.active ? " is on" : ""}</>} zh={plus.active ? "已开通 · 管理或恢复购买" : "More study content, no puzzle limits. 更多学习内容，不限题数。"} />
             </span>
           </button>
         ) : null}
         <ReminderControl enabled={native ? on : reminder.enabled} time={time} note={note} onChange={(next) => void apply(next)} />
         {on ? (
           <p className="reminder-alert is-on" id="reminder-android-note" role="status">
-            <b>{REMINDER_ANDROID_ON.en}</b>
-            <small>{REMINDER_ANDROID_ON.zh}</small>
-            <span>{REMINDER_ANDROID_BATTERY.en}</span>
-            <small>{REMINDER_ANDROID_BATTERY.zh}</small>
+            <Two en={REMINDER_ANDROID_ON.en} zh={REMINDER_ANDROID_ON.zh} />
+            <Two as="span" en={REMINDER_ANDROID_BATTERY.en} zh={REMINDER_ANDROID_BATTERY.zh} />
           </p>
         ) : null}
         {alert ? (
           <p className="reminder-alert" id="reminder-android-note" role="alert">
-            <b>{alert.en}</b>
-            <small>{alert.zh}</small>
+            <Two en={alert.en} zh={alert.zh} />
           </p>
         ) : null}
         <section className="theme-block" id="theme-control" aria-labelledby="theme-label">
           <p className="theme-label" id="theme-label">
-            <b>Theme</b>
-            <small>外观</small>
+            <Two en="Theme" zh="外观" />
           </p>
           <div className="theme-switch" role="group" aria-labelledby="theme-label">
             <button
@@ -179,8 +173,7 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
               aria-pressed={theme === "dark"}
               onClick={() => setTheme("dark")}
             >
-              <span>Dark</span>
-              <small>深色</small>
+              <Two as="span" en="Dark" zh="深色" />
             </button>
             <button
               type="button"
@@ -189,8 +182,7 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
               aria-pressed={theme === "light"}
               onClick={() => setTheme("light")}
             >
-              <span>Light</span>
-              <small>亮色</small>
+              <Two as="span" en="Light" zh="亮色" />
             </button>
           </div>
         </section>
@@ -210,12 +202,24 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
           on={prefs.feedback}
           onChange={(feedback) => setPrefs({ feedback })}
         />
+        <PrefSwitch id="characters" en="Characters" zh="显示汉字" hint="Under the pinyin on practice cards" on={prefs.characters} onChange={(characters) => setPrefs({ characters })} />
+        <section className="theme-block" id="app-language" aria-labelledby="app-language-label">
+          <p className="theme-label" id="app-language-label">
+            <Two en="App language" zh="界面语言" />
+          </p>
+          <div className="theme-switch is-three" role="group" aria-labelledby="app-language-label">
+            {(["auto", "en", "zh"] as const).map((id) => (
+              <button key={id} type="button" id={`app-language-${id}`} className={prefs.appLanguage === id ? "on" : undefined} aria-pressed={prefs.appLanguage === id} onClick={() => setPrefs({ appLanguage: id })}>
+                {id === "auto" ? <Two as="span" en="Automatic" zh="自动" /> : id === "en" ? <span>English</span> : <span>中文</span>}
+              </button>
+            ))}
+          </div>
+        </section>
         <Wardrobe onPlus={onPlus} />
         {accurateModelBundled() ? (
           <section className="theme-block" id="voice-model" aria-labelledby="voice-model-label">
             <p className="theme-label" id="voice-model-label">
-              <b>Voice model</b>
-              <small>识别模型 · on this phone</small>
+              <Two en="Voice model" zh="识别模型 · on this phone" />
             </p>
             <div className="theme-switch" role="group" aria-labelledby="voice-model-label">
               <button
@@ -225,8 +229,7 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
                 aria-pressed={voice === "accurate"}
                 onClick={() => pickVoice("accurate")}
               >
-                <span>Accurate</span>
-                <small>准确 · base</small>
+                <Two as="span" en="Accurate" zh="准确 · base" />
               </button>
               <button
                 type="button"
@@ -235,8 +238,7 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
                 aria-pressed={voice === "fast"}
                 onClick={() => pickVoice("fast")}
               >
-                <span>Fast</span>
-                <small>快速 · tiny</small>
+                <Two as="span" en="Fast" zh="快速 · tiny" />
               </button>
             </div>
           </section>
@@ -244,12 +246,10 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
         {onShowLanding ? (
           <section className="theme-block" id="landing-replay" aria-labelledby="landing-replay-label">
             <p className="theme-label" id="landing-replay-label">
-              <b>Introduction</b>
-              <small>课猫介绍</small>
+              <Two en="Introduction" zh="课猫介绍" />
             </p>
             <button type="button" className="act ghost landing-replay" id="show-landing" onClick={onShowLanding}>
-              <b>Show Echo again</b>
-              <small>再看课猫</small>
+              <Two en="Show Echo again" zh="再看课猫" />
             </button>
           </section>
         ) : null}
@@ -277,10 +277,7 @@ function PrefSwitch({
   return (
     <section className="theme-block pref-block" id={`pref-${id}`}>
       <p className="theme-label" id={`pref-${id}-label`}>
-        <b>{en}</b>
-        <small>
-          {zh} · {hint}
-        </small>
+        <Two en={en} zh={<>{zh} · {hint}</>} />
       </p>
       <button
         type="button"
