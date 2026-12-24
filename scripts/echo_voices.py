@@ -200,7 +200,8 @@ def after_pause(audio: np.ndarray, rate: int, lead: float) -> tuple[float, Optio
         if quiet[at]:
             start = at if start is None else start
         elif start is not None:
-            if at - start > length:
+            # "Truck" has a short silence of its own, before the k. The whole word must follow.
+            if at - start > length and int((~quiet[at:]).sum()) >= 20:
                 length, end = at - start, at
             start = None
     if length < 4:
