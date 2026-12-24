@@ -41,7 +41,7 @@ export function QuizCard({ item, voice, chosen, onChoose, mock, chip }: Props) {
       mock.onPlay();
       // The exam plays each line twice without being asked.
       const more = mock.plays + 1 < mock.limit;
-      hearHsk(voice, item.line.zh, { onEnd: () => more && (again.current = window.setTimeout(() => play.current(), 1200)) });
+      hearHsk(voice, item.line.zh, () => more && (again.current = window.setTimeout(() => play.current(), 1200)));
       return;
     }
     hearHsk(voice, item.line.zh);

@@ -292,11 +292,8 @@ function speakWithSynthesis(lang: Lang, text: string, handlers: SpeakHandlers, t
   synth.speak(utterance);
 }
 
-/**
- * Pack clip, or any other same-origin MP3, then the device voice with `text` if the clip cannot start.
- * `deviceRate` is for clips recorded slower than the practice lines, so the device voice slows down too.
- */
-export function speakClip(lang: Lang, src: string, text: string, handlers: SpeakHandlers, rate = 1, deviceRate = rate) {
+/** Pack clip, or any other same-origin MP3, then the device voice with `text` if the clip cannot start. */
+export function speakClip(lang: Lang, src: string, text: string, handlers: SpeakHandlers, rate = 1) {
   stopSpeaking();
   speakingRate = Number.isFinite(rate) && rate > 0 ? rate : 1;
   const token = utteranceToken;
@@ -333,7 +330,6 @@ export function speakClip(lang: Lang, src: string, text: string, handlers: Speak
     releaseClip(audio);
     clearMouth();
     if (chooseHearEngine(false, synthesisAvailable()) === "synthesis") {
-      speakingRate = deviceRate;
       speakWithSynthesis(lang, text, handlers, token, clipFail);
       return;
     }

@@ -50,8 +50,8 @@ SPEAKER = {
 }
 # English: bigger is slower. Mandarin: bigger is faster.
 LENGTH = {"you": 1.1, "them": 1.02, "word": 1.15}
-# "slow" is the HSK 1 listening pace, 0.8 of a practice clip.
-SPEED = {"you": 1.2, "them": 1.1, "word": 1.1, "slow-you": 0.96, "slow-them": 0.9}
+# "slow" lines are for HSK 1. Recorded slower than this, single words blur (今天星期三), so the app slows them on playback.
+SPEED = {"you": 1.2, "them": 1.1, "word": 1.1, "slow-you": 1.12, "slow-them": 1.05}
 
 SYLLABLE = re.compile(r"[^\W\d_]+")
 STOPS = str.maketrans("，、：；。？！", ",,:;.?!")

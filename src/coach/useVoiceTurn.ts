@@ -42,7 +42,7 @@ export type VoiceTurn = {
   level: number;
   /** Microphone, playback, or voice-model trouble, in both languages. */
   note: string;
-  hear: (line: { lang: Lang; text: string; clip: string }, options?: { rate?: number; deviceRate?: number; onEnd?: () => unknown }) => void;
+  hear: (line: { lang: Lang; text: string; clip: string }, options?: { rate?: number; onEnd?: () => unknown }) => void;
   /** Tap once to start, once more to stop early. */
   say: (line: { lang: Lang; text: string }, done: (result: SayResult) => void) => void;
   quiet: () => void;
@@ -120,7 +120,6 @@ export function useVoiceTurn(): VoiceTurn {
         },
       },
       options?.rate ?? 1,
-      options?.deviceRate,
     );
   }, []);
 

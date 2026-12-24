@@ -74,12 +74,11 @@ export function WordLine({ line, py = false, marks = null, fill }: WordLineProps
   );
 }
 
-/** The clips are already spoken at the exam's pace. A device voice is slowed to match, about 0.78. */
-export const DEVICE_PACE = 0.85;
+/** The exam's beginner pace, about 0.8 of normal speech. It slows a device voice by the same amount. */
+export const HSK_PACE = 0.86;
 
-export function hearHsk(voice: Pick<VoiceTurn, "hear">, zh: string, options: { slow?: boolean; onEnd?: () => unknown } = {}): void {
-  const rate = options.slow ? 0.8 : 1;
-  voice.hear({ lang: "zh", text: zh, clip: hskClipUrl(zh) }, { rate, deviceRate: rate * DEVICE_PACE, onEnd: options.onEnd });
+export function hearHsk(voice: Pick<VoiceTurn, "hear">, zh: string, onEnd?: () => unknown): void {
+  voice.hear({ lang: "zh", text: zh, clip: hskClipUrl(zh) }, { rate: HSK_PACE, onEnd });
 }
 
 export function HearButton({ voice, zh, id, label = "Hear it", zhLabel = "听一听", primary = false }: { voice: VoiceTurn; zh: string; id?: string; label?: string; zhLabel?: string; primary?: boolean }) {
