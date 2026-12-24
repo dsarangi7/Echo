@@ -184,7 +184,12 @@ function Against({ start }: { start: GameStart }) {
   if (!them) return null;
   return (
     <div className="versus">
-      <Face kind={mine} size={64} still={false} />
+      <span>
+        <Face kind={mine} size={64} still={false} />
+        <small>
+          <One en="You" zh="你" />
+        </small>
+      </span>
       <b>vs</b>
       <span>
         <Face kind={them.avatar} size={64} still={false} />
@@ -291,7 +296,12 @@ function Over({ start, lang, seed, result, best, onAgain, onClose }: { start: Ga
         </p>
       ) : null}
       {sharing ? (
-        <ShareBox duel={duel?.via === "code" ? duel : null} game={start.game} lang={lang} seed={seed} result={result} onSent={(made) => setDuel(made)} />
+        <>
+          <ShareBox duel={duel?.via === "code" ? duel : null} game={start.game} lang={lang} seed={seed} result={result} onSent={(made) => setDuel(made)} />
+          <button type="button" className="act ghost" id="game-done" onClick={onClose}>
+            <Two en="Done" zh="好的" />
+          </button>
+        </>
       ) : (
         <div className="play-acts">
           {start.duel?.via === "code" ? (

@@ -581,6 +581,7 @@ html:not([data-theme="light"]) .ink-clue > span { color: #ff9a85; }
 .verdict-win { color: var(--jade); }
 .over-time { color: var(--muted); }
 .game-over .chain-line small { color: inherit; }
+.game-over > .act { width: 100%; margin-top: 10px; }
 .share-box { display: grid; gap: 12px; width: 100%; text-align: left; }
 .share-friends { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; overflow-x: auto; }
 .share-friends button { appearance: none; display: grid; justify-items: center; gap: 3px; width: 92px; padding: 9px 5px; border: 1px solid var(--edge); border-radius: 15px; background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
@@ -601,7 +602,7 @@ html:not([data-theme="light"]) .ink-clue > span { color: #ff9a85; }
 .person-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); box-shadow: var(--shadow-lift); }
 .person-row > span:not(.face) { display: grid; min-width: 0; }
 .person-row .game-art { width: 48px; }
-.person-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16.5px; }
+.person-row b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: 16.5px; line-height: 1.2; }
 .person-row .row-acts { display: flex !important; align-items: center; gap: 7px; }
 .chip-button { appearance: none; min-height: 40px; padding: 0 13px; border: 1.5px solid var(--edge); border-radius: 12px; background: transparent; color: var(--text); font: 700 14.5px var(--font-ui); cursor: pointer; white-space: nowrap; }
 .chip-button.is-yes { border-color: var(--seal); background: var(--seal); color: #fff8ef; }
@@ -632,6 +633,7 @@ html:not([data-theme="light"]) .ink-clue > span { color: #ff9a85; }
 .code-box textarea { width: 100%; min-width: 0; min-height: 50px; padding: 8px 14px; border: 1.5px solid var(--edge); border-radius: 14px; background: var(--field); color: var(--text); font: 600 17px var(--font-ui); }
 .code-box textarea { resize: vertical; font-size: 15px; }
 .code-box .act { width: 100%; margin-top: 10px; }
+.start-duel { width: 100%; min-height: 58px; }
 .field input:focus,
 .code-box textarea:focus,
 .name-input:focus,

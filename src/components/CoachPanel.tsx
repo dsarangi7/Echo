@@ -10,7 +10,7 @@ import { todayKey } from "../puzzles/store";
 import { useGo } from "../ui/go";
 import { CatFigure } from "./CatFigure";
 import { Gem } from "./Icons";
-import { Both, Two } from "../ui/first";
+import { Both, One, Two } from "../ui/first";
 
 type Props = {
   lang: Lang;
@@ -94,8 +94,7 @@ export function CoachPanel({ lang, set, plus }: Props) {
                       <i style={{ width: `${(best / course.lines.length) * 100}%` }} />
                     </span>
                     <span className="course-count">
-                      {best}/{course.lines.length} clear 已说对
-                      {plus ? "" : ` · first ${COURSE_PREVIEW_LINES} free 前 ${COURSE_PREVIEW_LINES} 句免费`}
+                      <One en={`${best}/${course.lines.length} clear${plus ? "" : ` · first ${COURSE_PREVIEW_LINES} free`}`} zh={`已说对 ${best}/${course.lines.length}${plus ? "" : ` · 前 ${COURSE_PREVIEW_LINES} 句免费`}`} />
                     </span>
                   </span>
                   {plus ? null : <PlusTag />}
@@ -110,7 +109,10 @@ export function CoachPanel({ lang, set, plus }: Props) {
         <motion.button type="button" className="plus-banner" id="coach-plus" onClick={go.plus} {...pop(3)}>
           <Gem size={44} />
           <span>
-            <Two en="Echo Plus" zh="All role-plays, all courses, no puzzle limits. 全部情景、全部课程、不限题数。" />
+            <b>Echo Plus</b>
+            <small>
+              <One en="Every role-play and course, and no limits on games." zh="全部情景和课程，游戏不限次数。" />
+            </small>
           </span>
         </motion.button>
       )}

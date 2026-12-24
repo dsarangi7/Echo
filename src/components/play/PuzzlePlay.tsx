@@ -588,7 +588,7 @@ function DailyPlay({ lang, onClose }: Props) {
             <p className="puzzle-meaning">{daily.line.meaning}</p>
             {said ? (
               <p className="play-note" role="status">
-                {said.outcome === "recognition_fail" ? "The microphone may have misheard. Try once more. 可能没听清，再说一次。" : "Close. Listen once, then say it again. 很接近了，听一遍再说。"}
+                {said.outcome === "recognition_fail" ? <Both en="The microphone may have misheard. Try once more." zh="可能没听清，再说一次。" /> : <Both en="Close. Listen once, then say it again." zh="很接近了，听一遍再说。" />}
               </p>
             ) : null}
             {voice.note ? <p className="play-note" role="status">{voice.note}</p> : null}

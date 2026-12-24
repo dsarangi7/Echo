@@ -16,7 +16,7 @@ import { Gem } from "../Icons";
 import { SealStamp } from "../SealStamp";
 import { SayLine, type Hint } from "./SayLine";
 import { Stage } from "./Stage";
-import { Both, Two } from "../../ui/first";
+import { Both, One, Two } from "../../ui/first";
 
 type Props = { run: Run; plus: boolean; onClose: () => void; onPlus: () => void };
 
@@ -276,7 +276,7 @@ export function CoachRun({ run, plus, onClose, onPlus }: Props) {
               <div className="your-top">
                 <p className="who">
                   <Both en="Your turn" zh="轮到你了" />
-                  {step.why === "again" ? <em>Bring back 复习</em> : step.why === "new" ? <em>New 新句</em> : null}
+                  {step.why === "again" ? <em><One en="Bring back" zh="复习" /></em> : step.why === "new" ? <em><One en="New" zh="新句" /></em> : null}
                 </p>
                 <div className="your-cat">
                   <CatFigure mood={mood} level={voice.level} season="scholar" variant="peek" />

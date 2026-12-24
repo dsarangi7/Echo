@@ -125,9 +125,15 @@ export function FriendsPage({ lang, view, code, onClose }: { lang: Lang; view: F
               </p>
             ) : community.door === "offline" ? (
               <p className="page-note" id="community-offline">
-                <Both en={explain("offline").en} zh={explain("offline").zh} />
+                <Both en="Accounts could not be reached just now. Challenge codes still work." zh="暂时连不上账号服务。挑战码照样能用。" />
               </p>
             ) : null}
+
+            {community.signedIn ? null : (
+              <button type="button" className="press is-red start-duel" id="start-duel" onClick={go.play}>
+                <One en="Play, then challenge a friend" zh="玩一局，挑战朋友" />
+              </button>
+            )}
 
             {waiting.length + open.length > 0 ? (
               <Section id="waiting" en="Your turn" zh="轮到你了">
@@ -136,7 +142,7 @@ export function FriendsPage({ lang, view, code, onClose }: { lang: Lang; view: F
                 ))}
                 {open.map((duel) => (
                   <DuelRow key={duel.id} duel={duel}>
-                    <button type="button" className="chip-button is-yes" onClick={() => go.game({ game: duel.game, duel })}>
+                    <button type="button" className="chip-button is-yes" data-play={duel.game} onClick={() => go.game({ game: duel.game, duel })}>
                       <One en="Play" zh="应战" />
                     </button>
                   </DuelRow>

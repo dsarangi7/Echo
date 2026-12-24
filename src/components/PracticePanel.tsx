@@ -23,7 +23,7 @@ import { SessionStrip } from "./SessionStrip";
 import { StreakChrome } from "./StreakChrome";
 import { FamilyCard } from "./FamilyCard";
 import { WordCard } from "./WordCard";
-import { One, Two } from "../ui/first";
+import { Both, One, Two } from "../ui/first";
 import { usePrefs } from "../ui/prefs";
 
 type Practice = ReturnType<typeof usePractice>;
@@ -421,9 +421,7 @@ export function PracticePanel(practice: Practice & { active?: boolean; wordDeck?
       {!showPacks && !familyLesson && outcome === "recognition_fail" ? (
         <p className="match-tip" id="legend-match">
           <span className="sw unk" />
-          {lang === "zh"
-            ? "没标成错。识别可能偏了，不是你说错。 Not marked wrong — recognition may be off."
-            : "Not marked wrong — recognition may be off. 没标成错，可能是识别偏了。"}
+          <Both en="Not marked wrong. The app may have misheard." zh="没标成错，可能是没听准。" />
         </p>
       ) : null}
       {familyLesson ? null : (
