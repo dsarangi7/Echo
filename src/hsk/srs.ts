@@ -62,5 +62,7 @@ export function rebase(today: string): WordStates {
   for (const word of dated) {
     out[word.id] = { ...introduce(today), due: addShanghaiDays(today, dayGap(first, word.nextReview!)) };
   }
+  // 礼拜 has no review date. It was met, and it is never quizzed.
+  for (const word of curriculum.words) out[word.id] ??= introduce(today);
   return out;
 }

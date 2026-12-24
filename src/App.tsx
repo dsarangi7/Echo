@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { CoachPanel } from "./components/CoachPanel";
 import { Landing } from "./components/Landing";
@@ -22,6 +22,8 @@ import { startBackButton } from "./ui/back";
 import { clearLandingDismissed, readAppMode, readLandingDismissed, writeAppMode, writeLandingDismissed } from "./ui/landing";
 
 const SHOW_WORD_DECKS = false;
+/** Loaded when its tab opens. The course data is not needed for anything else. */
+const HskPanel = lazy(() => import("./components/hsk/HskPanel"));
 
 export function App() {
   const practice = usePractice();
@@ -33,10 +35,10 @@ export function App() {
   const [showLanding, setShowLanding] = useState(() => !readLandingDismissed(practiceLocalStorage()));
   const [mode, setMode] = useState<EchoMode>(() => readAppMode(practiceLocalStorage()));
   const [deckPick, setDeckPick] = useState<string | null>(null);
-  // Word decks are hidden for now. Tabs: Practice, Translate, Puzzles, Coach.
+  // Word decks are hidden for now. Tabs: Practice, Translate, Puzzles, Coach, and HSK 1 in 中文.
   const decks = SHOW_WORD_DECKS ? wordDecksFor(lang) : [];
   const activeDeck = decks.find((deck) => deck.id === deckPick) ?? decks[0] ?? null;
-  const shownMode: EchoMode = mode === "words" && decks.length === 0 ? "practice" : mode;
+  const shownMode: EchoMode = (mode === "words" && decks.length === 0) || (mode === "hsk" && lang !== "zh") ? "practice" : mode;
   const practicing = shownMode === "practice" || shownMode === "words";
 
   useEffect(() => startReminderRuntime(), []);
@@ -170,6 +172,7 @@ export function App() {
 
       <ModeNav
         mode={shownMode}
+        hsk={lang === "zh"}
         decks={decks}
         deckId={shownMode === "words" ? (activeDeck?.id ?? null) : null}
         onChange={selectMode}
@@ -205,6 +208,11 @@ export function App() {
         </div>
         {shownMode === "puzzles" ? <PuzzlePanel key={lang} lang={lang} plus={plus.active} onPlus={() => setPlusOpen(true)} /> : null}
         {shownMode === "coach" ? <CoachPanel key={lang} lang={lang} set={practice.item.set} plus={plus.active} onPlus={() => setPlusOpen(true)} /> : null}
+        {shownMode === "hsk" ? (
+          <Suspense fallback={<p className="status-note" role="status">Opening HSK 1… 正在打开…</p>}>
+            <HskPanel />
+          </Suspense>
+        ) : null}
       </div>
       <section className="notices" aria-label="Notices. 提示" hidden={!practicing && shownMode !== "translate"}>
         {practice.kicker === "Note" && practice.heard ? (

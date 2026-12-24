@@ -35,7 +35,7 @@ export function clearLandingDismissed(storage: StorageLike): void {
 export function readAppMode(storage: StorageLike): EchoMode {
   try {
     const value = storage?.getItem(APP_MODE_KEY);
-    if (value === "translate" || value === "puzzles" || value === "coach" || value === "words") return value;
+    if (value === "translate" || value === "puzzles" || value === "coach" || value === "hsk" || value === "words") return value;
     return "practice";
   } catch {
     return "practice";

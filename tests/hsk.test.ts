@@ -1,9 +1,13 @@
+import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Picture, describe as describePicture } from "../src/components/hsk/Picture";
 import packZh from "../src/data/pack-zh.json";
 import { bank } from "../src/hsk/bank";
 import { EXCLUDED, curriculum, curriculumIssues, wordOf } from "../src/hsk/curriculum";
 import { MAKERS, allLines, baseOf, fits, makeMany, read, remake, spokenLines } from "../src/hsk/items";
-import { lineOf, spacedPinyin, spokenForm, syllables, withTone } from "../src/hsk/lexicon";
+import { hskClips, patternSpeech } from "../src/hsk/clips";
+import { hskClipUrl, lineOf, spacedPinyin, spokenForm, syllables, withTone } from "../src/hsk/lexicon";
 import { buildMock, scoreMock } from "../src/hsk/mock";
 import { builtRight, exampleOf, makeRecall, rivals, toneChoices } from "../src/hsk/recall";
 import { buildSession, currentBand, dominantTag, nextNewWords, recallWords, type Miss, type SessionPlan } from "../src/hsk/session";
@@ -13,6 +17,7 @@ import { TAGS, type QuizItem } from "../src/hsk/types";
 import { reviewGap } from "../src/practice/words";
 import { addShanghaiDays } from "../src/practice/shanghai";
 import { charsOf } from "../src/practice/score";
+import { recordClearMatch, recordLessonDay } from "../src/practice/streak";
 
 const DAY = "2026-12-24";
 const every = new Set(curriculum.words.map((w) => w.id));
@@ -130,6 +135,20 @@ describe("sentences made from curriculum words", () => {
   });
 });
 
+describe("clips", () => {
+  it("has a recording for every line, and no spare ones", () => {
+    const want = hskClips().map((clip) => hskClipUrl(clip.text, "/").split("/").pop()!);
+    expect(new Set(want).size).toBe(want.length);
+    expect(readdirSync(new URL("../public/audio/hsk", import.meta.url)).sort()).toEqual([...want].sort());
+  });
+  it("covers every line a card can play", () => {
+    const have = new Set(hskClips().map((clip) => clip.text));
+    for (const pattern of curriculum.patterns) expect(have).toContain(patternSpeech(pattern).zh);
+    for (const word of curriculum.words) for (const zh of [word.hanzi, exampleOf(word.id).zh]) expect(have).toContain(zh);
+    for (const item of buildMock("clips")) if (["L1", "L2", "R2"].includes(item.tag) || (item.tag === "R1" && !item.id.startsWith("R1:pair"))) expect(have).toContain(item.line.zh);
+  });
+});
+
 describe("the six item makers", () => {
   it("make valid three-option items with the right answer in every place", () => {
     for (const tag of TAGS) {
@@ -220,7 +239,8 @@ describe("1 / 3 / 7 / 21 reviews", () => {
   });
   it("moves the archive's dates to the learner's first day", () => {
     const words = rebase(DAY);
-    expect(Object.keys(words)).toHaveLength(213);
+    expect(Object.keys(words)).toHaveLength(214);
+    expect(recallWords(words, addShanghaiDays(DAY, 99), 300, "x")).toHaveLength(213);
     expect(words[1]!.due).toBe(DAY);
     expect(words[34]!.due).toBe(addShanghaiDays(DAY, 1));
     expect(Object.values(words).every((w) => w.status === "new" && w.due >= DAY)).toBe(true);
@@ -318,6 +338,23 @@ describe("the 15-minute session", () => {
   });
 });
 
+describe("pictures", () => {
+  it("draws and describes every key, and never shows two that look the same", () => {
+    const keys = new Set(bank.pictures.flatMap((group) => group.lines.map((line) => line.pic)));
+    for (let i = 0; i < 300; i += 1) for (const tag of ["L1", "R1"] as const) MAKERS[tag](null, `p${i}`)!.options.forEach((key) => keys.add(key));
+    for (const key of keys) {
+      const html = renderToStaticMarkup(Picture({ of: key }));
+      expect(html.length, key).toBeGreaterThan(300);
+      expect(html, key).not.toContain("undefined");
+      expect(describePicture(key), key).not.toMatch(/undefined|a picture$/);
+    }
+    for (let i = 0; i < 100; i += 1) {
+      const { options } = MAKERS.L1(null, `d${i}`)!;
+      expect(new Set(options.map(describePicture)).size, options.join()).toBe(3);
+    }
+  });
+});
+
 describe("the mock test", () => {
   it("is 40 different questions in the paper's order", () => {
     for (const seed of ["a", "b", "c", "d", "e"]) {
@@ -336,7 +373,7 @@ describe("the mock test", () => {
     expect(scoreMock(items, answers(40), DAY, "s")).toMatchObject({ score: 200, listening: 100, reading: 100, passed: true, dominantTag: null });
     expect(scoreMock(items, answers(24), DAY, "s")).toMatchObject({ score: 120, listening: 100, reading: 20, passed: true });
     expect(scoreMock(items, answers(23), DAY, "s")).toMatchObject({ score: 115, passed: false });
-    expect(scoreMock(items, items.map(() => null), DAY, "s")).toMatchObject({ score: 0, dominantTag: "L1" });
+    expect(scoreMock(items, items.map(() => null), DAY, "s")).toMatchObject({ score: 0, dominantTag: "L2" });
     expect(scoreMock(items, items.map((item) => (item.tag === "R3" ? null : item.answer)), DAY, "s")).toMatchObject({ score: 175, dominantTag: "R3", tags: { R3: { right: 0, of: 5 } } });
   });
   it("queues wrong answers when the paper is handed in", () => {
@@ -345,9 +382,25 @@ describe("the mock test", () => {
     state = { ...state, mock: { ...state.mock!, answers: items.map((item, i) => (i === 25 ? null : item.answer)) } };
     state = afterMock(state, DAY);
     expect(state.mock).toBeNull();
+    // The report and the error log name the same part.
+    const blank = afterMock(startMock(EMPTY_HSK, "queue", 0), DAY);
+    expect(dominantTag(blank.log, DAY)).toBe(blank.mocks[0]!.dominantTag);
     expect(state.mocks).toMatchObject([{ score: 195 }]);
     expect(state.log).toMatchObject([{ tag: items[25]!.tag, from: "mock", item: items[25]!.id }]);
     for (const id of items[25]!.focusIds) expect(state.words[id]!.due <= addShanghaiDays(DAY, 1)).toBe(true);
+  });
+});
+
+describe("a finished lesson and the day streak", () => {
+  it("counts the day without claiming that anything was said", () => {
+    const map = new Map<string, string>();
+    const storage = { getItem: (key: string) => map.get(key) ?? null, setItem: (key: string, value: string) => void map.set(key, value) };
+    const at = (day: number) => new Date(Date.parse(`${DAY}T04:00:00Z`) + day * 86_400_000);
+    expect(recordLessonDay(storage, at(0))).toMatchObject({ dayJustCompleted: true, view: { current: 1, completed: 0, todayClears: 0, dayComplete: true } });
+    expect(recordLessonDay(storage, at(0)).recorded).toBe(false);
+    expect(recordLessonDay(storage, at(1)).view).toMatchObject({ current: 2, completed: 0 });
+    expect(recordClearMatch(storage, at(1)).view).toMatchObject({ current: 2, completed: 1, todayClears: 1 });
+    expect(recordLessonDay(storage, at(4)).view).toMatchObject({ current: 1, best: 2, completed: 1 });
   });
 });
 

@@ -46,9 +46,8 @@ export function scoreMock(items: readonly QuizItem[], answers: readonly (number 
   const listening = points(["L1", "L2"]);
   const reading = points(["R1", "R2", "R3", "R4"]);
   const wrong = (tag: ErrorTag) => tags[tag].of - tags[tag].right;
-  const share = (tag: ErrorTag) => (tags[tag].of ? wrong(tag) / tags[tag].of : 0);
-  // Most mistakes. On a tie, the part with the worse share, because listening parts are twice as long.
-  const top = [...TAGS].sort((a, b) => wrong(b) - wrong(a) || share(b) - share(a))[0]!;
+  // Most mistakes. On a tie, the later part of the paper, the same as `dominantTag` reads the error log.
+  const top = [...TAGS].reverse().sort((a, b) => wrong(b) - wrong(a))[0]!;
   const score = listening + reading;
   return { day, seed, score, listening, reading, passed: score >= PASS, tags, dominantTag: wrong(top) > 0 ? top : null, answers: items.map((_, i) => answers[i] ?? null) };
 }

@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-export type EchoMode = "practice" | "translate" | "puzzles" | "coach" | "words";
+export type EchoMode = "practice" | "translate" | "puzzles" | "coach" | "hsk" | "words";
 
 export type ModeDeck = {
   id: string;
@@ -11,6 +11,8 @@ export type ModeDeck = {
 
 type Props = {
   mode: EchoMode;
+  /** HSK 1 is a Chinese course, so its tab is only there while practicing 中文. */
+  hsk?: boolean;
   onChange: (mode: EchoMode) => void;
   /** Word decks for the language being practiced. Empty hides the tab. */
   decks?: readonly ModeDeck[];
@@ -18,7 +20,7 @@ type Props = {
   onPickDeck?: (id: string) => void;
 };
 
-export function ModeNav({ mode, onChange, decks = [], deckId = null, onPickDeck }: Props) {
+export function ModeNav({ mode, hsk = false, onChange, decks = [], deckId = null, onPickDeck }: Props) {
   const [open, setOpen] = useState(false);
   const deckRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -60,7 +62,7 @@ export function ModeNav({ mode, onChange, decks = [], deckId = null, onPickDeck 
 
   return (
     <nav className="mode-nav" aria-label="Mode. 模式">
-      <div className={showDecks ? "mode-switch has-decks" : "mode-switch"} role="group" aria-label="Mode. 模式">
+      <div className={`mode-switch${showDecks ? " has-decks" : ""}${hsk ? " has-hsk" : ""}`} role="group" aria-label="Mode. 模式">
         <button
           type="button"
           id="mode-practice"
@@ -105,6 +107,13 @@ export function ModeNav({ mode, onChange, decks = [], deckId = null, onPickDeck 
           <span>Coach</span>
           <small>教练</small>
         </button>
+        {hsk ? (
+          <button type="button" id="mode-hsk" className={mode === "hsk" ? "on" : undefined} aria-pressed={mode === "hsk"} onClick={() => pickMode("hsk")}>
+            {pill(mode === "hsk")}
+            <span>HSK 1</span>
+            <small>考试</small>
+          </button>
+        ) : null}
         {showDecks ? (
           <div className="mode-deck" ref={deckRef}>
             <button

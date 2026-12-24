@@ -94,17 +94,17 @@ export default defineConfig(({ command }) => ({
               // precache (the cap is 12 MB). Say it fetches them from this origin and
               // Transformers.js stores them in the Cache API.
               globPatterns: ["**/*.{js,css,html,svg,png,webmanifest,mp3,wav,wasm,woff2}"],
-              // Role-play and course clips (4 MB) are saved when that run is opened, not up front.
-              globIgnores: ["**/models/**", "**/audio/coach/**"],
+              // Role-play, course and HSK clips (about 10 MB) are saved when that run is opened, not up front.
+              globIgnores: ["**/models/**", "**/audio/coach/**", "**/audio/hsk/**"],
               runtimeCaching: [
                 {
-                  urlPattern: /\/audio\/coach\/(?:en|zh)\/[0-9a-f]{8}\.mp3$/,
+                  urlPattern: /\/audio\/(?:coach\/(?:en|zh)|hsk)\/[0-9a-f]{8}\.mp3$/,
                   handler: "CacheFirst",
                   options: {
                     cacheName: "echo-coach-audio",
                     rangeRequests: true,
                     cacheableResponse: { statuses: [200] },
-                    expiration: { maxEntries: 400 },
+                    expiration: { maxEntries: 1000 },
                   },
                 },
               ],

@@ -1,9 +1,10 @@
 # 课猫 Echo
 
-**1.2.0 — puzzles, a coach, and Echo Plus.** Four tabs: Practice, Translate, Puzzles, Coach.
+**1.2.0 — puzzles, a coach, and Echo Plus.** Four tabs: Practice, Translate, Puzzles, Coach. 中文 practice has a fifth, HSK 1.
 
 - **Puzzles 解题.** Six kinds made from the app's own lines: Build it (word order), Good ear (which line did you hear), Fill the gap, Hear the tone (Chinese), Twin sounds, Best reply. Each has a rating and so does the learner (Elo-style, Paper → Bamboo → Ink → Silk → Jade → Master seal). One daily puzzle, the same for everyone that Shanghai day: hear it, build it, say it. One incense 一炷香 is three minutes or three misses.
 - **Coach 教练.** The cat in glasses. A five-line warm-up each day from what is due (a clear line returns after 1, 3, 7, 16, 35 days; a missed one the same day), 16 role-plays (8 per language) where the other person talks and you answer out loud, and 10 study courses. After a miss it names the words that did not come through and gives the usual fix for that sound. It never claims to have heard an accent.
+- **HSK 1 考试** (while practicing 中文). A 15-minute lesson a day: recall, eight new words, listening, reading, and a line to say. 214 words in 26 bands, 52 sentence patterns, reviews after 1, 3, 7 and 21 days, and a drill for the kind of question you miss most. The mock test has 40 questions in 40 minutes and passes at 120 of 200. See `docs/hsk1.md`.
 - **Seal album 印章册.** 15 seals, each for something really done.
 - **Echo Plus.** An optional purchase in the Android app through Google Play. Everything free in 1.1.0 is still free. What is in it, and how the owner puts it on sale: [docs/echo-plus.md](docs/echo-plus.md). The website sells nothing.
 - **Fixed.** Pinyin tone marks were drawn over the wrong letter (dan̄ for dān) because the Latin font had no combining accents that fit. `scripts/build-pinyin-font.py` builds the missing letters.

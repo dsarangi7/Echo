@@ -98,6 +98,11 @@ export function afterRecall(state: HskState, wordId: number, right: boolean, tag
   return { ...state, words, log: right ? state.log : logged(state.log, { day: today, tag, item: `${tag}:recall:${itemId}`, from: "recall" }) };
 }
 
+/** The quick check after new words. It tags a miss, and leaves the review dates alone. */
+export function afterCheck(state: HskState, tag: ErrorTag, itemId: string, right: boolean, today: string): HskState {
+  return right ? state : { ...state, log: logged(state.log, { day: today, tag, item: `${tag}:recall:${itemId}`, from: "recall" }) };
+}
+
 const logged = (log: readonly Miss[], ...more: Miss[]) => [...log, ...more].slice(-LOG_LIMIT);
 
 function tomorrow(words: WordStates, ids: readonly number[], today: string): WordStates {
