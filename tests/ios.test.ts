@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { APPLE_PRODUCTS, PLUS_LIFETIME, PLUS_SUBSCRIPTION, ownedApple, toAppleOffers } from "../src/plus/plans";
+import { canAddToHomeScreen } from "../src/components/home/InstallTip";
 import { REMINDER_APP_NOTE, REMINDER_IOS_DENIED, REMINDER_IOS_FAILED } from "../src/native/reminderCopy";
 
 const read = (path: string) => readFileSync(path, "utf8");
@@ -67,5 +68,17 @@ describe("the iPhone project", () => {
   it("keeps the self-test out of every real build", () => {
     for (const file of ["package.json", ".github/workflows/pages.yml", "vercel.json"]) expect(read(file), file).not.toContain("SELFTEST");
     expect(read("src/main.tsx")).toContain('import.meta.env.VITE_SELFTEST === "1"');
+  });
+});
+
+describe("Echo on an iPhone without the App Store", () => {
+  it("explains the Home Screen only where a browser can do it", () => {
+    const safari = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1";
+    expect(canAddToHomeScreen({ userAgent: safari, standalone: false })).toBe(true);
+    expect(canAddToHomeScreen({ userAgent: safari, standalone: true })).toBe(false);
+    expect(canAddToHomeScreen({ userAgent: `${safari} MicroMessenger/8.0.50` })).toBe(false);
+    expect(canAddToHomeScreen({ userAgent: "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36", maxTouchPoints: 5 })).toBe(false);
+    expect(canAddToHomeScreen({ userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/26 Safari/605.1.15", maxTouchPoints: 0 })).toBe(false);
+    expect(canAddToHomeScreen({ userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/26 Safari/605.1.15", maxTouchPoints: 5 })).toBe(true);
   });
 });
