@@ -150,6 +150,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 ## Rules and gotchas
 
 - **Two stores.** Text that an iPhone shows must not say Google, Play or Android, and the Play app must not say App Store. Use `storeName()` and `platform()`. The iPhone self-test and `tests/ios.test.ts` look for it.
+- **ICP number** (粤ICP备2025451734号-1): `src/ui/icp.ts`. It shows only on the domain it was filed for (`ICP_HOSTS`, empty until the owner names it), never on github.io, vercel.app or in the store apps.
 - The version is in `package.json`, `android/app/build.gradle` and the Xcode project. Raise all three together.
 - **Keep `npm test` green.** Many tests read source files as strings (e.g. element ids like `#cat-intro`, `#say`, `#hear`, `#landing-start`, attribute order in rendered HTML). Don't rename ids casually.
 - **No cloud speech or remote model hosts.** Tests forbid `SpeechRecognition` and `huggingface.co` in `src/speech`. `allowRemoteModels` stays false.

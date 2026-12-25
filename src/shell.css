@@ -475,6 +475,9 @@ html:not([data-theme="light"]) .feature-copy em { color: #ff9a85; }
 .more-foot a,
 .join-form a { color: var(--muted); font-weight: 650; }
 
+.icp-line { margin: 10px 0; text-align: center; font-size: 14px; }
+.icp-line a { color: var(--muted); text-decoration: none; }
+
 /* ---------- Word games ---------- */
 
 .game-art { display: block; width: 64px; height: auto; }
