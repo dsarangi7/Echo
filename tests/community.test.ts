@@ -1,13 +1,21 @@
 import { PGlite } from "@electric-sql/pglite";
 import { beforeAll, describe, expect, it } from "vitest";
 import { handle, type Sql } from "../server/app";
+import { connect, connectionPlan } from "../server/db";
 import { nameKey, nameProblem } from "../server/names";
 
 let sql: Sql;
 let clock = Date.UTC(2026, 11, 24);
 let visitor = 0;
 
+/** ECHO_TEST_DATABASE runs the same tests on a real, EMPTY Postgres, through the driver the live server uses. */
+const REAL = process.env.ECHO_TEST_DATABASE;
+
 beforeAll(async () => {
+  if (REAL) {
+    sql = connect(REAL);
+    return;
+  }
   const db = await PGlite.create();
   sql = async (text, params = []) => (await db.query<Record<string, unknown>>(text, params)).rows;
 }, 30_000);
@@ -26,6 +34,15 @@ async function join(name: string, more: Body = {}): Promise<{ token: string; id:
   expect(status, JSON.stringify(body)).toBe(200);
   return { token: body.token, id: body.me.id, recovery: body.recovery };
 }
+
+describe("database address", () => {
+  it("does not pass Neon's extra settings on to Postgres, which refuses them", () => {
+    expect(connectionPlan("postgresql://u:p%40w@ep-x-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require")).toEqual({ url: "postgresql://u:p%40w@ep-x-pooler.ap-southeast-1.aws.neon.tech/neondb", ssl: "verify-full" });
+    expect(connectionPlan("postgres://u:p@db.example.com:5432/echo?sslmode=require")).toEqual({ url: "postgres://u:p@db.example.com:5432/echo", ssl: "require" });
+    expect(connectionPlan("postgres://u:p@localhost:5432/echo").ssl).toBe(false);
+    expect(connectionPlan("postgres://u:p@10.0.0.4/echo?sslmode=disable").ssl).toBe(false);
+  });
+});
 
 describe("names", () => {
   it("allows names in any script, and turns away fakes, rude words, and web addresses", () => {

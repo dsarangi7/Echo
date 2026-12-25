@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { nameKey, nameProblem, tidyName } from "./names.js";
-import { SCHEMA } from "./schema.js";
+import { SETUP } from "./schema.js";
 
 /**
  * Echo community API. One address, one JSON body: { op, ... }. The session token goes in the
@@ -84,9 +84,7 @@ const password = (value: unknown): string => {
 let ready: { sql: Sql; done: Promise<void> } | null = null;
 function prepare(sql: Sql): Promise<void> {
   if (ready?.sql !== sql) {
-    const done = (async () => {
-      for (const line of SCHEMA) await sql(line);
-    })();
+    const done = sql(SETUP).then(() => undefined);
     ready = { sql, done };
     done.catch(() => (ready = null));
   }

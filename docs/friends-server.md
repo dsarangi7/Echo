@@ -4,16 +4,19 @@ Friends, friend requests and matches need a small server with a database. The se
 
 ## Open it: about five minutes, no new app build
 
-1. Open the Echo project on https://vercel.com → **Storage** → **Create Database** → **Neon** (Postgres). Region: **Singapore**. The API runs there too (`vercel.json`, `sin1`).
-2. Connect it to the project, for Production. Vercel adds `DATABASE_URL` by itself. For Preview, connect a separate database, or test accounts will land in the real one.
-3. **Deployments** → the newest production deployment → **Redeploy**. A new variable reaches only new deployments.
-4. Check it:
+1. Open https://vercel.com and choose the Echo project (the one behind `echo-psi-ashen.vercel.app`) → **Storage** → create a database → **Neon** (Postgres).
+2. Region: **Singapore**. The API runs there too (`vercel.json`, `sin1`). Plan: Free is enough to start. If it offers Neon's own "Auth", leave that off: Echo has its own accounts.
+3. Connect it to the Echo project for **Production** only. Vercel then adds `DATABASE_URL` by itself. Leave the prefix empty, because the server looks for that exact name. If Preview is connected too, test accounts from previews land in the real database.
+4. **Deployments** → the newest production deployment → **Redeploy**, or merge anything to `main`. A new variable reaches only new deployments.
+5. Check it:
 
 ```bash
 curl -s -X POST https://echo-psi-ashen.vercel.app/api/echo -d '{"op":"ping"}'
 ```
 
-`{"ok":true}` means open. `{"error":"closed"}` means there is no database yet. The server makes its own tables the first time.
+`{"ok":true}` means open. `{"error":"closed"}` means the deployment has no database address yet. `{"error":"server"}` means it has one and cannot use it: look at the function's log in Vercel. The server makes its own tables the first time.
+
+Never paste the database address in a chat, an issue or this repo. Whoever has it can read and change everything.
 
 The Android app and the GitHub Pages site call that same address (`LIVE` in `src/friends/api.ts`), so they start working too. `VITE_ECHO_API` at build time points a build somewhere else.
 
@@ -63,4 +66,4 @@ npm run server
 VITE_ECHO_API=http://localhost:8787/api/echo npm run dev
 ```
 
-Without `DATABASE_URL` the server keeps everything in memory and forgets it when it stops. `tests/community.test.ts` runs the real SQL.
+Without `DATABASE_URL` the server keeps everything in memory and forgets it when it stops. `tests/community.test.ts` runs the real SQL on a small built-in Postgres. To run the same tests on a real one, through the live server's driver, point `ECHO_TEST_DATABASE` at an **empty** database: `ECHO_TEST_DATABASE='postgresql://…' npx vitest run tests/community.test.ts`. That was done on 2026-12-25 with Postgres 16, directly and through PgBouncer, with a Neon-style address.

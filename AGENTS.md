@@ -78,6 +78,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 - A word for the bank needs English, 汉字 and pinyin in `word-topics.json`. Then run `npm run pinyin` (it fills `also`, so that a word never fits two families, and fails on a misfit), `scripts/generate-coach-audio.py`, and the tests.
 - Single words are recorded with a lead-in ("The next word is, …") that is cut off afterwards (`after_pause` in `scripts/echo_voices.py`). Both voices mumble a word that stands alone.
 - Imports in `server/` and `api/` need the `.js` ending, or Vercel cannot load them.
+- The database address is taken apart in `connectionPlan` (`server/db.ts`). Neon adds `channel_binding=require`, the driver would pass that on, and Postgres refuses it. The tables are made in one locked step (`SETUP` in `server/schema.ts`), because several copies of the function can start together.
 
 ## 1.2.0 — puzzles, coach, Echo Plus (merged to `main` 2026-12-23)
 
