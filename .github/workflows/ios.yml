@@ -16,7 +16,12 @@ concurrency:
 
 jobs:
   simulator:
-    runs-on: macos-latest
+    # Two kinds of Mac, because GitHub sometimes has none of one kind free. One green job is enough.
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +38,9 @@ jobs:
       - name: Compile with Xcode
         run: |
           set -o pipefail
+          # Capacitor 8 needs Xcode 26. An older image keeps it next to its default Xcode.
+          newest=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$newest" ]; then sudo xcode-select -s "$newest"; fi
           xcodebuild -version
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios \
@@ -49,7 +57,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: iphone-screens
+          name: iphone-screens-${{ matrix.mac }}
           path: |
             shots
             build-ios.log
