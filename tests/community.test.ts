@@ -1,7 +1,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { beforeAll, describe, expect, it } from "vitest";
 import { handle, type Sql } from "../server/app";
-import { connect, connectionPlan } from "../server/db";
+import { connect, connectionPlan, databaseUrl } from "../server/db";
 import { nameKey, nameProblem } from "../server/names";
 
 let sql: Sql;
@@ -36,6 +36,14 @@ async function join(name: string, more: Body = {}): Promise<{ token: string; id:
 }
 
 describe("database address", () => {
+  it("is found under its usual names, or with a prefix from Vercel's connect screen", () => {
+    const at = "postgresql://u:p@ep-x-pooler.neon.tech/db";
+    expect(databaseUrl({})).toBe("");
+    for (const name of ["DATABASE_URL", "POSTGRES_URL", "ECHO_DATABASE_URL", "STORAGE_DATABASE_URL", "NEON_POSTGRES_URL"]) expect(databaseUrl({ [name]: at }), name).toBe(at);
+    // Never one that skips the pooler, or something that is not a database.
+    expect(databaseUrl({ DATABASE_URL_UNPOOLED: at, STORAGE_POSTGRES_URL_NON_POOLING: at, CDN_DATABASE_URL: "https://example.com" })).toBe("");
+    expect(databaseUrl({ A_DATABASE_URL: at, DATABASE_URL: `${at}2` })).toBe(`${at}2`);
+  });
   it("does not pass Neon's extra settings on to Postgres, which refuses them", () => {
     expect(connectionPlan("postgresql://u:p%40w@ep-x-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require")).toEqual({ url: "postgresql://u:p%40w@ep-x-pooler.ap-southeast-1.aws.neon.tech/neondb", ssl: "verify-full" });
     expect(connectionPlan("postgres://u:p@db.example.com:5432/echo?sslmode=require")).toEqual({ url: "postgres://u:p@db.example.com:5432/echo", ssl: "require" });
@@ -180,7 +188,9 @@ describe("challenges", () => {
     await call("send", { id: leo.id, game: "pairs", lang: "zh", seed: "k3x9pq", points: 17, ms: 60_000 }, mia.token);
     const [waiting] = (await call("home", {}, leo.token)).body.duels;
     expect(waiting).toMatchObject({ game: "pairs", seed: "k3x9pq", from: "them", mine: null, theirs: null, them: { name: "Mia" } });
-    expect(JSON.stringify(waiting)).not.toContain("17");
+    // Not under any other name either. The ids and the time are left out, because they can contain a 17.
+    expect(Object.keys(waiting).sort()).toEqual(["at", "from", "game", "id", "lang", "mine", "seed", "theirs", "them"]);
+    expect(JSON.stringify({ ...waiting, at: "", id: "", them: { ...waiting.them, id: "" } })).not.toContain("17");
     // Only the person it was sent to can play it, and only once.
     expect((await call("play", { duel: waiting.id, points: 20, ms: 60_000 }, mia.token)).body.error).toBe("duel-gone");
     expect((await call("play", { duel: waiting.id, points: 20, ms: 60_000 }, leo.token)).body.duels[0]).toMatchObject({ mine: { points: 20 }, theirs: { points: 17 } });

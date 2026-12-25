@@ -3,7 +3,13 @@ import type { Row, Sql } from "./app.js";
 
 /** The address Vercel's Neon or Supabase integration sets, or your own. */
 export function databaseUrl(env: Record<string, string | undefined> = process.env): string {
-  return env.DATABASE_URL || env.POSTGRES_URL || env.ECHO_DATABASE_URL || "";
+  const usual = env.DATABASE_URL || env.POSTGRES_URL;
+  if (usual) return usual;
+  // Vercel's connect screen has a "prefix" box, which makes STORAGE_DATABASE_URL and the like.
+  const name = Object.keys(env)
+    .sort()
+    .find((key) => /_(?:DATABASE|POSTGRES)_URL$/.test(key) && /^postgres(?:ql)?:\/\//.test(env[key] ?? ""));
+  return (name && env[name]) || "";
 }
 
 /**
