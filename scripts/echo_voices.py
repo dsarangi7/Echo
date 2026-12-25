@@ -1,4 +1,4 @@
-"""The voices behind every clip in the app. Used by generate-audio.py and generate-coach-audio.py.
+"""The voices behind every clip in the app. Used by generate-audio.py, generate-coach-audio.py and generate-hsk-audio.py.
 
 Every voice here may be used in a paid app:
 
@@ -10,7 +10,7 @@ Every voice here may be used in a paid app:
     zf_003                 learner lines, female
     zm_063                 the other person, male
 
-Setup. The voices stay outside the repo, together in one folder:
+Setup (Python 3.12: misaki has no Mandarin front end for 3.13 yet). The voices stay outside the repo, together in one folder:
 
   pip install piper-tts onnxruntime numpy misaki jieba pypinyin pypinyin-dict addict regex
   en_US-*.onnx and en_US-*.onnx.json   from the Piper page above
@@ -45,10 +45,13 @@ SPEAKER = {
     ("zh", "you"): "zf_003",
     ("zh", "word"): "zf_003",
     ("zh", "them"): "zm_063",
+    ("zh", "slow-you"): "zf_003",
+    ("zh", "slow-them"): "zm_063",
 }
 # English: bigger is slower. Mandarin: bigger is faster.
 LENGTH = {"you": 1.1, "them": 1.02, "word": 1.15}
-SPEED = {"you": 1.2, "them": 1.1, "word": 1.1}
+# "slow" lines are for HSK 1. Recorded slower than this, single words blur (今天星期三), so the app slows them on playback.
+SPEED = {"you": 1.2, "them": 1.1, "word": 1.1, "slow-you": 1.12, "slow-them": 1.05}
 
 SYLLABLE = re.compile(r"[^\W\d_]+")
 STOPS = str.maketrans("，、：；。？！", ",,:;.?!")
@@ -165,7 +168,9 @@ class Mandarin:
             self.load()
         if clip.role == "word" and not re.search(r"[。？！]", clip.text):
             lead = self.sounds("请听下一个词。", "Qǐng tīng xià yí gè cí.")
-            takes = [after_pause(self.speak(lead + join + self.sounds(f"{clip.text}。", f"{clip.py}."), clip.role), self.rate, 1.4) for join in (". ", " … ")]
+            # The reader takes "一。" for one long word and wants a second reading.
+            ending = self.sounds("一", clip.py) + "." if clip.text == "一" else self.sounds(f"{clip.text}。", f"{clip.py}.")
+            takes = [after_pause(self.speak(lead + join + ending, clip.role), self.rate, 1.4) for join in (". ", " … ")]
             pause, word = max(takes, key=lambda pair: pair[0])
             if word is not None:
                 return word

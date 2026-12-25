@@ -147,7 +147,7 @@ export function ownedApple(purchases: readonly StorePurchase[]): string | null {
 
 /** What stays free and what Plus adds. Shown on the Plus page. */
 export const PLUS_TABLE: readonly { en: string; zh: string; free: string; plus: string }[] = [
-  { en: "Lessons, Watch, Translate, daily games, friends", zh: "课文、看戏、翻译、每日游戏、好友", free: "✓", plus: "✓" },
+  { en: "Lessons, HSK 1, Watch, Translate, daily games, friends", zh: "课文、HSK 1、看戏、翻译、每日游戏、好友", free: "✓", plus: "✓" },
   { en: "Rated puzzles a day", zh: "每天的积分题", free: "10", plus: "∞" },
   { en: "Incense runs a day", zh: "每天的一炷香", free: "1", plus: "∞" },
   { en: "Extra word games a day", zh: "每天加玩的单词游戏", free: "3", plus: "∞" },

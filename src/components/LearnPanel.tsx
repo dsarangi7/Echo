@@ -59,6 +59,21 @@ export function LearnPanel({ lang, index, plus, onLang }: Props) {
         <Chevron />
       </motion.button>
 
+      {lang === "zh" ? (
+        <motion.button type="button" className="keep-card hsk-card-link" id="open-hsk-course" onClick={() => go.hsk()} {...pop(1)}>
+          <span className="hsk-badge" aria-hidden="true">
+            考
+          </span>
+          <span className="keep-copy">
+            <Two en="HSK 1" zh="考试课程" />
+            <span className="keep-line">
+              <One en="15 minutes a day, and a mock test." zh="每天 15 分钟，还有模拟考试。" />
+            </span>
+          </span>
+          <Chevron />
+        </motion.button>
+      ) : null}
+
       <motion.section className="shelf" aria-label="Lessons. 课文" {...pop(1)}>
         <h2>
           <Both en="Lessons" zh="课文" />

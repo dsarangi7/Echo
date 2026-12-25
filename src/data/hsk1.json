@@ -1,0 +1,3760 @@
+{
+ "meta": {
+  "version": "2026-12-24",
+  "exam": "HSK 3.0 Level 1",
+  "wordsLogged": 214,
+  "syllabusTarget": 300
+ },
+ "exam": {
+  "totalItems": 40,
+  "durationMin": 40,
+  "passScore": 120,
+  "maxScore": 200,
+  "parts": [
+   {
+    "tag": "L1",
+    "section": "listening",
+    "items": 10
+   },
+   {
+    "tag": "L2",
+    "section": "listening",
+    "items": 10
+   },
+   {
+    "tag": "R1",
+    "section": "reading",
+    "items": 5
+   },
+   {
+    "tag": "R2",
+    "section": "reading",
+    "items": 5
+   },
+   {
+    "tag": "R3",
+    "section": "reading",
+    "items": 5
+   },
+   {
+    "tag": "R4",
+    "section": "reading",
+    "items": 5
+   }
+  ]
+ },
+ "errorTags": {
+  "L1": "Listening Part 1: phrase -> picture match",
+  "L2": "Listening Part 2: question -> reply match (reply-trap family)",
+  "R1": "Reading Part 1: sentence -> picture match",
+  "R2": "Reading Part 2: question -> reply match",
+  "R3": "Reading Part 3: word-bank gap fill",
+  "R4": "Reading Part 4: star (★) comprehension, usually wrong-subject or time-shift trap"
+ },
+ "srsDays": [
+  1,
+  3,
+  7,
+  21
+ ],
+ "bands": [
+  {
+   "id": "band-001-017",
+   "date": "2026-10-26",
+   "label": "Week calendar & days",
+   "wordIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "band-018-025",
+   "date": "2026-10-27",
+   "label": "Pronouns & greetings",
+   "wordIds": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "band-026-033",
+   "date": "2026-10-28",
+   "label": "Numerals 1-6, 什么 / 名字",
+   "wordIds": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "band-034-041",
+   "date": "2026-10-29",
+   "label": "Numerals 7-10, 人 / 个 / 有 / 谢谢",
+   "wordIds": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+   ]
+  },
+  {
+   "id": "band-042-049",
+   "date": "2026-10-30",
+   "label": "Politeness set",
+   "wordIds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ]
+  },
+  {
+   "id": "band-050-057",
+   "date": "2026-11-02",
+   "label": "Family set & 吗 promotion",
+   "wordIds": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57
+   ]
+  },
+  {
+   "id": "band-058-065",
+   "date": "2026-11-03",
+   "label": "Dates & money",
+   "wordIds": [
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": "band-066-073",
+   "date": "2026-11-04",
+   "label": "Telling time & food verbs",
+   "wordIds": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73
+   ]
+  },
+  {
+   "id": "band-074-081",
+   "date": "2026-11-05",
+   "label": "Time-of-day & drinks/food",
+   "wordIds": [
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81
+   ]
+  },
+  {
+   "id": "band-082-089",
+   "date": "2026-11-06",
+   "label": "Places & location",
+   "wordIds": [
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ]
+  },
+  {
+   "id": "band-090-094",
+   "date": "2026-11-09",
+   "label": "Verb bridge: 看 / 听",
+   "wordIds": [
+    90,
+    91,
+    92,
+    93,
+    94
+   ]
+  },
+  {
+   "id": "band-095-102",
+   "date": "2026-11-11",
+   "label": "Modal 会, languages & weather",
+   "wordIds": [
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102
+   ]
+  },
+  {
+   "id": "band-103-110",
+   "date": "2026-11-12",
+   "label": "Transport & places",
+   "wordIds": [
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+   ]
+  },
+  {
+   "id": "band-111-118",
+   "date": "2026-11-13",
+   "label": "Vehicles, speed/price & 想",
+   "wordIds": [
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118
+   ]
+  },
+  {
+   "id": "band-119-126",
+   "date": "2026-11-16",
+   "label": "School, nationality & food",
+   "wordIds": [
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126
+   ]
+  },
+  {
+   "id": "band-127-134",
+   "date": "2026-11-17",
+   "label": "Animals, fruit, staples & cup",
+   "wordIds": [
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134
+   ]
+  },
+  {
+   "id": "band-135-142",
+   "date": "2026-11-18",
+   "label": "Household & sleep",
+   "wordIds": [
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142
+   ]
+  },
+  {
+   "id": "band-143-150",
+   "date": "2026-11-19",
+   "label": "Phone & frequency",
+   "wordIds": [
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150
+   ]
+  },
+  {
+   "id": "band-151-158",
+   "date": "2026-11-20",
+   "label": "People-verbs",
+   "wordIds": [
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158
+   ]
+  },
+  {
+   "id": "band-159-166",
+   "date": "2026-11-23",
+   "label": "Body parts",
+   "wordIds": [
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166
+   ]
+  },
+  {
+   "id": "band-167-174",
+   "date": "2026-11-24",
+   "label": "Connectives & adjectives",
+   "wordIds": [
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174
+   ]
+  },
+  {
+   "id": "band-175-182",
+   "date": "2026-11-25",
+   "label": "Return & time",
+   "wordIds": [
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182
+   ]
+  },
+  {
+   "id": "band-183-190",
+   "date": "2026-11-26",
+   "label": "Clothes & colours",
+   "wordIds": [
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190
+   ]
+  },
+  {
+   "id": "band-191-198",
+   "date": "2026-11-27",
+   "label": "Adverbs & intensifiers",
+   "wordIds": [
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198
+   ]
+  },
+  {
+   "id": "band-199-206",
+   "date": "2026-11-30",
+   "label": "Connectives & particles",
+   "wordIds": [
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206
+   ]
+  },
+  {
+   "id": "band-207-214",
+   "date": "2026-12-01",
+   "label": "Direction & location close-out",
+   "wordIds": [
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214
+   ]
+  }
+ ],
+ "words": [
+  {
+   "id": 1,
+   "hanzi": "星期",
+   "pinyin": "xīngqī",
+   "meaning": "week",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 2,
+   "hanzi": "星期一",
+   "pinyin": "xīngqīyī",
+   "meaning": "Monday",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 3,
+   "hanzi": "星期二",
+   "pinyin": "xīngqī'èr",
+   "meaning": "Tuesday",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 4,
+   "hanzi": "星期三",
+   "pinyin": "xīngqīsān",
+   "meaning": "Wednesday",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 5,
+   "hanzi": "星期四",
+   "pinyin": "xīngqīsì",
+   "meaning": "Thursday",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 6,
+   "hanzi": "星期五",
+   "pinyin": "xīngqīwǔ",
+   "meaning": "Friday",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 7,
+   "hanzi": "星期六",
+   "pinyin": "xīngqīliù",
+   "meaning": "Saturday",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 8,
+   "hanzi": "星期日",
+   "pinyin": "xīngqīrì",
+   "meaning": "Sunday",
+   "note": "sun",
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 9,
+   "hanzi": "星期天",
+   "pinyin": "xīngqītiān",
+   "meaning": "Sunday",
+   "note": "sky",
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 10,
+   "hanzi": "天",
+   "pinyin": "tiān",
+   "meaning": "day / sky",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 11,
+   "hanzi": "今天",
+   "pinyin": "jīntiān",
+   "meaning": "today",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 12,
+   "hanzi": "几",
+   "pinyin": "jǐ",
+   "meaning": "how many",
+   "note": "under 10",
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 13,
+   "hanzi": "礼拜",
+   "pinyin": "lǐbài",
+   "meaning": "week",
+   "note": "colloquial",
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": null,
+   "status": "R-only"
+  },
+  {
+   "id": 14,
+   "hanzi": "明天",
+   "pinyin": "míngtiān",
+   "meaning": "tomorrow",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 15,
+   "hanzi": "昨天",
+   "pinyin": "zuótiān",
+   "meaning": "yesterday",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 16,
+   "hanzi": "后天",
+   "pinyin": "hòutiān",
+   "meaning": "day after tomorrow",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 17,
+   "hanzi": "前天",
+   "pinyin": "qiántiān",
+   "meaning": "day before yesterday",
+   "note": null,
+   "bandId": "band-001-017",
+   "introduced": "2026-10-26",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 18,
+   "hanzi": "我",
+   "pinyin": "wǒ",
+   "meaning": "I, me",
+   "note": null,
+   "bandId": "band-018-025",
+   "introduced": "2026-10-27",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 19,
+   "hanzi": "你",
+   "pinyin": "nǐ",
+   "meaning": "you",
+   "note": "singular",
+   "bandId": "band-018-025",
+   "introduced": "2026-10-27",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 20,
+   "hanzi": "他",
+   "pinyin": "tā",
+   "meaning": "he, him",
+   "note": null,
+   "bandId": "band-018-025",
+   "introduced": "2026-10-27",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 21,
+   "hanzi": "她",
+   "pinyin": "tā",
+   "meaning": "she, her",
+   "note": null,
+   "bandId": "band-018-025",
+   "introduced": "2026-10-27",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 22,
+   "hanzi": "好",
+   "pinyin": "hǎo",
+   "meaning": "good, fine, well",
+   "note": null,
+   "bandId": "band-018-025",
+   "introduced": "2026-10-27",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 23,
+   "hanzi": "你好",
+   "pinyin": "nǐ hǎo",
+   "meaning": "hello",
+   "note": null,
+   "bandId": "band-018-025",
+   "introduced": "2026-10-27",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 24,
+   "hanzi": "是",
+   "pinyin": "shì",
+   "meaning": "to be",
+   "note": "am / is / are",
+   "bandId": "band-018-025",
+   "introduced": "2026-10-27",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 25,
+   "hanzi": "叫",
+   "pinyin": "jiào",
+   "meaning": "to be called; to call",
+   "note": null,
+   "bandId": "band-018-025",
+   "introduced": "2026-10-27",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 26,
+   "hanzi": "一",
+   "pinyin": "yī",
+   "meaning": "one",
+   "note": null,
+   "bandId": "band-026-033",
+   "introduced": "2026-10-28",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 27,
+   "hanzi": "二",
+   "pinyin": "èr",
+   "meaning": "two",
+   "note": null,
+   "bandId": "band-026-033",
+   "introduced": "2026-10-28",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 28,
+   "hanzi": "三",
+   "pinyin": "sān",
+   "meaning": "three",
+   "note": null,
+   "bandId": "band-026-033",
+   "introduced": "2026-10-28",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 29,
+   "hanzi": "四",
+   "pinyin": "sì",
+   "meaning": "four",
+   "note": null,
+   "bandId": "band-026-033",
+   "introduced": "2026-10-28",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 30,
+   "hanzi": "五",
+   "pinyin": "wǔ",
+   "meaning": "five",
+   "note": null,
+   "bandId": "band-026-033",
+   "introduced": "2026-10-28",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 31,
+   "hanzi": "六",
+   "pinyin": "liù",
+   "meaning": "six",
+   "note": null,
+   "bandId": "band-026-033",
+   "introduced": "2026-10-28",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 32,
+   "hanzi": "什么",
+   "pinyin": "shénme",
+   "meaning": "what",
+   "note": null,
+   "bandId": "band-026-033",
+   "introduced": "2026-10-28",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 33,
+   "hanzi": "名字",
+   "pinyin": "míngzi",
+   "meaning": "name",
+   "note": "子 = neutral tone",
+   "bandId": "band-026-033",
+   "introduced": "2026-10-28",
+   "nextReview": "2026-10-29",
+   "status": "new"
+  },
+  {
+   "id": 34,
+   "hanzi": "七",
+   "pinyin": "qī",
+   "meaning": "seven",
+   "note": null,
+   "bandId": "band-034-041",
+   "introduced": "2026-10-29",
+   "nextReview": "2026-10-30",
+   "status": "new"
+  },
+  {
+   "id": 35,
+   "hanzi": "八",
+   "pinyin": "bā",
+   "meaning": "eight",
+   "note": null,
+   "bandId": "band-034-041",
+   "introduced": "2026-10-29",
+   "nextReview": "2026-10-30",
+   "status": "new"
+  },
+  {
+   "id": 36,
+   "hanzi": "九",
+   "pinyin": "jiǔ",
+   "meaning": "nine",
+   "note": null,
+   "bandId": "band-034-041",
+   "introduced": "2026-10-29",
+   "nextReview": "2026-10-30",
+   "status": "new"
+  },
+  {
+   "id": 37,
+   "hanzi": "十",
+   "pinyin": "shí",
+   "meaning": "ten",
+   "note": null,
+   "bandId": "band-034-041",
+   "introduced": "2026-10-29",
+   "nextReview": "2026-10-30",
+   "status": "new"
+  },
+  {
+   "id": 38,
+   "hanzi": "人",
+   "pinyin": "rén",
+   "meaning": "person, people",
+   "note": null,
+   "bandId": "band-034-041",
+   "introduced": "2026-10-29",
+   "nextReview": "2026-10-30",
+   "status": "new"
+  },
+  {
+   "id": 39,
+   "hanzi": "个",
+   "pinyin": "gè",
+   "meaning": "measure word",
+   "note": "generic",
+   "bandId": "band-034-041",
+   "introduced": "2026-10-29",
+   "nextReview": "2026-10-30",
+   "status": "new"
+  },
+  {
+   "id": 40,
+   "hanzi": "有",
+   "pinyin": "yǒu",
+   "meaning": "to have; there is",
+   "note": null,
+   "bandId": "band-034-041",
+   "introduced": "2026-10-29",
+   "nextReview": "2026-10-30",
+   "status": "new"
+  },
+  {
+   "id": 41,
+   "hanzi": "谢谢",
+   "pinyin": "xièxie",
+   "meaning": "thank you",
+   "note": "second xie is neutral",
+   "bandId": "band-034-041",
+   "introduced": "2026-10-29",
+   "nextReview": "2026-10-30",
+   "status": "new"
+  },
+  {
+   "id": 42,
+   "hanzi": "请",
+   "pinyin": "qǐng",
+   "meaning": "please",
+   "note": "polite, + verb",
+   "bandId": "band-042-049",
+   "introduced": "2026-10-30",
+   "nextReview": "2026-10-31",
+   "status": "new"
+  },
+  {
+   "id": 43,
+   "hanzi": "姓",
+   "pinyin": "xìng",
+   "meaning": "(family) name; to be surnamed",
+   "note": null,
+   "bandId": "band-042-049",
+   "introduced": "2026-10-30",
+   "nextReview": "2026-10-31",
+   "status": "new"
+  },
+  {
+   "id": 44,
+   "hanzi": "先生",
+   "pinyin": "xiānsheng",
+   "meaning": "Mr., sir",
+   "note": "sheng = neutral",
+   "bandId": "band-042-049",
+   "introduced": "2026-10-30",
+   "nextReview": "2026-10-31",
+   "status": "new"
+  },
+  {
+   "id": 45,
+   "hanzi": "小姐",
+   "pinyin": "xiǎojiě",
+   "meaning": "Miss, young lady",
+   "note": null,
+   "bandId": "band-042-049",
+   "introduced": "2026-10-30",
+   "nextReview": "2026-10-31",
+   "status": "new"
+  },
+  {
+   "id": 46,
+   "hanzi": "不客气",
+   "pinyin": "bú kèqi",
+   "meaning": "you're welcome",
+   "note": "不 → bú before 4th tone",
+   "bandId": "band-042-049",
+   "introduced": "2026-10-30",
+   "nextReview": "2026-10-31",
+   "status": "new"
+  },
+  {
+   "id": 47,
+   "hanzi": "再见",
+   "pinyin": "zàijiàn",
+   "meaning": "goodbye",
+   "note": null,
+   "bandId": "band-042-049",
+   "introduced": "2026-10-30",
+   "nextReview": "2026-10-31",
+   "status": "new"
+  },
+  {
+   "id": 48,
+   "hanzi": "对不起",
+   "pinyin": "duìbuqǐ",
+   "meaning": "sorry",
+   "note": "起 near-neutral",
+   "bandId": "band-042-049",
+   "introduced": "2026-10-30",
+   "nextReview": "2026-10-31",
+   "status": "new"
+  },
+  {
+   "id": 49,
+   "hanzi": "没关系",
+   "pinyin": "méi guānxi",
+   "meaning": "it's OK, never mind",
+   "note": "系 neutral",
+   "bandId": "band-042-049",
+   "introduced": "2026-10-30",
+   "nextReview": "2026-11-03",
+   "status": "new"
+  },
+  {
+   "id": 50,
+   "hanzi": "吗",
+   "pinyin": "ma",
+   "meaning": "question particle",
+   "note": "statement + 吗 = yes/no question; neutral tone",
+   "bandId": "band-050-057",
+   "introduced": "2026-11-02",
+   "nextReview": "2026-11-03",
+   "status": "new"
+  },
+  {
+   "id": 51,
+   "hanzi": "家",
+   "pinyin": "jiā",
+   "meaning": "family, home",
+   "note": null,
+   "bandId": "band-050-057",
+   "introduced": "2026-11-02",
+   "nextReview": "2026-11-03",
+   "status": "new"
+  },
+  {
+   "id": 52,
+   "hanzi": "爸爸",
+   "pinyin": "bàba",
+   "meaning": "dad",
+   "note": "first ba 4th tone, second ba neutral",
+   "bandId": "band-050-057",
+   "introduced": "2026-11-02",
+   "nextReview": "2026-11-03",
+   "status": "new"
+  },
+  {
+   "id": 53,
+   "hanzi": "妈妈",
+   "pinyin": "māma",
+   "meaning": "mum",
+   "note": "first ma 1st tone, second ma neutral",
+   "bandId": "band-050-057",
+   "introduced": "2026-11-02",
+   "nextReview": "2026-11-03",
+   "status": "new"
+  },
+  {
+   "id": 54,
+   "hanzi": "哥哥",
+   "pinyin": "gēge",
+   "meaning": "older brother",
+   "note": "ge = neutral",
+   "bandId": "band-050-057",
+   "introduced": "2026-11-02",
+   "nextReview": "2026-11-03",
+   "status": "new"
+  },
+  {
+   "id": 55,
+   "hanzi": "姐姐",
+   "pinyin": "jiějie",
+   "meaning": "older sister",
+   "note": "jie = neutral",
+   "bandId": "band-050-057",
+   "introduced": "2026-11-02",
+   "nextReview": "2026-11-03",
+   "status": "new"
+  },
+  {
+   "id": 56,
+   "hanzi": "弟弟",
+   "pinyin": "dìdi",
+   "meaning": "younger brother",
+   "note": "di = neutral",
+   "bandId": "band-050-057",
+   "introduced": "2026-11-02",
+   "nextReview": "2026-11-03",
+   "status": "new"
+  },
+  {
+   "id": 57,
+   "hanzi": "妹妹",
+   "pinyin": "mèimei",
+   "meaning": "younger sister",
+   "note": "mei = neutral",
+   "bandId": "band-050-057",
+   "introduced": "2026-11-02",
+   "nextReview": "2026-11-03",
+   "status": "new"
+  },
+  {
+   "id": 58,
+   "hanzi": "月",
+   "pinyin": "yuè",
+   "meaning": "month",
+   "note": null,
+   "bandId": "band-058-065",
+   "introduced": "2026-11-03",
+   "nextReview": "2026-11-04",
+   "status": "new"
+  },
+  {
+   "id": 59,
+   "hanzi": "号",
+   "pinyin": "hào",
+   "meaning": "day of the month; number",
+   "note": null,
+   "bandId": "band-058-065",
+   "introduced": "2026-11-03",
+   "nextReview": "2026-11-04",
+   "status": "new"
+  },
+  {
+   "id": 60,
+   "hanzi": "年",
+   "pinyin": "nián",
+   "meaning": "year",
+   "note": null,
+   "bandId": "band-058-065",
+   "introduced": "2026-11-03",
+   "nextReview": "2026-11-04",
+   "status": "new"
+  },
+  {
+   "id": 61,
+   "hanzi": "岁",
+   "pinyin": "suì",
+   "meaning": "years old",
+   "note": "age",
+   "bandId": "band-058-065",
+   "introduced": "2026-11-03",
+   "nextReview": "2026-11-04",
+   "status": "new"
+  },
+  {
+   "id": 62,
+   "hanzi": "口",
+   "pinyin": "kǒu",
+   "meaning": "measure word for family members; mouth",
+   "note": null,
+   "bandId": "band-058-065",
+   "introduced": "2026-11-03",
+   "nextReview": "2026-11-04",
+   "status": "new"
+  },
+  {
+   "id": 63,
+   "hanzi": "多少",
+   "pinyin": "duōshao",
+   "meaning": "how many / how much",
+   "note": "shao = neutral",
+   "bandId": "band-058-065",
+   "introduced": "2026-11-03",
+   "nextReview": "2026-11-04",
+   "status": "new"
+  },
+  {
+   "id": 64,
+   "hanzi": "钱",
+   "pinyin": "qián",
+   "meaning": "money",
+   "note": null,
+   "bandId": "band-058-065",
+   "introduced": "2026-11-03",
+   "nextReview": "2026-11-04",
+   "status": "new"
+  },
+  {
+   "id": 65,
+   "hanzi": "块",
+   "pinyin": "kuài",
+   "meaning": "yuan (spoken money unit); piece",
+   "note": null,
+   "bandId": "band-058-065",
+   "introduced": "2026-11-03",
+   "nextReview": "2026-11-04",
+   "status": "new"
+  },
+  {
+   "id": 66,
+   "hanzi": "现在",
+   "pinyin": "xiànzài",
+   "meaning": "now",
+   "note": null,
+   "bandId": "band-066-073",
+   "introduced": "2026-11-04",
+   "nextReview": "2026-11-05",
+   "status": "new"
+  },
+  {
+   "id": 67,
+   "hanzi": "点",
+   "pinyin": "diǎn",
+   "meaning": "o'clock; point, dot",
+   "note": null,
+   "bandId": "band-066-073",
+   "introduced": "2026-11-04",
+   "nextReview": "2026-11-05",
+   "status": "new"
+  },
+  {
+   "id": 68,
+   "hanzi": "分",
+   "pinyin": "fēn",
+   "meaning": "minute",
+   "note": null,
+   "bandId": "band-066-073",
+   "introduced": "2026-11-04",
+   "nextReview": "2026-11-05",
+   "status": "new"
+  },
+  {
+   "id": 69,
+   "hanzi": "半",
+   "pinyin": "bàn",
+   "meaning": "half",
+   "note": "点半 = half past",
+   "bandId": "band-066-073",
+   "introduced": "2026-11-04",
+   "nextReview": "2026-11-05",
+   "status": "new"
+  },
+  {
+   "id": 70,
+   "hanzi": "时候",
+   "pinyin": "shíhou",
+   "meaning": "time, moment",
+   "note": "hou = neutral",
+   "bandId": "band-066-073",
+   "introduced": "2026-11-04",
+   "nextReview": "2026-11-05",
+   "status": "new"
+  },
+  {
+   "id": 71,
+   "hanzi": "吃",
+   "pinyin": "chī",
+   "meaning": "to eat",
+   "note": null,
+   "bandId": "band-066-073",
+   "introduced": "2026-11-04",
+   "nextReview": "2026-11-05",
+   "status": "new"
+  },
+  {
+   "id": 72,
+   "hanzi": "喝",
+   "pinyin": "hē",
+   "meaning": "to drink",
+   "note": null,
+   "bandId": "band-066-073",
+   "introduced": "2026-11-04",
+   "nextReview": "2026-11-05",
+   "status": "new"
+  },
+  {
+   "id": 73,
+   "hanzi": "饭",
+   "pinyin": "fàn",
+   "meaning": "rice, meal",
+   "note": null,
+   "bandId": "band-066-073",
+   "introduced": "2026-11-04",
+   "nextReview": "2026-11-05",
+   "status": "new"
+  },
+  {
+   "id": 74,
+   "hanzi": "早上",
+   "pinyin": "zǎoshang",
+   "meaning": "morning",
+   "note": "colloquial, broad; shang neutral",
+   "bandId": "band-074-081",
+   "introduced": "2026-11-05",
+   "nextReview": "2026-11-06",
+   "status": "new"
+  },
+  {
+   "id": 75,
+   "hanzi": "上午",
+   "pinyin": "shàngwǔ",
+   "meaning": "morning, before noon",
+   "note": "formal, precise",
+   "bandId": "band-074-081",
+   "introduced": "2026-11-05",
+   "nextReview": "2026-11-06",
+   "status": "new"
+  },
+  {
+   "id": 76,
+   "hanzi": "中午",
+   "pinyin": "zhōngwǔ",
+   "meaning": "noon, midday",
+   "note": null,
+   "bandId": "band-074-081",
+   "introduced": "2026-11-05",
+   "nextReview": "2026-11-06",
+   "status": "new"
+  },
+  {
+   "id": 77,
+   "hanzi": "下午",
+   "pinyin": "xiàwǔ",
+   "meaning": "afternoon",
+   "note": null,
+   "bandId": "band-074-081",
+   "introduced": "2026-11-05",
+   "nextReview": "2026-11-06",
+   "status": "new"
+  },
+  {
+   "id": 78,
+   "hanzi": "咖啡",
+   "pinyin": "kāfēi",
+   "meaning": "coffee",
+   "note": null,
+   "bandId": "band-074-081",
+   "introduced": "2026-11-05",
+   "nextReview": "2026-11-06",
+   "status": "new"
+  },
+  {
+   "id": 79,
+   "hanzi": "茶",
+   "pinyin": "chá",
+   "meaning": "tea",
+   "note": null,
+   "bandId": "band-074-081",
+   "introduced": "2026-11-05",
+   "nextReview": "2026-11-06",
+   "status": "new"
+  },
+  {
+   "id": 80,
+   "hanzi": "水",
+   "pinyin": "shuǐ",
+   "meaning": "water",
+   "note": "3rd tone",
+   "bandId": "band-074-081",
+   "introduced": "2026-11-05",
+   "nextReview": "2026-11-06",
+   "status": "new"
+  },
+  {
+   "id": 81,
+   "hanzi": "菜",
+   "pinyin": "cài",
+   "meaning": "dish, vegetable",
+   "note": "you 吃 it, never 喝",
+   "bandId": "band-074-081",
+   "introduced": "2026-11-05",
+   "nextReview": "2026-11-06",
+   "status": "new"
+  },
+  {
+   "id": 82,
+   "hanzi": "在",
+   "pinyin": "zài",
+   "meaning": "at, in; to be located",
+   "note": null,
+   "bandId": "band-082-089",
+   "introduced": "2026-11-06",
+   "nextReview": "2026-11-07",
+   "status": "new"
+  },
+  {
+   "id": 83,
+   "hanzi": "哪儿",
+   "pinyin": "nǎr",
+   "meaning": "where",
+   "note": null,
+   "bandId": "band-082-089",
+   "introduced": "2026-11-06",
+   "nextReview": "2026-11-07",
+   "status": "new"
+  },
+  {
+   "id": 84,
+   "hanzi": "学校",
+   "pinyin": "xuéxiào",
+   "meaning": "school",
+   "note": null,
+   "bandId": "band-082-089",
+   "introduced": "2026-11-06",
+   "nextReview": "2026-11-07",
+   "status": "new"
+  },
+  {
+   "id": 85,
+   "hanzi": "商店",
+   "pinyin": "shāngdiàn",
+   "meaning": "shop, store",
+   "note": null,
+   "bandId": "band-082-089",
+   "introduced": "2026-11-06",
+   "nextReview": "2026-11-07",
+   "status": "new"
+  },
+  {
+   "id": 86,
+   "hanzi": "饭馆",
+   "pinyin": "fànguǎn",
+   "meaning": "restaurant",
+   "note": null,
+   "bandId": "band-082-089",
+   "introduced": "2026-11-06",
+   "nextReview": "2026-11-07",
+   "status": "new"
+  },
+  {
+   "id": 87,
+   "hanzi": "买",
+   "pinyin": "mǎi",
+   "meaning": "to buy",
+   "note": null,
+   "bandId": "band-082-089",
+   "introduced": "2026-11-06",
+   "nextReview": "2026-11-07",
+   "status": "new"
+  },
+  {
+   "id": 88,
+   "hanzi": "东西",
+   "pinyin": "dōngxi",
+   "meaning": "thing, things",
+   "note": "xi neutral",
+   "bandId": "band-082-089",
+   "introduced": "2026-11-06",
+   "nextReview": "2026-11-07",
+   "status": "new"
+  },
+  {
+   "id": 89,
+   "hanzi": "去",
+   "pinyin": "qù",
+   "meaning": "to go",
+   "note": null,
+   "bandId": "band-082-089",
+   "introduced": "2026-11-06",
+   "nextReview": "2026-11-07",
+   "status": "new"
+  },
+  {
+   "id": 90,
+   "hanzi": "看",
+   "pinyin": "kàn",
+   "meaning": "to look, to watch",
+   "note": null,
+   "bandId": "band-090-094",
+   "introduced": "2026-11-09",
+   "nextReview": "2026-11-10",
+   "status": "new"
+  },
+  {
+   "id": 91,
+   "hanzi": "电视",
+   "pinyin": "diànshì",
+   "meaning": "television, TV",
+   "note": null,
+   "bandId": "band-090-094",
+   "introduced": "2026-11-09",
+   "nextReview": "2026-11-10",
+   "status": "new"
+  },
+  {
+   "id": 92,
+   "hanzi": "听",
+   "pinyin": "tīng",
+   "meaning": "to listen",
+   "note": null,
+   "bandId": "band-090-094",
+   "introduced": "2026-11-09",
+   "nextReview": "2026-11-10",
+   "status": "new"
+  },
+  {
+   "id": 93,
+   "hanzi": "音乐",
+   "pinyin": "yīnyuè",
+   "meaning": "music",
+   "note": "yuè 4th tone",
+   "bandId": "band-090-094",
+   "introduced": "2026-11-09",
+   "nextReview": "2026-11-10",
+   "status": "new"
+  },
+  {
+   "id": 94,
+   "hanzi": "说话",
+   "pinyin": "shuōhuà",
+   "meaning": "to speak, to talk",
+   "note": "huà keeps its 4th tone",
+   "bandId": "band-090-094",
+   "introduced": "2026-11-09",
+   "nextReview": "2026-11-10",
+   "status": "new"
+  },
+  {
+   "id": 95,
+   "hanzi": "会",
+   "pinyin": "huì",
+   "meaning": "can, to be able to",
+   "note": "learned skill",
+   "bandId": "band-095-102",
+   "introduced": "2026-11-11",
+   "nextReview": "2026-11-12",
+   "status": "new"
+  },
+  {
+   "id": 96,
+   "hanzi": "说",
+   "pinyin": "shuō",
+   "meaning": "to say, to speak",
+   "note": null,
+   "bandId": "band-095-102",
+   "introduced": "2026-11-11",
+   "nextReview": "2026-11-12",
+   "status": "new"
+  },
+  {
+   "id": 97,
+   "hanzi": "汉语",
+   "pinyin": "Hànyǔ",
+   "meaning": "Chinese (the language)",
+   "note": "yǔ is 3rd tone",
+   "bandId": "band-095-102",
+   "introduced": "2026-11-11",
+   "nextReview": "2026-11-12",
+   "status": "new"
+  },
+  {
+   "id": 98,
+   "hanzi": "书",
+   "pinyin": "shū",
+   "meaning": "book",
+   "note": "takes 看, never 听",
+   "bandId": "band-095-102",
+   "introduced": "2026-11-11",
+   "nextReview": "2026-11-12",
+   "status": "new"
+  },
+  {
+   "id": 99,
+   "hanzi": "电影",
+   "pinyin": "diànyǐng",
+   "meaning": "film, movie",
+   "note": "yǐng 3rd tone",
+   "bandId": "band-095-102",
+   "introduced": "2026-11-11",
+   "nextReview": "2026-11-12",
+   "status": "new"
+  },
+  {
+   "id": 100,
+   "hanzi": "天气",
+   "pinyin": "tiānqì",
+   "meaning": "weather",
+   "note": "qì 4th tone",
+   "bandId": "band-095-102",
+   "introduced": "2026-11-11",
+   "nextReview": "2026-11-12",
+   "status": "new"
+  },
+  {
+   "id": 101,
+   "hanzi": "热",
+   "pinyin": "rè",
+   "meaning": "hot",
+   "note": null,
+   "bandId": "band-095-102",
+   "introduced": "2026-11-11",
+   "nextReview": "2026-11-12",
+   "status": "new"
+  },
+  {
+   "id": 102,
+   "hanzi": "冷",
+   "pinyin": "lěng",
+   "meaning": "cold",
+   "note": "3rd tone",
+   "bandId": "band-095-102",
+   "introduced": "2026-11-11",
+   "nextReview": "2026-11-12",
+   "status": "new"
+  },
+  {
+   "id": 103,
+   "hanzi": "坐",
+   "pinyin": "zuò",
+   "meaning": "to sit; to take (a vehicle)",
+   "note": "a vehicle",
+   "bandId": "band-103-110",
+   "introduced": "2026-11-12",
+   "nextReview": "2026-11-13",
+   "status": "new"
+  },
+  {
+   "id": 104,
+   "hanzi": "车",
+   "pinyin": "chē",
+   "meaning": "car, vehicle",
+   "note": null,
+   "bandId": "band-103-110",
+   "introduced": "2026-11-12",
+   "nextReview": "2026-11-13",
+   "status": "new"
+  },
+  {
+   "id": 105,
+   "hanzi": "火车",
+   "pinyin": "huǒchē",
+   "meaning": "train",
+   "note": "火 fire + 车 vehicle",
+   "bandId": "band-103-110",
+   "introduced": "2026-11-12",
+   "nextReview": "2026-11-13",
+   "status": "new"
+  },
+  {
+   "id": 106,
+   "hanzi": "飞机",
+   "pinyin": "fēijī",
+   "meaning": "aeroplane",
+   "note": null,
+   "bandId": "band-103-110",
+   "introduced": "2026-11-12",
+   "nextReview": "2026-11-13",
+   "status": "new"
+  },
+  {
+   "id": 107,
+   "hanzi": "医院",
+   "pinyin": "yīyuàn",
+   "meaning": "hospital",
+   "note": null,
+   "bandId": "band-103-110",
+   "introduced": "2026-11-12",
+   "nextReview": "2026-11-13",
+   "status": "new"
+  },
+  {
+   "id": 108,
+   "hanzi": "北京",
+   "pinyin": "Běijīng",
+   "meaning": "Beijing",
+   "note": "place name, capital B in pinyin",
+   "bandId": "band-103-110",
+   "introduced": "2026-11-12",
+   "nextReview": "2026-11-13",
+   "status": "new"
+  },
+  {
+   "id": 109,
+   "hanzi": "火车站",
+   "pinyin": "huǒchēzhàn",
+   "meaning": "railway station",
+   "note": "站 = station",
+   "bandId": "band-103-110",
+   "introduced": "2026-11-12",
+   "nextReview": "2026-11-13",
+   "status": "new"
+  },
+  {
+   "id": 110,
+   "hanzi": "怎么",
+   "pinyin": "zěnme",
+   "meaning": "how",
+   "note": "me neutral",
+   "bandId": "band-103-110",
+   "introduced": "2026-11-12",
+   "nextReview": "2026-11-13",
+   "status": "new"
+  },
+  {
+   "id": 111,
+   "hanzi": "出租车",
+   "pinyin": "chūzūchē",
+   "meaning": "taxi",
+   "note": "租 = to hire",
+   "bandId": "band-111-118",
+   "introduced": "2026-11-13",
+   "nextReview": "2026-11-14",
+   "status": "new"
+  },
+  {
+   "id": 112,
+   "hanzi": "公共汽车",
+   "pinyin": "gōnggòngqìchē",
+   "meaning": "bus, public bus",
+   "note": null,
+   "bandId": "band-111-118",
+   "introduced": "2026-11-13",
+   "nextReview": "2026-11-14",
+   "status": "new"
+  },
+  {
+   "id": 113,
+   "hanzi": "开",
+   "pinyin": "kāi",
+   "meaning": "to drive; to open",
+   "note": null,
+   "bandId": "band-111-118",
+   "introduced": "2026-11-13",
+   "nextReview": "2026-11-14",
+   "status": "new"
+  },
+  {
+   "id": 114,
+   "hanzi": "快",
+   "pinyin": "kuài",
+   "meaning": "fast",
+   "note": "same sound as 块 kuài — homophone trap",
+   "bandId": "band-111-118",
+   "introduced": "2026-11-13",
+   "nextReview": "2026-11-14",
+   "status": "new"
+  },
+  {
+   "id": 115,
+   "hanzi": "慢",
+   "pinyin": "màn",
+   "meaning": "slow",
+   "note": null,
+   "bandId": "band-111-118",
+   "introduced": "2026-11-13",
+   "nextReview": "2026-11-14",
+   "status": "new"
+  },
+  {
+   "id": 116,
+   "hanzi": "贵",
+   "pinyin": "guì",
+   "meaning": "expensive",
+   "note": null,
+   "bandId": "band-111-118",
+   "introduced": "2026-11-13",
+   "nextReview": "2026-11-14",
+   "status": "new"
+  },
+  {
+   "id": 117,
+   "hanzi": "便宜",
+   "pinyin": "piányi",
+   "meaning": "cheap",
+   "note": "yi neutral tone",
+   "bandId": "band-111-118",
+   "introduced": "2026-11-13",
+   "nextReview": "2026-11-14",
+   "status": "new"
+  },
+  {
+   "id": 118,
+   "hanzi": "想",
+   "pinyin": "xiǎng",
+   "meaning": "want to; would like",
+   "note": "想 + verb",
+   "bandId": "band-111-118",
+   "introduced": "2026-11-13",
+   "nextReview": "2026-11-14",
+   "status": "new"
+  },
+  {
+   "id": 119,
+   "hanzi": "老师",
+   "pinyin": "lǎoshī",
+   "meaning": "teacher",
+   "note": "shī 1st tone",
+   "bandId": "band-119-126",
+   "introduced": "2026-11-16",
+   "nextReview": "2026-11-17",
+   "status": "new"
+  },
+  {
+   "id": 120,
+   "hanzi": "学生",
+   "pinyin": "xuésheng",
+   "meaning": "student",
+   "note": "xué 2nd tone, sheng neutral",
+   "bandId": "band-119-126",
+   "introduced": "2026-11-16",
+   "nextReview": "2026-11-17",
+   "status": "new"
+  },
+  {
+   "id": 121,
+   "hanzi": "同学",
+   "pinyin": "tóngxué",
+   "meaning": "classmate",
+   "note": null,
+   "bandId": "band-119-126",
+   "introduced": "2026-11-16",
+   "nextReview": "2026-11-17",
+   "status": "new"
+  },
+  {
+   "id": 122,
+   "hanzi": "中国",
+   "pinyin": "Zhōngguó",
+   "meaning": "China",
+   "note": "人 → Chinese person",
+   "bandId": "band-119-126",
+   "introduced": "2026-11-16",
+   "nextReview": "2026-11-17",
+   "status": "new"
+  },
+  {
+   "id": 123,
+   "hanzi": "英语",
+   "pinyin": "Yīngyǔ",
+   "meaning": "English (the language)",
+   "note": "yǔ 3rd — listen-alike of 汉语",
+   "bandId": "band-119-126",
+   "introduced": "2026-11-16",
+   "nextReview": "2026-11-17",
+   "status": "new"
+  },
+  {
+   "id": 124,
+   "hanzi": "苹果",
+   "pinyin": "píngguǒ",
+   "meaning": "apple",
+   "note": "2+3",
+   "bandId": "band-119-126",
+   "introduced": "2026-11-16",
+   "nextReview": "2026-11-17",
+   "status": "new"
+  },
+  {
+   "id": 125,
+   "hanzi": "牛奶",
+   "pinyin": "niúnǎi",
+   "meaning": "milk",
+   "note": "2+3",
+   "bandId": "band-119-126",
+   "introduced": "2026-11-16",
+   "nextReview": "2026-11-17",
+   "status": "new"
+  },
+  {
+   "id": 126,
+   "hanzi": "鸡蛋",
+   "pinyin": "jīdàn",
+   "meaning": "egg",
+   "note": "dàn 4th tone",
+   "bandId": "band-119-126",
+   "introduced": "2026-11-16",
+   "nextReview": "2026-11-17",
+   "status": "new"
+  },
+  {
+   "id": 127,
+   "hanzi": "猫",
+   "pinyin": "māo",
+   "meaning": "cat",
+   "note": null,
+   "bandId": "band-127-134",
+   "introduced": "2026-11-17",
+   "nextReview": "2026-11-18",
+   "status": "new"
+  },
+  {
+   "id": 128,
+   "hanzi": "狗",
+   "pinyin": "gǒu",
+   "meaning": "dog",
+   "note": "3rd tone",
+   "bandId": "band-127-134",
+   "introduced": "2026-11-17",
+   "nextReview": "2026-11-18",
+   "status": "new"
+  },
+  {
+   "id": 129,
+   "hanzi": "水果",
+   "pinyin": "shuǐguǒ",
+   "meaning": "fruit",
+   "note": "3+3: the first 3rd tone rises, so say shuíguǒ",
+   "bandId": "band-127-134",
+   "introduced": "2026-11-17",
+   "nextReview": "2026-11-18",
+   "status": "new"
+  },
+  {
+   "id": 130,
+   "hanzi": "香蕉",
+   "pinyin": "xiāngjiāo",
+   "meaning": "banana",
+   "note": "1+1",
+   "bandId": "band-127-134",
+   "introduced": "2026-11-17",
+   "nextReview": "2026-11-18",
+   "status": "new"
+  },
+  {
+   "id": 131,
+   "hanzi": "西瓜",
+   "pinyin": "xīguā",
+   "meaning": "watermelon",
+   "note": "1+1",
+   "bandId": "band-127-134",
+   "introduced": "2026-11-17",
+   "nextReview": "2026-11-18",
+   "status": "new"
+  },
+  {
+   "id": 132,
+   "hanzi": "米饭",
+   "pinyin": "mǐfàn",
+   "meaning": "cooked rice",
+   "note": "3+4",
+   "bandId": "band-127-134",
+   "introduced": "2026-11-17",
+   "nextReview": "2026-11-18",
+   "status": "new"
+  },
+  {
+   "id": 133,
+   "hanzi": "面条",
+   "pinyin": "miàntiáo",
+   "meaning": "noodles",
+   "note": "4+2",
+   "bandId": "band-127-134",
+   "introduced": "2026-11-17",
+   "nextReview": "2026-11-18",
+   "status": "new"
+  },
+  {
+   "id": 134,
+   "hanzi": "杯子",
+   "pinyin": "bēizi",
+   "meaning": "cup, glass",
+   "note": "zi is neutral; 杯 alone is the measure word",
+   "bandId": "band-127-134",
+   "introduced": "2026-11-17",
+   "nextReview": "2026-11-18",
+   "status": "new"
+  },
+  {
+   "id": 135,
+   "hanzi": "桌子",
+   "pinyin": "zhuōzi",
+   "meaning": "table, desk",
+   "note": "zi is neutral",
+   "bandId": "band-135-142",
+   "introduced": "2026-11-18",
+   "nextReview": "2026-11-19",
+   "status": "new"
+  },
+  {
+   "id": 136,
+   "hanzi": "椅子",
+   "pinyin": "yǐzi",
+   "meaning": "chair",
+   "note": "3rd + neutral",
+   "bandId": "band-135-142",
+   "introduced": "2026-11-18",
+   "nextReview": "2026-11-19",
+   "status": "new"
+  },
+  {
+   "id": 137,
+   "hanzi": "床",
+   "pinyin": "chuáng",
+   "meaning": "bed",
+   "note": "2nd tone",
+   "bandId": "band-135-142",
+   "introduced": "2026-11-18",
+   "nextReview": "2026-11-19",
+   "status": "new"
+  },
+  {
+   "id": 138,
+   "hanzi": "房间",
+   "pinyin": "fángjiān",
+   "meaning": "room",
+   "note": "2+1",
+   "bandId": "band-135-142",
+   "introduced": "2026-11-18",
+   "nextReview": "2026-11-19",
+   "status": "new"
+  },
+  {
+   "id": 139,
+   "hanzi": "电话",
+   "pinyin": "diànhuà",
+   "meaning": "telephone",
+   "note": "4+4",
+   "bandId": "band-135-142",
+   "introduced": "2026-11-18",
+   "nextReview": "2026-11-19",
+   "status": "new"
+  },
+  {
+   "id": 140,
+   "hanzi": "电脑",
+   "pinyin": "diànnǎo",
+   "meaning": "computer",
+   "note": "4+3, 脑 3rd",
+   "bandId": "band-135-142",
+   "introduced": "2026-11-18",
+   "nextReview": "2026-11-19",
+   "status": "new"
+  },
+  {
+   "id": 141,
+   "hanzi": "睡觉",
+   "pinyin": "shuìjiào",
+   "meaning": "to sleep",
+   "note": "4+4: jiào keeps its 4th tone",
+   "bandId": "band-135-142",
+   "introduced": "2026-11-18",
+   "nextReview": "2026-11-19",
+   "status": "new"
+  },
+  {
+   "id": 142,
+   "hanzi": "起床",
+   "pinyin": "qǐchuáng",
+   "meaning": "to get up",
+   "note": "3+2; contains 床",
+   "bandId": "band-135-142",
+   "introduced": "2026-11-18",
+   "nextReview": "2026-11-19",
+   "status": "new"
+  },
+  {
+   "id": 143,
+   "hanzi": "打",
+   "pinyin": "dǎ",
+   "meaning": "to hit; to make (a call)",
+   "note": "打电话 = to make a phone call",
+   "bandId": "band-143-150",
+   "introduced": "2026-11-19",
+   "nextReview": "2026-11-20",
+   "status": "new"
+  },
+  {
+   "id": 144,
+   "hanzi": "手机",
+   "pinyin": "shǒujī",
+   "meaning": "mobile phone",
+   "note": "3+1",
+   "bandId": "band-143-150",
+   "introduced": "2026-11-19",
+   "nextReview": "2026-11-20",
+   "status": "new"
+  },
+  {
+   "id": 145,
+   "hanzi": "号码",
+   "pinyin": "hàomǎ",
+   "meaning": "number",
+   "note": "phone/digit code; 4+3",
+   "bandId": "band-143-150",
+   "introduced": "2026-11-19",
+   "nextReview": "2026-11-20",
+   "status": "new"
+  },
+  {
+   "id": 146,
+   "hanzi": "每天",
+   "pinyin": "měitiān",
+   "meaning": "every day",
+   "note": "每天+clock+verb",
+   "bandId": "band-143-150",
+   "introduced": "2026-11-19",
+   "nextReview": "2026-11-20",
+   "status": "new"
+  },
+  {
+   "id": 147,
+   "hanzi": "常常",
+   "pinyin": "chángcháng",
+   "meaning": "often",
+   "note": "2+2; goes before the verb",
+   "bandId": "band-143-150",
+   "introduced": "2026-11-19",
+   "nextReview": "2026-11-20",
+   "status": "new"
+  },
+  {
+   "id": 148,
+   "hanzi": "玩",
+   "pinyin": "wán",
+   "meaning": "to play",
+   "note": "2nd tone",
+   "bandId": "band-143-150",
+   "introduced": "2026-11-19",
+   "nextReview": "2026-11-20",
+   "status": "new"
+  },
+  {
+   "id": 149,
+   "hanzi": "朋友",
+   "pinyin": "péngyou",
+   "meaning": "friend",
+   "note": "2nd + neutral",
+   "bandId": "band-143-150",
+   "introduced": "2026-11-19",
+   "nextReview": "2026-11-20",
+   "status": "new"
+  },
+  {
+   "id": 150,
+   "hanzi": "高兴",
+   "pinyin": "gāoxìng",
+   "meaning": "happy",
+   "note": "1+4",
+   "bandId": "band-143-150",
+   "introduced": "2026-11-19",
+   "nextReview": "2026-11-20",
+   "status": "new"
+  },
+  {
+   "id": 151,
+   "hanzi": "来",
+   "pinyin": "lái",
+   "meaning": "to come",
+   "note": "directional verb, opposite of 去",
+   "bandId": "band-151-158",
+   "introduced": "2026-11-20",
+   "nextReview": "2026-11-21",
+   "status": "new"
+  },
+  {
+   "id": 152,
+   "hanzi": "找",
+   "pinyin": "zhǎo",
+   "meaning": "to look for",
+   "note": "object can be a person: 找王老师",
+   "bandId": "band-151-158",
+   "introduced": "2026-11-20",
+   "nextReview": "2026-11-21",
+   "status": "new"
+  },
+  {
+   "id": 153,
+   "hanzi": "做",
+   "pinyin": "zuò",
+   "meaning": "to do, to make",
+   "note": "sounds exactly like 坐 (to sit, to ride): the object tells you which",
+   "bandId": "band-151-158",
+   "introduced": "2026-11-20",
+   "nextReview": "2026-11-21",
+   "status": "new"
+  },
+  {
+   "id": 154,
+   "hanzi": "知道",
+   "pinyin": "zhīdào",
+   "meaning": "to know (a fact)",
+   "note": "1+4",
+   "bandId": "band-151-158",
+   "introduced": "2026-11-20",
+   "nextReview": "2026-11-21",
+   "status": "new"
+  },
+  {
+   "id": 155,
+   "hanzi": "认识",
+   "pinyin": "rènshi",
+   "meaning": "to know (a person), to be acquainted",
+   "note": "shi neutral",
+   "bandId": "band-151-158",
+   "introduced": "2026-11-20",
+   "nextReview": "2026-11-21",
+   "status": "new"
+  },
+  {
+   "id": 156,
+   "hanzi": "学习",
+   "pinyin": "xuéxí",
+   "meaning": "to study, to learn",
+   "note": "2+2",
+   "bandId": "band-151-158",
+   "introduced": "2026-11-20",
+   "nextReview": "2026-11-21",
+   "status": "new"
+  },
+  {
+   "id": 157,
+   "hanzi": "工作",
+   "pinyin": "gōngzuò",
+   "meaning": "to work; job",
+   "note": "1+4",
+   "bandId": "band-151-158",
+   "introduced": "2026-11-20",
+   "nextReview": "2026-11-21",
+   "status": "new"
+  },
+  {
+   "id": 158,
+   "hanzi": "问",
+   "pinyin": "wèn",
+   "meaning": "to ask",
+   "note": "pairs with 知道: 我不知道→你问老师",
+   "bandId": "band-151-158",
+   "introduced": "2026-11-20",
+   "nextReview": "2026-11-21",
+   "status": "new"
+  },
+  {
+   "id": 159,
+   "hanzi": "头",
+   "pinyin": "tóu",
+   "meaning": "head",
+   "note": "2nd tone",
+   "bandId": "band-159-166",
+   "introduced": "2026-11-23",
+   "nextReview": "2026-11-24",
+   "status": "new"
+  },
+  {
+   "id": 160,
+   "hanzi": "头发",
+   "pinyin": "tóufa",
+   "meaning": "hair",
+   "note": "fa neutral",
+   "bandId": "band-159-166",
+   "introduced": "2026-11-23",
+   "nextReview": "2026-11-24",
+   "status": "new"
+  },
+  {
+   "id": 161,
+   "hanzi": "眼睛",
+   "pinyin": "yǎnjing",
+   "meaning": "eye",
+   "note": "jing neutral",
+   "bandId": "band-159-166",
+   "introduced": "2026-11-23",
+   "nextReview": "2026-11-24",
+   "status": "new"
+  },
+  {
+   "id": 162,
+   "hanzi": "耳朵",
+   "pinyin": "ěrduo",
+   "meaning": "ear",
+   "note": "3rd + neutral",
+   "bandId": "band-159-166",
+   "introduced": "2026-11-23",
+   "nextReview": "2026-11-24",
+   "status": "new"
+  },
+  {
+   "id": 163,
+   "hanzi": "鼻子",
+   "pinyin": "bízi",
+   "meaning": "nose",
+   "note": "zi is neutral",
+   "bandId": "band-159-166",
+   "introduced": "2026-11-23",
+   "nextReview": "2026-11-24",
+   "status": "new"
+  },
+  {
+   "id": 164,
+   "hanzi": "嘴",
+   "pinyin": "zuǐ",
+   "meaning": "mouth",
+   "note": "3rd tone",
+   "bandId": "band-159-166",
+   "introduced": "2026-11-23",
+   "nextReview": "2026-11-24",
+   "status": "new"
+  },
+  {
+   "id": 165,
+   "hanzi": "手",
+   "pinyin": "shǒu",
+   "meaning": "hand",
+   "note": "3rd tone",
+   "bandId": "band-159-166",
+   "introduced": "2026-11-23",
+   "nextReview": "2026-11-24",
+   "status": "new"
+  },
+  {
+   "id": 166,
+   "hanzi": "脚",
+   "pinyin": "jiǎo",
+   "meaning": "foot",
+   "note": "3rd tone",
+   "bandId": "band-159-166",
+   "introduced": "2026-11-23",
+   "nextReview": "2026-11-24",
+   "status": "new"
+  },
+  {
+   "id": 167,
+   "hanzi": "给",
+   "pinyin": "gěi",
+   "meaning": "to give; to/for someone",
+   "note": "给+person+verb",
+   "bandId": "band-167-174",
+   "introduced": "2026-11-24",
+   "nextReview": "2026-11-25",
+   "status": "new"
+  },
+  {
+   "id": 168,
+   "hanzi": "漂亮",
+   "pinyin": "piàoliang",
+   "meaning": "beautiful, pretty",
+   "note": "liang neutral",
+   "bandId": "band-167-174",
+   "introduced": "2026-11-24",
+   "nextReview": "2026-11-25",
+   "status": "new"
+  },
+  {
+   "id": 169,
+   "hanzi": "怎么样",
+   "pinyin": "zěnmeyàng",
+   "meaning": "how about / how is it",
+   "note": "asks for an evaluation",
+   "bandId": "band-167-174",
+   "introduced": "2026-11-24",
+   "nextReview": "2026-11-25",
+   "status": "new"
+  },
+  {
+   "id": 170,
+   "hanzi": "也",
+   "pinyin": "yě",
+   "meaning": "also, too",
+   "note": "before the verb",
+   "bandId": "band-167-174",
+   "introduced": "2026-11-24",
+   "nextReview": "2026-11-25",
+   "status": "new"
+  },
+  {
+   "id": 171,
+   "hanzi": "都",
+   "pinyin": "dōu",
+   "meaning": "all, both",
+   "note": "before the verb",
+   "bandId": "band-167-174",
+   "introduced": "2026-11-24",
+   "nextReview": "2026-11-25",
+   "status": "new"
+  },
+  {
+   "id": 172,
+   "hanzi": "和",
+   "pinyin": "hé",
+   "meaning": "and, with",
+   "note": "joins two nouns only",
+   "bandId": "band-167-174",
+   "introduced": "2026-11-24",
+   "nextReview": "2026-11-25",
+   "status": "new"
+  },
+  {
+   "id": 173,
+   "hanzi": "大",
+   "pinyin": "dà",
+   "meaning": "big",
+   "note": null,
+   "bandId": "band-167-174",
+   "introduced": "2026-11-24",
+   "nextReview": "2026-11-25",
+   "status": "new"
+  },
+  {
+   "id": 174,
+   "hanzi": "小",
+   "pinyin": "xiǎo",
+   "meaning": "small",
+   "note": "3rd tone",
+   "bandId": "band-167-174",
+   "introduced": "2026-11-24",
+   "nextReview": "2026-11-25",
+   "status": "new"
+  },
+  {
+   "id": 175,
+   "hanzi": "回",
+   "pinyin": "huí",
+   "meaning": "to go back, return",
+   "note": "to a familiar place; 回+place",
+   "bandId": "band-175-182",
+   "introduced": "2026-11-25",
+   "nextReview": "2026-11-26",
+   "status": "new"
+  },
+  {
+   "id": 176,
+   "hanzi": "时间",
+   "pinyin": "shíjiān",
+   "meaning": "time",
+   "note": "duration/amount; 时候 = moment, 时间 = how much time",
+   "bandId": "band-175-182",
+   "introduced": "2026-11-25",
+   "nextReview": "2026-11-26",
+   "status": "new"
+  },
+  {
+   "id": 177,
+   "hanzi": "休息",
+   "pinyin": "xiūxi",
+   "meaning": "to rest, to take a break",
+   "note": "xi neutral",
+   "bandId": "band-175-182",
+   "introduced": "2026-11-25",
+   "nextReview": "2026-11-26",
+   "status": "new"
+  },
+  {
+   "id": 178,
+   "hanzi": "忙",
+   "pinyin": "máng",
+   "meaning": "busy",
+   "note": "2nd tone",
+   "bandId": "band-175-182",
+   "introduced": "2026-11-25",
+   "nextReview": "2026-11-26",
+   "status": "new"
+  },
+  {
+   "id": 179,
+   "hanzi": "等",
+   "pinyin": "děng",
+   "meaning": "to wait",
+   "note": "3rd tone; 请等一下",
+   "bandId": "band-175-182",
+   "introduced": "2026-11-25",
+   "nextReview": "2026-11-26",
+   "status": "new"
+  },
+  {
+   "id": 180,
+   "hanzi": "见",
+   "pinyin": "jiàn",
+   "meaning": "to meet, to see (a person)",
+   "note": "you know it from 再见",
+   "bandId": "band-175-182",
+   "introduced": "2026-11-25",
+   "nextReview": "2026-11-26",
+   "status": "new"
+  },
+  {
+   "id": 181,
+   "hanzi": "送",
+   "pinyin": "sòng",
+   "meaning": "to give (a gift); to see sb off, to deliver",
+   "note": "4th tone",
+   "bandId": "band-175-182",
+   "introduced": "2026-11-25",
+   "nextReview": "2026-11-26",
+   "status": "new"
+  },
+  {
+   "id": 182,
+   "hanzi": "帮",
+   "pinyin": "bāng",
+   "meaning": "to help",
+   "note": "帮+person+verb",
+   "bandId": "band-175-182",
+   "introduced": "2026-11-25",
+   "nextReview": "2026-11-26",
+   "status": "new"
+  },
+  {
+   "id": 183,
+   "hanzi": "高",
+   "pinyin": "gāo",
+   "meaning": "tall, high",
+   "note": "1st tone; 很+adj applies",
+   "bandId": "band-183-190",
+   "introduced": "2026-11-26",
+   "nextReview": "2026-11-27",
+   "status": "new"
+  },
+  {
+   "id": 184,
+   "hanzi": "衣服",
+   "pinyin": "yīfu",
+   "meaning": "clothes",
+   "note": "fu is neutral",
+   "bandId": "band-183-190",
+   "introduced": "2026-11-26",
+   "nextReview": "2026-11-27",
+   "status": "new"
+  },
+  {
+   "id": 185,
+   "hanzi": "裤子",
+   "pinyin": "kùzi",
+   "meaning": "trousers",
+   "note": "zi is neutral",
+   "bandId": "band-183-190",
+   "introduced": "2026-11-26",
+   "nextReview": "2026-11-27",
+   "status": "new"
+  },
+  {
+   "id": 186,
+   "hanzi": "鞋",
+   "pinyin": "xié",
+   "meaning": "shoes",
+   "note": "2nd tone",
+   "bandId": "band-183-190",
+   "introduced": "2026-11-26",
+   "nextReview": "2026-11-27",
+   "status": "new"
+  },
+  {
+   "id": 187,
+   "hanzi": "红",
+   "pinyin": "hóng",
+   "meaning": "red",
+   "note": "2nd tone",
+   "bandId": "band-183-190",
+   "introduced": "2026-11-26",
+   "nextReview": "2026-11-27",
+   "status": "new"
+  },
+  {
+   "id": 188,
+   "hanzi": "白",
+   "pinyin": "bái",
+   "meaning": "white",
+   "note": "2nd tone",
+   "bandId": "band-183-190",
+   "introduced": "2026-11-26",
+   "nextReview": "2026-11-27",
+   "status": "new"
+  },
+  {
+   "id": 189,
+   "hanzi": "黑",
+   "pinyin": "hēi",
+   "meaning": "black",
+   "note": "1st tone; 红 hóng is 2nd",
+   "bandId": "band-183-190",
+   "introduced": "2026-11-26",
+   "nextReview": "2026-11-27",
+   "status": "new"
+  },
+  {
+   "id": 190,
+   "hanzi": "见面",
+   "pinyin": "jiànmiàn",
+   "meaning": "to meet",
+   "note": "见 as in 再见",
+   "bandId": "band-183-190",
+   "introduced": "2026-11-26",
+   "nextReview": "2026-11-27",
+   "status": "new"
+  },
+  {
+   "id": 191,
+   "hanzi": "住",
+   "pinyin": "zhù",
+   "meaning": "to live, to reside",
+   "note": "4th tone; 住+place",
+   "bandId": "band-191-198",
+   "introduced": "2026-11-27",
+   "nextReview": "2026-11-28",
+   "status": "new"
+  },
+  {
+   "id": 192,
+   "hanzi": "喂",
+   "pinyin": "wèi",
+   "meaning": "hello",
+   "note": "answering the phone; wéi variant heard",
+   "bandId": "band-191-198",
+   "introduced": "2026-11-27",
+   "nextReview": "2026-11-28",
+   "status": "new"
+  },
+  {
+   "id": 193,
+   "hanzi": "再",
+   "pinyin": "zài",
+   "meaning": "again",
+   "note": "再 + verb",
+   "bandId": "band-191-198",
+   "introduced": "2026-11-27",
+   "nextReview": "2026-11-28",
+   "status": "new"
+  },
+  {
+   "id": 194,
+   "hanzi": "太",
+   "pinyin": "tài",
+   "meaning": "too, extremely",
+   "note": "太+adj+了; 了 must close it",
+   "bandId": "band-191-198",
+   "introduced": "2026-11-27",
+   "nextReview": "2026-11-28",
+   "status": "new"
+  },
+  {
+   "id": 195,
+   "hanzi": "真",
+   "pinyin": "zhēn",
+   "meaning": "really, truly",
+   "note": "真+adj, no 了 needed",
+   "bandId": "band-191-198",
+   "introduced": "2026-11-27",
+   "nextReview": "2026-11-28",
+   "status": "new"
+  },
+  {
+   "id": 196,
+   "hanzi": "非常",
+   "pinyin": "fēicháng",
+   "meaning": "extremely, very",
+   "note": "stronger than 很; 1+2",
+   "bandId": "band-191-198",
+   "introduced": "2026-11-27",
+   "nextReview": "2026-11-28",
+   "status": "new"
+  },
+  {
+   "id": 197,
+   "hanzi": "觉得",
+   "pinyin": "juéde",
+   "meaning": "to feel, to think",
+   "note": "opinion verb; de neutral",
+   "bandId": "band-191-198",
+   "introduced": "2026-11-27",
+   "nextReview": "2026-11-28",
+   "status": "new"
+  },
+  {
+   "id": 198,
+   "hanzi": "最",
+   "pinyin": "zuì",
+   "meaning": "most, -est",
+   "note": "最+adj: 最好/最大",
+   "bandId": "band-191-198",
+   "introduced": "2026-11-27",
+   "nextReview": "2026-11-28",
+   "status": "new"
+  },
+  {
+   "id": 199,
+   "hanzi": "别",
+   "pinyin": "bié",
+   "meaning": "don't",
+   "note": "别 + verb",
+   "bandId": "band-199-206",
+   "introduced": "2026-11-30",
+   "nextReview": "2026-12-01",
+   "status": "new"
+  },
+  {
+   "id": 200,
+   "hanzi": "吧",
+   "pinyin": "ba",
+   "meaning": "suggestion particle",
+   "note": "…吧 = let's / shall we; neutral tone",
+   "bandId": "band-199-206",
+   "introduced": "2026-11-30",
+   "nextReview": "2026-12-01",
+   "status": "new"
+  },
+  {
+   "id": 201,
+   "hanzi": "一起",
+   "pinyin": "yìqǐ",
+   "meaning": "together",
+   "note": "say yìqǐ: 一 falls before a 3rd tone",
+   "bandId": "band-199-206",
+   "introduced": "2026-11-30",
+   "nextReview": "2026-12-01",
+   "status": "new"
+  },
+  {
+   "id": 202,
+   "hanzi": "一些",
+   "pinyin": "yìxiē",
+   "meaning": "some, a few",
+   "note": "say yìxiē: 一 falls before a 1st tone",
+   "bandId": "band-199-206",
+   "introduced": "2026-11-30",
+   "nextReview": "2026-12-01",
+   "status": "new"
+  },
+  {
+   "id": 203,
+   "hanzi": "因为",
+   "pinyin": "yīnwèi",
+   "meaning": "because",
+   "note": "1+4; 因为…所以… pair",
+   "bandId": "band-199-206",
+   "introduced": "2026-11-30",
+   "nextReview": "2026-12-01",
+   "status": "new"
+  },
+  {
+   "id": 204,
+   "hanzi": "所以",
+   "pinyin": "suǒyǐ",
+   "meaning": "so, therefore",
+   "note": "3+3: the first 3rd tone rises, so say suóyǐ",
+   "bandId": "band-199-206",
+   "introduced": "2026-11-30",
+   "nextReview": "2026-12-01",
+   "status": "new"
+  },
+  {
+   "id": 205,
+   "hanzi": "但是",
+   "pinyin": "dànshì",
+   "meaning": "but",
+   "note": "4+4; listen-alike with 电话 diànhuà 4+4",
+   "bandId": "band-199-206",
+   "introduced": "2026-11-30",
+   "nextReview": "2026-12-01",
+   "status": "new"
+  },
+  {
+   "id": 206,
+   "hanzi": "先",
+   "pinyin": "xiān",
+   "meaning": "first, before doing something else",
+   "note": "先…再…",
+   "bandId": "band-199-206",
+   "introduced": "2026-11-30",
+   "nextReview": "2026-12-01",
+   "status": "new"
+  },
+  {
+   "id": 207,
+   "hanzi": "上",
+   "pinyin": "shàng",
+   "meaning": "on, on top of; up",
+   "note": "上车 = to get on",
+   "bandId": "band-207-214",
+   "introduced": "2026-12-01",
+   "nextReview": "2026-12-02",
+   "status": "new"
+  },
+  {
+   "id": 208,
+   "hanzi": "下",
+   "pinyin": "xià",
+   "meaning": "under, below; down",
+   "note": "下车 = to get off",
+   "bandId": "band-207-214",
+   "introduced": "2026-12-01",
+   "nextReview": "2026-12-02",
+   "status": "new"
+  },
+  {
+   "id": 209,
+   "hanzi": "里",
+   "pinyin": "lǐ",
+   "meaning": "in, inside",
+   "note": "房间里 = in the room",
+   "bandId": "band-207-214",
+   "introduced": "2026-12-01",
+   "nextReview": "2026-12-02",
+   "status": "new"
+  },
+  {
+   "id": 210,
+   "hanzi": "呢",
+   "pinyin": "ne",
+   "meaning": "echo-question particle",
+   "note": "…呢? = and …?; neutral tone",
+   "bandId": "band-207-214",
+   "introduced": "2026-12-01",
+   "nextReview": "2026-12-02",
+   "status": "new"
+  },
+  {
+   "id": 211,
+   "hanzi": "请问",
+   "pinyin": "qǐngwèn",
+   "meaning": "excuse me, may I ask",
+   "note": "请问+question opens polite asks",
+   "bandId": "band-207-214",
+   "introduced": "2026-12-01",
+   "nextReview": "2026-12-02",
+   "status": "new"
+  },
+  {
+   "id": 212,
+   "hanzi": "鱼",
+   "pinyin": "yú",
+   "meaning": "fish",
+   "note": "2nd tone",
+   "bandId": "band-207-214",
+   "introduced": "2026-12-01",
+   "nextReview": "2026-12-02",
+   "status": "new"
+  },
+  {
+   "id": 213,
+   "hanzi": "熊猫",
+   "pinyin": "xióngmāo",
+   "meaning": "panda",
+   "note": "2+1",
+   "bandId": "band-207-214",
+   "introduced": "2026-12-01",
+   "nextReview": "2026-12-02",
+   "status": "new"
+  },
+  {
+   "id": 214,
+   "hanzi": "生日",
+   "pinyin": "shēngrì",
+   "meaning": "birthday",
+   "note": "1+4; 生日快乐!",
+   "bandId": "band-207-214",
+   "introduced": "2026-12-01",
+   "nextReview": "2026-12-02",
+   "status": "new"
+  }
+ ],
+ "supportWords": [
+  {
+   "hanzi": "不",
+   "pinyin": "bù (bú before 4th tone)",
+   "meaning": "not (negates verbs)",
+   "role": "negation"
+  },
+  {
+   "hanzi": "没 / 没有",
+   "pinyin": "méi / méiyǒu",
+   "meaning": "not have; there is not",
+   "role": "negation/existence"
+  },
+  {
+   "hanzi": "很",
+   "pinyin": "hěn",
+   "meaning": "very (mandatory in bare-adjective statements)",
+   "role": "degree adverb"
+  },
+  {
+   "hanzi": "的",
+   "pinyin": "de (neutral)",
+   "meaning": "possessive / closes 是+colour+的 predicate",
+   "role": "particle"
+  },
+  {
+   "hanzi": "谁",
+   "pinyin": "shéi",
+   "meaning": "who",
+   "role": "question word"
+  },
+  {
+   "hanzi": "这 / 这个",
+   "pinyin": "zhè / zhège",
+   "meaning": "this / this one",
+   "role": "demonstrative"
+  },
+  {
+   "hanzi": "那",
+   "pinyin": "nà",
+   "meaning": "that",
+   "role": "demonstrative"
+  },
+  {
+   "hanzi": "两",
+   "pinyin": "liǎng",
+   "meaning": "two (before a measure word)",
+   "role": "numeral"
+  },
+  {
+   "hanzi": "只",
+   "pinyin": "zhī",
+   "meaning": "measure word for animals and paired body parts",
+   "role": "measure word"
+  },
+  {
+   "hanzi": "走",
+   "pinyin": "zǒu",
+   "meaning": "to walk / go (怎么走 = how to get there)",
+   "role": "verb"
+  },
+  {
+   "hanzi": "一下",
+   "pinyin": "yíxià",
+   "meaning": "briefly (请等一下)",
+   "role": "aspect phrase"
+  },
+  {
+   "hanzi": "快乐",
+   "pinyin": "kuàilè",
+   "meaning": "happy (生日快乐 = happy birthday)",
+   "role": "greeting"
+  },
+  {
+   "hanzi": "能",
+   "pinyin": "néng",
+   "meaning": "can (DO NOT teach at Level 1)",
+   "role": "excluded"
+  },
+  {
+   "hanzi": "作业",
+   "pinyin": "zuòyè",
+   "meaning": "homework (context only for 做 vs 坐)",
+   "role": "context-only"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "P01",
+   "formula": "Pronoun + 是 + noun",
+   "exampleHanzi": "我是学生。",
+   "examplePinyin": "wǒ shì xuésheng",
+   "exampleEn": "I am a student.",
+   "introduced": "2026-10-27",
+   "teachingPoint": "是 being dropped (我很学生 ✗)"
+  },
+  {
+   "id": "P02",
+   "formula": "Pronoun + 叫 + name",
+   "exampleHanzi": "我叫王先生。",
+   "examplePinyin": "wǒ jiào Wáng xiānsheng",
+   "exampleEn": "My name is Mr. Wang.",
+   "introduced": "2026-10-27",
+   "teachingPoint": "姓 vs 叫 contrast"
+  },
+  {
+   "id": "P03",
+   "formula": "Greeting exchange 你好 ↔ 你好",
+   "exampleHanzi": "你好！— 你好！",
+   "examplePinyin": "nǐ hǎo! — nǐ hǎo!",
+   "exampleEn": "Hello! — Hello!",
+   "introduced": "2026-10-27",
+   "teachingPoint": "他/她 homophone decided by verb/noun"
+  },
+  {
+   "id": "P04",
+   "formula": "我有 + num + 个 + noun",
+   "exampleHanzi": "我有三个朋友。",
+   "examplePinyin": "wǒ yǒu sān ge péngyou",
+   "exampleEn": "I have three friends.",
+   "introduced": "2026-10-29",
+   "teachingPoint": "个 unlocked after numerals"
+  },
+  {
+   "id": "P05",
+   "formula": "请 + verb",
+   "exampleHanzi": "请喝茶。",
+   "examplePinyin": "qǐng hē chá",
+   "exampleEn": "Please have some tea.",
+   "introduced": "2026-10-30",
+   "teachingPoint": "polite request"
+  },
+  {
+   "id": "P06",
+   "formula": "对不起 → 没关系",
+   "exampleHanzi": "对不起！— 没关系。",
+   "examplePinyin": "duìbuqǐ! — méi guānxi",
+   "exampleEn": "Sorry! — It's OK.",
+   "introduced": "2026-10-30",
+   "teachingPoint": "response pair, drill as exchange"
+  },
+  {
+   "id": "P07",
+   "formula": "谢谢 → 不客气",
+   "exampleHanzi": "谢谢！— 不客气。",
+   "examplePinyin": "xièxie! — bú kèqi",
+   "exampleEn": "Thank you! — You're welcome.",
+   "introduced": "2026-10-30",
+   "teachingPoint": "不 → bú before 4th tone"
+  },
+  {
+   "id": "P08",
+   "formula": "Statement + 吗",
+   "exampleHanzi": "你是学生吗？",
+   "examplePinyin": "nǐ shì xuésheng ma?",
+   "exampleEn": "Are you a student?",
+   "introduced": "2026-11-02",
+   "teachingPoint": "highest-yield L2 particle"
+  },
+  {
+   "id": "P09",
+   "formula": "我家有 + num + 口 + 人",
+   "exampleHanzi": "我家有四口人。",
+   "examplePinyin": "wǒ jiā yǒu sì kǒu rén",
+   "exampleEn": "There are four people in my family.",
+   "introduced": "2026-11-02",
+   "teachingPoint": "口 family-measure word"
+  },
+  {
+   "id": "P10",
+   "formula": "今天 + 年 + 月 + 号",
+   "exampleHanzi": "今年十一月三号。",
+   "examplePinyin": "jīnnián shíyī yuè sān hào",
+   "exampleEn": "It is 3 November this year.",
+   "introduced": "2026-11-03",
+   "teachingPoint": "fixed order 年→月→号; 岁 only for age"
+  },
+  {
+   "id": "P11",
+   "formula": "这个 + 多少钱？",
+   "exampleHanzi": "这个多少钱？— 二十块钱。",
+   "examplePinyin": "zhège duōshao qián? — èrshí kuài qián",
+   "exampleEn": "How much is this? — Twenty yuan.",
+   "introduced": "2026-11-03",
+   "teachingPoint": "几 under 10 vs 多少 larger/uncountable"
+  },
+  {
+   "id": "P12",
+   "formula": "现在几点？",
+   "exampleHanzi": "现在八点半。",
+   "examplePinyin": "xiànzài bā diǎn bàn",
+   "exampleEn": "It's half past eight now.",
+   "introduced": "2026-11-04",
+   "teachingPoint": "半 always last: 八点半 never 八半点"
+  },
+  {
+   "id": "P13",
+   "formula": "你喝/吃什么？→ 我…",
+   "exampleHanzi": "你喝什么？— 我喝茶。",
+   "examplePinyin": "nǐ hē shénme? — wǒ hē chá",
+   "exampleEn": "What do you drink? — I drink tea.",
+   "introduced": "2026-11-04",
+   "teachingPoint": "吃/喝 collocation decides L1 picture"
+  },
+  {
+   "id": "P14",
+   "formula": "Subject + time-of-day + clock + verb",
+   "exampleHanzi": "我下午三点喝茶。",
+   "examplePinyin": "wǒ xiàwǔ sān diǎn hē chá",
+   "exampleEn": "I drink tea at 3 p.m.",
+   "introduced": "2026-11-05",
+   "teachingPoint": "早上 colloquial vs 上午 precise"
+  },
+  {
+   "id": "P15",
+   "formula": "什么时候 vs 几点",
+   "exampleHanzi": "你什么时候吃饭？— 中午十二点。",
+   "examplePinyin": "nǐ shénme shíhou chī fàn? — zhōngwǔ shí'èr diǎn",
+   "exampleEn": "When do you eat? — At twelve noon.",
+   "introduced": "2026-11-05",
+   "teachingPoint": "什么时候 broad time vs 几点 clock"
+  },
+  {
+   "id": "P16",
+   "formula": "Subject + 在 + place",
+   "exampleHanzi": "我在学校。",
+   "examplePinyin": "wǒ zài xuéxiào",
+   "exampleEn": "I am at school.",
+   "introduced": "2026-11-06",
+   "teachingPoint": "在 = location vs 去 = movement"
+  },
+  {
+   "id": "P17",
+   "formula": "去 + place + 买 + thing",
+   "exampleHanzi": "我去商店买东西。",
+   "examplePinyin": "wǒ qù shāngdiàn mǎi dōngxi",
+   "exampleEn": "I go to the shop to buy things.",
+   "introduced": "2026-11-06",
+   "teachingPoint": "word order: subject + (time) + 去 + place + verb"
+  },
+  {
+   "id": "P18",
+   "formula": "在 + place + verb",
+   "exampleHanzi": "我在家看电视。",
+   "examplePinyin": "wǒ zài jiā kàn diànshì",
+   "exampleEn": "I watch TV at home.",
+   "introduced": "2026-11-09",
+   "teachingPoint": "location phrase before verb, never after"
+  },
+  {
+   "id": "P19",
+   "formula": "Question word + verb",
+   "exampleHanzi": "他听什么？",
+   "examplePinyin": "tā tīng shénme?",
+   "exampleEn": "What does he listen to?",
+   "introduced": "2026-11-09",
+   "teachingPoint": "看 TV/书 vs 听 音乐"
+  },
+  {
+   "id": "P20",
+   "formula": "会 + verb (吗 → 会 / 不会)",
+   "exampleHanzi": "你会说汉语吗？— 我会。",
+   "examplePinyin": "nǐ huì shuō Hànyǔ ma? — wǒ huì",
+   "exampleEn": "Can you speak Chinese? — Yes, I can.",
+   "introduced": "2026-11-11",
+   "teachingPoint": "do not introduce 能 at L1"
+  },
+  {
+   "id": "P21",
+   "formula": "Subject + 很 + adjective",
+   "exampleHanzi": "今天天气很热。",
+   "examplePinyin": "jīntiān tiānqì hěn rè",
+   "exampleEn": "The weather is hot today.",
+   "introduced": "2026-11-11",
+   "teachingPoint": "很 mandatory in bare-adjective statements"
+  },
+  {
+   "id": "P22",
+   "formula": "坐 + vehicle + 去 + place",
+   "exampleHanzi": "她坐火车去北京。",
+   "examplePinyin": "tā zuò huǒchē qù Běijīng",
+   "exampleEn": "She goes to Beijing by train.",
+   "introduced": "2026-11-12",
+   "teachingPoint": "chunk not split with 的"
+  },
+  {
+   "id": "P23",
+   "formula": "请问，+ place + 怎么走？",
+   "exampleHanzi": "请问，火车站怎么走？",
+   "examplePinyin": "qǐngwèn, huǒchēzhàn zěnme zǒu?",
+   "exampleEn": "Excuse me, how do I get to the railway station?",
+   "introduced": "2026-11-12",
+   "teachingPoint": "怎么→method only"
+  },
+  {
+   "id": "P24",
+   "formula": "想 + verb",
+   "exampleHanzi": "我想买苹果。",
+   "examplePinyin": "wǒ xiǎng mǎi píngguǒ",
+   "exampleEn": "I want to buy apples.",
+   "introduced": "2026-11-13",
+   "teachingPoint": "second modal after 会"
+  },
+  {
+   "id": "P25",
+   "formula": "我是 + 中国 + 人",
+   "exampleHanzi": "我是中国人。",
+   "examplePinyin": "wǒ shì Zhōngguó rén",
+   "exampleEn": "I am Chinese.",
+   "introduced": "2026-11-16",
+   "teachingPoint": "中国+人 composition"
+  },
+  {
+   "id": "P26",
+   "formula": "会说 + language",
+   "exampleHanzi": "我会说英语。",
+   "examplePinyin": "wǒ huì shuō Yīngyǔ",
+   "exampleEn": "I can speak English.",
+   "introduced": "2026-11-16",
+   "teachingPoint": "英语 / 汉语 3rd-tone listen-alike"
+  },
+  {
+   "id": "P27",
+   "formula": "不 + verb + object",
+   "exampleHanzi": "他不吃米饭。",
+   "examplePinyin": "tā bù chī mǐfàn",
+   "exampleEn": "He doesn't eat cooked rice.",
+   "introduced": "2026-11-17",
+   "teachingPoint": "habitual negation; 不→bú before 4th tone"
+  },
+  {
+   "id": "P28",
+   "formula": "place + 有 + noun (+ 吗)",
+   "exampleHanzi": "桌子上有杯子。",
+   "examplePinyin": "zhuōzi shàng yǒu bēizi",
+   "exampleEn": "There is a cup on the table.",
+   "introduced": "2026-11-17",
+   "teachingPoint": "有 existence vs 在 location"
+  },
+  {
+   "id": "P29",
+   "formula": "每天 + clock + verb",
+   "exampleHanzi": "我每天七点起床。",
+   "examplePinyin": "wǒ měitiān qī diǎn qǐchuáng",
+   "exampleEn": "I get up at seven every day.",
+   "introduced": "2026-11-18",
+   "teachingPoint": "time word before verb"
+  },
+  {
+   "id": "P30",
+   "formula": "person/animal + 在 + place + verb",
+   "exampleHanzi": "猫在床上睡觉。",
+   "examplePinyin": "māo zài chuáng shàng shuìjiào",
+   "exampleEn": "The cat sleeps on the bed.",
+   "introduced": "2026-11-18",
+   "teachingPoint": "place+上/里 attaches after noun"
+  },
+  {
+   "id": "P31",
+   "formula": "Subject + 常常/每天 + verb + object",
+   "exampleHanzi": "我常常在家看电视。",
+   "examplePinyin": "wǒ chángcháng zài jiā kàn diànshì",
+   "exampleEn": "I often watch TV at home.",
+   "introduced": "2026-11-19",
+   "teachingPoint": "frequency adverb before verb"
+  },
+  {
+   "id": "P32",
+   "formula": "电话号码是多少？→ 是…",
+   "exampleHanzi": "电话号码是多少？— 是一二三四。",
+   "examplePinyin": "diànhuà hàomǎ shì duōshao? — shì yī èr sān sì",
+   "exampleEn": "What is the phone number? — It is 1234.",
+   "introduced": "2026-11-19",
+   "teachingPoint": "号 vs 号码"
+  },
+  {
+   "id": "P33",
+   "formula": "你找谁？→ 我找 + person",
+   "exampleHanzi": "你找谁？— 我找王老师。",
+   "examplePinyin": "nǐ zhǎo shéi? — wǒ zhǎo Wáng lǎoshī",
+   "exampleEn": "Who are you looking for? — I'm looking for Teacher Wang.",
+   "introduced": "2026-11-20",
+   "teachingPoint": "找 takes a person"
+  },
+  {
+   "id": "P34",
+   "formula": "认识 + person vs 知道 + fact",
+   "exampleHanzi": "我认识王老师，我知道他的号码。",
+   "examplePinyin": "wǒ rènshi Wáng lǎoshī, wǒ zhīdào tā de hàomǎ",
+   "exampleEn": "I know Teacher Wang; I know his number.",
+   "introduced": "2026-11-20",
+   "teachingPoint": "chronic L2/R3 semantic pair"
+  },
+  {
+   "id": "P35",
+   "formula": "num + 只 + body part / animal",
+   "exampleHanzi": "我有两只手。",
+   "examplePinyin": "wǒ yǒu liǎng zhī shǒu",
+   "exampleEn": "I have two hands.",
+   "introduced": "2026-11-23",
+   "teachingPoint": "只 extended to paired body parts"
+  },
+  {
+   "id": "P36",
+   "formula": "Subject + 也/都 + verb",
+   "exampleHanzi": "我和妹妹都在家。",
+   "examplePinyin": "wǒ hé mèimei dōu zài jiā",
+   "exampleEn": "My younger sister and I are both at home.",
+   "introduced": "2026-11-24",
+   "teachingPoint": "也/都 after subject, before verb; 和 joins nouns only"
+  },
+  {
+   "id": "P37",
+   "formula": "给 + person + verb",
+   "exampleHanzi": "我给妈妈打电话。",
+   "examplePinyin": "wǒ gěi māma dǎ diànhuà",
+   "exampleEn": "I call Mum.",
+   "introduced": "2026-11-24",
+   "teachingPoint": "receiver before verb"
+  },
+  {
+   "id": "P38",
+   "formula": "怎么样 → 很 + adj",
+   "exampleHanzi": "这个怎么样？— 很好。",
+   "examplePinyin": "zhège zěnmeyàng? — hěn hǎo",
+   "exampleEn": "How is this one? — Very good.",
+   "introduced": "2026-11-24",
+   "teachingPoint": "evaluation reply pair"
+  },
+  {
+   "id": "P39",
+   "formula": "回 + familiar place",
+   "exampleHanzi": "我下午回家休息。",
+   "examplePinyin": "wǒ xiàwǔ huí jiā xiūxi",
+   "exampleEn": "I go back home in the afternoon to rest.",
+   "introduced": "2026-11-25",
+   "teachingPoint": "回 vs 去; 回家 fixed"
+  },
+  {
+   "id": "P40",
+   "formula": "没有 + 时间 + verb",
+   "exampleHanzi": "我今天很忙，没有时间休息。",
+   "examplePinyin": "wǒ jīntiān hěn máng, méiyǒu shíjiān xiūxi",
+   "exampleEn": "I'm busy today and have no time to rest.",
+   "introduced": "2026-11-25",
+   "teachingPoint": "很忙 → 没有时间…"
+  },
+  {
+   "id": "P41",
+   "formula": "帮 + person + verb",
+   "exampleHanzi": "我帮妈妈买东西。",
+   "examplePinyin": "wǒ bāng māma mǎi dōngxi",
+   "exampleEn": "I help Mum buy things.",
+   "introduced": "2026-11-25",
+   "teachingPoint": "mirrors 给+person+verb"
+  },
+  {
+   "id": "P42",
+   "formula": "A 和 B + time + 见面",
+   "exampleHanzi": "我和朋友下午三点见面。",
+   "examplePinyin": "wǒ hé péngyou xiàwǔ sān diǎn jiànmiàn",
+   "exampleEn": "My friend and I meet at 3 p.m.",
+   "introduced": "2026-11-26",
+   "teachingPoint": "和 joins nouns; time before verb"
+  },
+  {
+   "id": "P43",
+   "formula": "noun + 是 + colour + 的",
+   "exampleHanzi": "我的衣服是红的。",
+   "examplePinyin": "wǒ de yīfu shì hóng de",
+   "exampleEn": "My clothes are red.",
+   "introduced": "2026-11-26",
+   "teachingPoint": "的 closes colour predicate"
+  },
+  {
+   "id": "P44",
+   "formula": "太 + adj + 了 vs 真 + adj",
+   "exampleHanzi": "太贵了！— 真便宜。",
+   "examplePinyin": "tài guì le! — zhēn piányi",
+   "exampleEn": "Too expensive! — Really cheap.",
+   "introduced": "2026-11-27",
+   "teachingPoint": "了 must close 太; 真+adj takes no 了"
+  },
+  {
+   "id": "P45",
+   "formula": "Subject + 觉得 + 很 + adj",
+   "exampleHanzi": "我今天觉得很忙。",
+   "examplePinyin": "wǒ jīntiān juéde hěn máng",
+   "exampleEn": "I feel very busy today.",
+   "introduced": "2026-11-27",
+   "teachingPoint": "opinion verb"
+  },
+  {
+   "id": "P46",
+   "formula": "最 + adj",
+   "exampleHanzi": "这个最好。",
+   "examplePinyin": "zhège zuì hǎo",
+   "exampleEn": "This one is the best.",
+   "introduced": "2026-11-27",
+   "teachingPoint": "degree ladder 很 < 非常 < 真 < 太…了 < 最"
+  },
+  {
+   "id": "P47",
+   "formula": "因为…所以…",
+   "exampleHanzi": "因为今天很忙，所以我不去商店了。",
+   "examplePinyin": "yīnwèi jīntiān hěn máng, suǒyǐ wǒ bù qù shāngdiàn le",
+   "exampleEn": "Because I'm busy today, I'm not going to the shop.",
+   "introduced": "2026-11-30",
+   "teachingPoint": "3+3 sandhi 所以 suóyǐ"
+  },
+  {
+   "id": "P48",
+   "formula": "先…再…",
+   "exampleHanzi": "我先起床，再吃饭。",
+   "examplePinyin": "wǒ xiān qǐchuáng, zài chī fàn",
+   "exampleEn": "I get up first, then eat.",
+   "introduced": "2026-11-30",
+   "teachingPoint": "再 = again/then"
+  },
+  {
+   "id": "P49",
+   "formula": "别 + verb / …吧",
+   "exampleHanzi": "别看电视了，我们一起去看电影吧。",
+   "examplePinyin": "bié kàn diànshì le, wǒmen yìqǐ qù kàn diànyǐng ba",
+   "exampleEn": "Don't watch TV; let's go see a film.",
+   "introduced": "2026-11-30",
+   "teachingPoint": "prohibition + suggestion"
+  },
+  {
+   "id": "P50",
+   "formula": "place + 上 / 里",
+   "exampleHanzi": "猫在桌子上睡觉。",
+   "examplePinyin": "māo zài zhuōzi shàng shuìjiào",
+   "exampleEn": "The cat sleeps on the table.",
+   "introduced": "2026-12-01",
+   "teachingPoint": "上/下/里 are position suffixes"
+  },
+  {
+   "id": "P51",
+   "formula": "你呢？ echo question",
+   "exampleHanzi": "我在学校学习汉语，你呢？",
+   "examplePinyin": "wǒ zài xuéxiào xuéxí Hànyǔ, nǐ ne?",
+   "exampleEn": "I study Chinese at school; and you?",
+   "introduced": "2026-12-01",
+   "teachingPoint": "echo-question particle"
+  },
+  {
+   "id": "P52",
+   "formula": "会…吗 / 想…吗 yes-no replies",
+   "exampleHanzi": "你想坐出租车吗？— 我想。",
+   "examplePinyin": "nǐ xiǎng zuò chūzūchē ma? — wǒ xiǎng",
+   "exampleEn": "Do you want to take a taxi? — Yes, I do.",
+   "introduced": "2026-12-01",
+   "teachingPoint": "reply with the modal itself"
+  }
+ ],
+ "traps": [
+  {
+   "id": "T01",
+   "tags": [
+    "L1",
+    "R1"
+   ],
+   "contrast": "他 tā vs 她 tā",
+   "rule": "Exact homophone; 3rd-person gender decided by verb/noun context, not sound."
+  },
+  {
+   "id": "T02",
+   "tags": [
+    "L1",
+    "R1"
+   ],
+   "contrast": "四 sì / 十 shí / 是 shì",
+   "rule": "Core tone discrimination family; 九 jiǔ vs 十 shí second pair."
+  },
+  {
+   "id": "T03",
+   "tags": [
+    "L1"
+   ],
+   "contrast": "快 kuài (fast) vs 块 kuài (money)",
+   "rule": "Perfect homophone: 五块钱 (price) vs 出租车很快 (speed) — picture/reply context decides."
+  },
+  {
+   "id": "T04",
+   "tags": [
+    "L1"
+   ],
+   "contrast": "做 zuò vs 坐 zuò",
+   "rule": "Exact homophone; 做+task vs 坐+vehicle. Top L1 listening trap on the syllabus."
+  },
+  {
+   "id": "T05",
+   "tags": [
+    "L2"
+   ],
+   "contrast": "怎么 / 哪儿 / 几点 / 什么时候 / 怎么样 reply triple+",
+   "rule": "怎么→method (坐车去), 哪儿→place, 几点→clock, 什么时候→broad time, 怎么样→很+adj. Highest-yield L2 trap."
+  },
+  {
+   "id": "T06",
+   "tags": [
+    "L2",
+    "R2"
+   ],
+   "contrast": "会…吗 → 会/不会; 有…吗 → 有/没有; 认识…吗 → 认识/不认识; 知道…吗 → 知道/不知道",
+   "rule": "Reply must echo the question's predicate, never give a place/time."
+  },
+  {
+   "id": "T07",
+   "tags": [
+    "L2",
+    "R2"
+   ],
+   "contrast": "多少钱 → price; 谁 → person; 号码 → number; 生日 → date",
+   "rule": "Printed decoys are wrong answer categories (place, time, person)."
+  },
+  {
+   "id": "T08",
+   "tags": [
+    "L1",
+    "R1"
+   ],
+   "contrast": "在 vs 去 vs 回",
+   "rule": "在 = location, 去 = movement to new place, 回 = return to familiar place; 回家 fixed, 去家 invalid."
+  },
+  {
+   "id": "T09",
+   "tags": [
+    "L1",
+    "R1"
+   ],
+   "contrast": "吃 vs 喝; 看 vs 听; 打 + 电话",
+   "rule": "Frozen verb-object collocations; L1 picture hinges on the object."
+  },
+  {
+   "id": "T10",
+   "tags": [
+    "R3"
+   ],
+   "contrast": "也 / 都 / 和 placement",
+   "rule": "也/都 after subject before verb; 和 joins two nouns only, never two clauses."
+  },
+  {
+   "id": "T11",
+   "tags": [
+    "R3"
+   ],
+   "contrast": "的 closes 是+colour+的",
+   "rule": "Omission sounds cut off; 的/是 used as distractors."
+  },
+  {
+   "id": "T12",
+   "tags": [
+    "R3"
+   ],
+   "contrast": "Degree ladder 很 / 非常 / 真 / 太…了 / 最",
+   "rule": "太 requires 了; 真+adj takes no 了; 很 mandatory in bare-adjective statements."
+  },
+  {
+   "id": "T13",
+   "tags": [
+    "R3"
+   ],
+   "contrast": "因为…所以… vs 但是",
+   "rule": "Cause→result pair must stay together; 但是 flips logic."
+  },
+  {
+   "id": "T14",
+   "tags": [
+    "R3"
+   ],
+   "contrast": "上 / 下 / 里 suffix",
+   "rule": "Missing or swapped position suffix is the R3 distractor design."
+  },
+  {
+   "id": "T15",
+   "tags": [
+    "R3"
+   ],
+   "contrast": "认识 + person vs 知道 + fact",
+   "rule": "Semantic argument type, not tone."
+  },
+  {
+   "id": "T16",
+   "tags": [
+    "R4"
+   ],
+   "contrast": "Two-subject attribution",
+   "rule": "★ questions ask about one of two people; first-mentioned subject is the usual decoy."
+  },
+  {
+   "id": "T17",
+   "tags": [
+    "R4"
+   ],
+   "contrast": "Time-shift decoy (上午 / 下午 / 早上)",
+   "rule": "Reading comprehension hinges on which subject has which time."
+  },
+  {
+   "id": "T18",
+   "tags": [
+    "R3"
+   ],
+   "contrast": "Measure words 个 / 口 / 只 / 杯",
+   "rule": "个 generic, 口 family, 只 animals & paired body parts, 杯 drinks."
+  },
+  {
+   "id": "T19",
+   "tags": [
+    "L1",
+    "R1"
+   ],
+   "contrast": "早上 vs 上午",
+   "rule": "Register/precision pair; audio may use either, reading items distinguish them."
+  },
+  {
+   "id": "T20",
+   "tags": [
+    "L2"
+   ],
+   "contrast": "什么时候 vs 几点",
+   "rule": "什么时候 accepts broad time (下午/明天); 几点 requires a clock reading."
+  },
+  {
+   "id": "T21",
+   "tags": [
+    "L1",
+    "R1"
+   ],
+   "contrast": "汉语 Hànyǔ vs 英语 Yīngyǔ",
+   "rule": "Both end 3rd-tone yǔ; first syllable decides."
+  },
+  {
+   "id": "T22",
+   "tags": [
+    "L1",
+    "R1"
+   ],
+   "contrast": "红 hóng vs 黑 hēi",
+   "rule": "2nd vs 1st tone colour pair."
+  },
+  {
+   "id": "T23",
+   "tags": [
+    "R3"
+   ],
+   "contrast": "时间 vs 时候 vs 几点",
+   "rule": "时间 = amount of time (没有时间), 时候 = moment (什么时候), 几点 = clock."
+  },
+  {
+   "id": "T24",
+   "tags": [
+    "L2"
+   ],
+   "contrast": "不客气 vs 没关系; 谢谢 vs 对不起",
+   "rule": "Response pairs must be drilled as exchanges."
+  }
+ ],
+ "sessions": [
+  {
+   "date": "2026-10-27",
+   "newWords": 8,
+   "bandId": "band-018-025"
+  },
+  {
+   "date": "2026-10-28",
+   "newWords": 8,
+   "bandId": "band-026-033"
+  },
+  {
+   "date": "2026-10-29",
+   "newWords": 8,
+   "bandId": "band-034-041"
+  },
+  {
+   "date": "2026-10-30",
+   "newWords": 8,
+   "bandId": "band-042-049"
+  },
+  {
+   "date": "2026-11-02",
+   "newWords": 8,
+   "bandId": "band-050-057"
+  },
+  {
+   "date": "2026-11-03",
+   "newWords": 8,
+   "bandId": "band-058-065"
+  },
+  {
+   "date": "2026-11-04",
+   "newWords": 8,
+   "bandId": "band-066-073"
+  },
+  {
+   "date": "2026-11-05",
+   "newWords": 8,
+   "bandId": "band-074-081"
+  },
+  {
+   "date": "2026-11-06",
+   "newWords": 8,
+   "bandId": "band-082-089"
+  },
+  {
+   "date": "2026-11-09",
+   "newWords": 5,
+   "bandId": "band-090-094"
+  },
+  {
+   "date": "2026-11-11",
+   "newWords": 8,
+   "bandId": "band-095-102"
+  },
+  {
+   "date": "2026-11-12",
+   "newWords": 8,
+   "bandId": "band-103-110"
+  },
+  {
+   "date": "2026-11-13",
+   "newWords": 8,
+   "bandId": "band-111-118"
+  },
+  {
+   "date": "2026-11-16",
+   "newWords": 8,
+   "bandId": "band-119-126"
+  },
+  {
+   "date": "2026-11-17",
+   "newWords": 8,
+   "bandId": "band-127-134"
+  },
+  {
+   "date": "2026-11-18",
+   "newWords": 8,
+   "bandId": "band-135-142"
+  },
+  {
+   "date": "2026-11-19",
+   "newWords": 8,
+   "bandId": "band-143-150"
+  },
+  {
+   "date": "2026-11-20",
+   "newWords": 8,
+   "bandId": "band-151-158"
+  },
+  {
+   "date": "2026-11-23",
+   "newWords": 8,
+   "bandId": "band-159-166"
+  },
+  {
+   "date": "2026-11-24",
+   "newWords": 8,
+   "bandId": "band-167-174"
+  },
+  {
+   "date": "2026-11-25",
+   "newWords": 8,
+   "bandId": "band-175-182"
+  },
+  {
+   "date": "2026-11-26",
+   "newWords": 8,
+   "bandId": "band-183-190"
+  },
+  {
+   "date": "2026-11-27",
+   "newWords": 8,
+   "bandId": "band-191-198"
+  },
+  {
+   "date": "2026-11-30",
+   "newWords": 8,
+   "bandId": "band-199-206"
+  },
+  {
+   "date": "2026-12-01",
+   "newWords": 8,
+   "bandId": "band-207-214"
+  },
+  {
+   "date": "2026-12-09",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-10",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-11",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-14",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-15",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-16",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-17",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-18",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-21",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-22",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-23",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-24",
+   "newWords": 0,
+   "bandId": null
+  }
+ ]
+}

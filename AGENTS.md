@@ -4,7 +4,7 @@ Handover notes for any coding agent working on this repo. Read this first, then 
 
 ## What the app is
 
-课猫 Echo is a free speaking-practice app for **English and Chinese**, built for two groups: people in China learning English (the main market), and English speakers, many in the USA, learning Chinese. One sentence card at a time: **Hear it** plays a recorded clip, **Say it** records the learner and marks matched words (English) or pinyin syllables (Chinese). Scoring is a count of matches, never an accent percentage. 1.3.0 has five tabs at the bottom: **Home, Puzzles, Learn, Watch, More**. Around the lessons there are puzzles, word games, a coach, role-plays, study courses, animated shows, friends and challenges, and Translate. **Echo Plus** is an optional Google Play purchase.
+课猫 Echo is a free speaking-practice app for **English and Chinese**, built for two groups: people in China learning English (the main market), and English speakers, many in the USA, learning Chinese. One sentence card at a time: **Hear it** plays a recorded clip, **Say it** records the learner and marks matched words (English) or pinyin syllables (Chinese). Scoring is a count of matches, never an accent percentage. 1.3.0 has five tabs at the bottom: **Home, Puzzles, Learn, Watch, More**. Around the lessons there are puzzles, word games, a coach, role-plays, study courses, animated shows, friends and challenges, the HSK 1 course (Learn tab, Chinese learners only), and Translate. **Echo Plus** is an optional Google Play purchase.
 
 - Owner's goal: a polished **Google Play** app (closed testing first), and later Chinese Android stores.
 - Package `com.ayk.echo`. Current version **1.4.0 / versionCode 11** (iPhone: 1.4.0, build 11).
@@ -16,10 +16,11 @@ Handover notes for any coding agent working on this repo. Read this first, then 
 - Speech recognition: **Whisper in the browser** via `@xenova/transformers` (ONNX, WASM, 1 thread). No cloud APIs, no keys. Weights are vendored under `public/models/Xenova/`.
 - Hear it: pre-generated MP3s in `public/audio/{en,zh}/NNN.mp3` (`scripts/generate-audio.py`). Voices for every clip: `scripts/echo_voices.py`.
 - Role-play, course and coach clips: `public/audio/coach/{en,zh}/<fnv1a of the text>.mp3` (`scripts/generate-coach-audio.py`).
+- HSK 1 clips: `public/audio/hsk/<fnv1a of the text>.mp3` (`scripts/generate-hsk-audio.py`), played at the exam's pace (`HSK_PACE`).
 - iPhone: Capacitor 8 shell in `ios/`, built on GitHub's Macs. Read `docs/ios.md`.
 - Android: Capacitor 8 shell in `android/` (local notifications, haptics, app/Back button, Google Play Billing through `@capgo/native-purchases`).
 - Friends server: `server/` (plain `Request` → `Response`, Postgres), served by `api/echo.ts` on Vercel or `server/node.ts` anywhere. Closed until `DATABASE_URL` exists. See `docs/friends-server.md`.
-- Tests: Vitest (`tests/`), ~290 tests. `tests/community.test.ts` runs the real SQL on PGlite. PWA via vite-plugin-pwa (web only, not in the Capacitor build).
+- Tests: Vitest (`tests/`), ~330 tests. `tests/community.test.ts` runs the real SQL on PGlite. PWA via vite-plugin-pwa (web only, not in the Capacitor build).
 
 ## Commands
 
@@ -53,6 +54,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 | Puzzles | `src/puzzles/` (`puzzles.ts` makes the six kinds, `store.ts` rating + daily limits, `daily.ts` daily puzzle), `src/components/PuzzlePanel.tsx`, `src/components/play/PuzzleCard.tsx`, `PuzzlePlay.tsx` |
 | Puzzle trail | `src/puzzles/trail.ts` (4 right answers = 1 step, 12 steps = 1 region, nothing extra saved), `src/components/play/TrailPlay.tsx`, `src/motion/TrailArt.tsx`; trial offer after a step: `src/plus/trial.ts`, `terms.ts`, `src/components/TrialOffer.tsx` |
 | Coach | `src/coach/` (`plan.ts` builds a run, `memory.ts` when a line is due, `tips.ts`, `useVoiceTurn.ts` hear/say for any line), `src/components/CoachPanel.tsx`, `src/components/play/CoachRun.tsx` |
+| HSK 1 | `src/hsk/` (engine), `src/components/hsk/` (screens, loaded when opened), `src/hsk.css`, `docs/hsk1.md` |
 | Echo Plus | `src/plus/plans.ts` (product ids, what is free), `src/plus/store.ts` (Google Play), `src/components/PlusSheet.tsx`, `docs/echo-plus.md` |
 | Seals, wardrobe, Back button | `src/ui/seals.ts`, `src/ui/wardrobe.ts`, `src/ui/back.ts` |
 | Motion pieces | `src/motion/` (ink burst, rolling number, incense timer, tone curve, scene art) |
@@ -71,6 +73,14 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 - The trail is our own: the cat, a stone path, Chinese scenery, red seals. The owner showed another app's puzzle map as the idea. Do not copy its art.
 - The trial offer shows only what the store reports for that person, at most once a day, never on the website. The terms under the button are required by both stores.
 - The free limit is still 10 rated puzzles a day.
+
+## HSK 1 course (after 1.4.0, version not bumped)
+
+- Read `docs/hsk1.md` first: files, rules, and how to change the content.
+- The curriculum came from the owner's coach export. Its files were named "EXHO", a typo for Echo. Never use that name.
+- The original export has the owner's study diary and PC paths. Do not commit it: this repo is public. `scripts/import-hsk.mjs` takes what the app needs.
+- The export had no example sentences. All of `hsk1-bank.json` was written for Echo. Have a native speaker look at it when you can.
+- `lifetimeCompletions` in `streak.ts` now keeps a stored count as it is. A day can count (finished HSK lesson) with no clear lines.
 
 ## 1.3.0 — new Home, word games, friends, Watch, two editions (merged to `main` 2026-12-25)
 
@@ -168,6 +178,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 - Android notification channel is `echo-practice-v2`; Android can't change a channel's sound after creation — use a new channel id if you change it.
 - Never use `USE_EXACT_ALARM` (Play rejects it for this kind of app); the reminder uses `SCHEDULE_EXACT_ALARM`.
 - Signing keystore and passwords are **not** in the repo; release builds happen on the owner's machine.
+- After editing `hsk1-bank.json`, run `scripts/generate-hsk-audio.py`. `tests/hsk.test.ts` fails if a clip is missing.
 - After editing role-plays or courses, run `scripts/generate-coach-audio.py` too. `tests/coach.test.ts` fails if a clip is missing.
 - An effect must not return what a browser call returns: write `useEffect(() => { node.scrollIntoView(); }, [])` with braces. Newer Chrome returns a promise there, and React crashes when it tries to call it.
 - Every screen that opens over the tabs must call `useBack` (`src/ui/back.ts`), or Android Back will skip it.

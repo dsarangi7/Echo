@@ -1,0 +1,3353 @@
+{
+ "glue": [
+  [
+   "我们",
+   "wǒmen",
+   "we, us"
+  ],
+  [
+   "他们",
+   "tāmen",
+   "they, them"
+  ],
+  [
+   "了",
+   "le",
+   "particle: a change, or closes 太…了"
+  ],
+  [
+   "今年",
+   "jīnnián",
+   "this year"
+  ],
+  [
+   "王",
+   "Wáng",
+   "Wang (a surname)"
+  ],
+  [
+   "李",
+   "Lǐ",
+   "Li (a surname)"
+  ],
+  [
+   "王明",
+   "Wáng Míng",
+   "Wang Ming (a name)"
+  ],
+  [
+   "李月",
+   "Lǐ Yuè",
+   "Li Yue (a name)"
+  ],
+  [
+   "李明",
+   "Lǐ Míng",
+   "Li Ming (a name)"
+  ],
+  [
+   "杯",
+   "bēi",
+   "measure word for drinks"
+  ]
+ ],
+ "firstBand": [
+  1,
+  11,
+  14,
+  15,
+  12,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  16,
+  17,
+  13
+ ],
+ "kinds": {
+  "day": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   14,
+   15,
+   16,
+   17
+  ],
+  "people": [
+   18,
+   19,
+   20,
+   21,
+   38,
+   44,
+   45,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   119,
+   120,
+   121,
+   149
+  ],
+  "number": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   34,
+   35,
+   36,
+   37,
+   69
+  ],
+  "ask": [
+   12,
+   32,
+   63,
+   83,
+   110,
+   169
+  ],
+  "phrase": [
+   23,
+   41,
+   46,
+   47,
+   48,
+   49,
+   192,
+   211
+  ],
+  "small": [
+   39,
+   50,
+   170,
+   171,
+   172,
+   199,
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   210,
+   147,
+   193,
+   146
+  ],
+  "time": [
+   10,
+   58,
+   59,
+   60,
+   61,
+   66,
+   67,
+   68,
+   70,
+   74,
+   75,
+   76,
+   77,
+   176,
+   13
+  ],
+  "verb": [
+   24,
+   25,
+   40,
+   42,
+   43,
+   71,
+   72,
+   82,
+   87,
+   89,
+   90,
+   92,
+   94,
+   95,
+   96,
+   103,
+   113,
+   118,
+   141,
+   142,
+   143,
+   148,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   167,
+   175,
+   177,
+   179,
+   180,
+   181,
+   182,
+   190,
+   191,
+   197
+  ],
+  "food": [
+   73,
+   78,
+   79,
+   80,
+   81,
+   124,
+   125,
+   126,
+   129,
+   130,
+   131,
+   132,
+   133,
+   212
+  ],
+  "place": [
+   51,
+   84,
+   85,
+   86,
+   107,
+   108,
+   109,
+   122,
+   138,
+   207,
+   208,
+   209
+  ],
+  "thing": [
+   33,
+   62,
+   64,
+   65,
+   88,
+   91,
+   93,
+   97,
+   98,
+   99,
+   100,
+   104,
+   105,
+   106,
+   111,
+   112,
+   123,
+   134,
+   135,
+   136,
+   137,
+   139,
+   140,
+   144,
+   145,
+   184,
+   185,
+   186,
+   214
+  ],
+  "adj": [
+   22,
+   101,
+   102,
+   114,
+   115,
+   116,
+   117,
+   150,
+   168,
+   173,
+   174,
+   178,
+   183,
+   187,
+   188,
+   189,
+   194,
+   195,
+   196,
+   198
+  ],
+  "body": [
+   159,
+   160,
+   161,
+   162,
+   163,
+   164,
+   165,
+   166
+  ],
+  "animal": [
+   127,
+   128,
+   213
+  ]
+ },
+ "alike": [
+  [
+   1,
+   13
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   74,
+   75
+  ],
+  [
+   76,
+   75
+  ],
+  [
+   96,
+   94
+  ],
+  [
+   180,
+   190
+  ],
+  [
+   73,
+   132
+  ],
+  [
+   59,
+   145
+  ],
+  [
+   70,
+   176
+  ],
+  [
+   10,
+   61
+  ],
+  [
+   167,
+   181
+  ],
+  [
+   194,
+   196
+  ],
+  [
+   195,
+   196
+  ],
+  [
+   90,
+   180
+  ],
+  [
+   25,
+   43
+  ],
+  [
+   193,
+   207
+  ],
+  [
+   104,
+   111
+  ],
+  [
+   82,
+   191
+  ],
+  [
+   139,
+   144
+  ],
+  [
+   42,
+   211
+  ],
+  [
+   20,
+   21
+  ],
+  [
+   62,
+   164
+  ],
+  [
+   63,
+   12
+  ],
+  [
+   154,
+   155
+  ],
+  [
+   23,
+   192
+  ],
+  [
+   22,
+   150
+  ],
+  [
+   86,
+   73
+  ],
+  [
+   74,
+   76
+  ],
+  [
+   204,
+   203
+  ]
+ ],
+ "examples": {
+  "1": "今天 星期 几 ？ | What day of the week is it today?",
+  "2": "今天 星期一 。 | Today is Monday.",
+  "3": "明天 星期二 。 | Tomorrow is Tuesday.",
+  "4": "昨天 星期三 。 | Yesterday was Wednesday.",
+  "5": "今天 星期四 。 | Today is Thursday.",
+  "6": "明天 星期五 。 | Tomorrow is Friday.",
+  "7": "后天 星期六 。 | The day after tomorrow is Saturday.",
+  "8": "明天 星期日 。 | Tomorrow is Sunday.",
+  "9": "今天 星期天 。 | Today is Sunday.",
+  "10": "两 天 。 | Two days.",
+  "11": "今天 星期一 。 | Today is Monday.",
+  "12": "明天 星期 几 ？ | What day of the week is it tomorrow?",
+  "13": "今天 礼拜 几 ？ | What day of the week is it today?",
+  "14": "明天 星期三 。 | Tomorrow is Wednesday.",
+  "15": "昨天 星期二 。 | Yesterday was Tuesday.",
+  "16": "后天 星期五 。 | The day after tomorrow is Friday.",
+  "17": "前天 星期四 。 | The day before yesterday was Thursday.",
+  "18": "我 很 好 。 | I am well.",
+  "19": "你 是 谁 ？ | Who are you?",
+  "20": "他 是 谁 ？ | Who is he?",
+  "21": "她 很 好 。 | She is well.",
+  "22": "我 今天 很 好 。 | I am well today.",
+  "23": "你好 ！ 我 叫 王明 。 | Hello! My name is Wang Ming.",
+  "24": "他 是 王明 。 | He is Wang Ming.",
+  "25": "她 叫 李月 。 | Her name is Li Yue.",
+  "26": "一 ， 二 ， 三 ！ | One, two, three!",
+  "27": "二 ， 四 ， 六 。 | Two, four, six.",
+  "28": "三 天 。 | Three days.",
+  "29": "四 天 。 | Four days.",
+  "30": "五 天 。 | Five days.",
+  "31": "六 天 。 | Six days.",
+  "32": "这 是 什么 ？ | What is this?",
+  "33": "你 叫 什么 名字 ？ | What is your name?",
+  "34": "一 个 星期 有 七 天 。 | There are seven days in a week.",
+  "35": "今天 有 八 个 人 。 | There are eight people today.",
+  "36": "明天 有 九 个 人 。 | There will be nine people tomorrow.",
+  "37": "我 有 十 天 。 | I have ten days.",
+  "38": "他 是 好 人 。 | He is a good person.",
+  "39": "今天 有 三 个 人 。 | There are three people today.",
+  "40": "一 个 星期 有 几 天 ？ | How many days are there in a week?",
+  "41": "谢谢 你 ！ | Thank you!",
+  "42": "请 叫 我 王明 。 | Please call me Wang Ming.",
+  "43": "我 姓 王 。 | My surname is Wang.",
+  "44": "王 先生 ， 你好 ！ | Hello, Mr. Wang!",
+  "45": "她 是 李 小姐 。 | She is Miss Li.",
+  "46": "谢谢 你 ！ 不客气 。 | Thank you! You're welcome.",
+  "47": "王 先生 ， 再见 ！ | Goodbye, Mr. Wang!",
+  "48": "对不起 ， 我 不 姓 王 。 | Sorry, my surname is not Wang.",
+  "49": "对不起 ！ 没关系 。 | Sorry! It's OK.",
+  "50": "你 好 吗 ？ | How are you?",
+  "51": "这 是 我 家 。 | This is my home.",
+  "52": "我 爸爸 姓 王 。 | My dad's surname is Wang.",
+  "53": "她 是 我 妈妈 。 | She is my mum.",
+  "54": "我 有 一 个 哥哥 。 | I have one older brother.",
+  "55": "他 有 两 个 姐姐 。 | He has two older sisters.",
+  "56": "你 有 弟弟 吗 ？ | Do you have a younger brother?",
+  "57": "他 妹妹 叫 李月 。 | His younger sister is called Li Yue.",
+  "58": "今天 几 月 几 号 ？ | What is the date today?",
+  "59": "明天 是 五 号 。 | Tomorrow is the fifth.",
+  "60": "一 年 有 十 二 个 月 。 | There are twelve months in a year.",
+  "61": "我 弟弟 六 岁 。 | My younger brother is six.",
+  "62": "我 家 有 四 口 人 。 | There are four people in my family.",
+  "63": "今天 有 多少 人 ？ | How many people are there today?",
+  "64": "这个 多少 钱 ？ | How much is this?",
+  "65": "这个 二 十 块 钱 。 | This is twenty yuan.",
+  "66": "现在 几 点 ？ | What time is it now?",
+  "67": "现在 三 点 。 | It is three o'clock now.",
+  "68": "现在 八 点 二 十 分 。 | It is 8:20 now.",
+  "69": "现在 九 点 半 。 | It is half past nine now.",
+  "70": "你 什么 时候 吃 饭 ？ | When do you eat?",
+  "71": "我们 六 点 吃 饭 。 | We eat at six.",
+  "72": "你 喝 什么 ？ | What will you drink?",
+  "73": "爸爸 十 二 点 吃 饭 。 | Dad eats at twelve.",
+  "74": "我 早上 七 点 吃 饭 。 | I eat at seven in the morning.",
+  "75": "她 上午 十 点 喝 咖啡 。 | She drinks coffee at ten in the morning.",
+  "76": "我们 中午 十 二 点 吃 饭 。 | We eat at twelve noon.",
+  "77": "妈妈 下午 三 点 喝 茶 。 | Mum drinks tea at three in the afternoon.",
+  "78": "我 早上 喝 咖啡 。 | I drink coffee in the morning.",
+  "79": "请 喝 茶 。 | Please have some tea.",
+  "80": "弟弟 喝 水 。 | My younger brother drinks water.",
+  "81": "你 吃 什么 菜 ？ | Which dish will you have?",
+  "82": "我 爸爸 在 家 。 | My dad is at home.",
+  "83": "你 在 哪儿 ？ | Where are you?",
+  "84": "妹妹 在 学校 。 | My younger sister is at school.",
+  "85": "商店 在 哪儿 ？ | Where is the shop?",
+  "86": "我们 中午 去 饭馆 吃 饭 。 | We go to a restaurant to eat at noon.",
+  "87": "我 去 商店 买 水 。 | I am going to the shop to buy water.",
+  "88": "妈妈 去 买 东西 。 | Mum is going to buy some things.",
+  "89": "你 去 哪儿 ？ | Where are you going?",
+  "90": "她 在 家 看 电视 。 | She watches TV at home.",
+  "91": "爸爸 下午 看 电视 。 | Dad watches TV in the afternoon.",
+  "92": "你 听 什么 ？ | What are you listening to?",
+  "93": "姐姐 在 家 听 音乐 。 | My older sister listens to music at home.",
+  "94": "妹妹 不 说话 。 | My younger sister is not talking.",
+  "95": "他 会 说 汉语 。 | He can speak Chinese.",
+  "96": "你 说 什么 ？ | What did you say?",
+  "97": "你 会 说 汉语 吗 ？ | Can you speak Chinese?",
+  "98": "我 在 家 看 书 。 | I read at home.",
+  "99": "我们 去 看 电影 。 | We are going to see a film.",
+  "100": "今天 天气 很 好 。 | The weather is good today.",
+  "101": "今天 很 热 。 | It is hot today.",
+  "102": "昨天 天气 很 冷 。 | The weather was cold yesterday.",
+  "103": "我 坐 车 去 学校 。 | I go to school by car.",
+  "104": "我 家 有 车 。 | My family has a car.",
+  "105": "她 坐 火车 去 北京 。 | She goes to Beijing by train.",
+  "106": "王 先生 坐 飞机 去 北京 。 | Mr. Wang goes to Beijing by plane.",
+  "107": "医院 在 哪儿 ？ | Where is the hospital?",
+  "108": "我 家 在 北京 。 | My home is in Beijing.",
+  "109": "火车站 怎么 走 ？ | How do I get to the railway station?",
+  "110": "你 怎么 去 学校 ？ | How do you get to school?",
+  "111": "我们 坐 出租车 去 医院 。 | We take a taxi to the hospital.",
+  "112": "弟弟 坐 公共汽车 去 学校 。 | My younger brother goes to school by bus.",
+  "113": "你 会 开 车 吗 ？ | Can you drive?",
+  "114": "火车 很 快 。 | The train is fast.",
+  "115": "公共汽车 很 慢 。 | The bus is slow.",
+  "116": "出租车 很 贵 。 | Taxis are expensive.",
+  "117": "这个 菜 很 便宜 。 | This dish is cheap.",
+  "118": "我 想 喝 茶 。 | I would like some tea.",
+  "119": "她 是 我 的 老师 。 | She is my teacher.",
+  "120": "我 是 学生 。 | I am a student.",
+  "121": "他 是 我 同学 。 | He is my classmate.",
+  "122": "王 老师 是 中国 人 。 | Teacher Wang is Chinese.",
+  "123": "你 会 说 英语 吗 ？ | Can you speak English?",
+  "124": "我 想 买 苹果 。 | I want to buy apples.",
+  "125": "妹妹 早上 喝 牛奶 。 | My younger sister drinks milk in the morning.",
+  "126": "我 早上 吃 一 个 鸡蛋 。 | I eat an egg in the morning.",
+  "127": "我 家 有 一 只 猫 。 | We have a cat at home.",
+  "128": "他 有 两 只 狗 。 | He has two dogs.",
+  "129": "商店 有 水果 吗 ？ | Does the shop have fruit?",
+  "130": "香蕉 很 便宜 。 | Bananas are cheap.",
+  "131": "我 想 吃 西瓜 。 | I want to eat watermelon.",
+  "132": "她 不 吃 米饭 。 | She doesn't eat rice.",
+  "133": "爸爸 想 吃 面条 。 | Dad wants to eat noodles.",
+  "134": "这个 杯子 很 贵 。 | This cup is expensive.",
+  "135": "我 的 房间 有 桌子 。 | There is a desk in my room.",
+  "136": "这个 椅子 很 好 。 | This chair is good.",
+  "137": "我 的 床 很 好 。 | My bed is good.",
+  "138": "你 的 房间 在 哪儿 ？ | Where is your room?",
+  "139": "这 是 谁 的 电话 ？ | Whose telephone is this?",
+  "140": "我 的 电脑 很 慢 。 | My computer is slow.",
+  "141": "弟弟 在 房间 睡觉 。 | My younger brother is sleeping in his room.",
+  "142": "你 几 点 起床 ？ | What time do you get up?",
+  "143": "我 下午 打 电话 。 | I will make a phone call this afternoon.",
+  "144": "这个 手机 多少 钱 ？ | How much is this mobile phone?",
+  "145": "你 的 电话 号码 是 多少 ？ | What is your phone number?",
+  "146": "我 每天 六 点 半 起床 。 | I get up at half past six every day.",
+  "147": "她 常常 喝 咖啡 。 | She often drinks coffee.",
+  "148": "弟弟 在 家 玩 。 | My younger brother is playing at home.",
+  "149": "我 有 三 个 朋友 。 | I have three friends.",
+  "150": "我 今天 很 高兴 。 | I am happy today.",
+  "151": "我 朋友 明天 来 北京 。 | My friend is coming to Beijing tomorrow.",
+  "152": "你 找 谁 ？ | Who are you looking for?",
+  "153": "你 下午 做 什么 ？ | What are you doing this afternoon?",
+  "154": "我 不 知道 他 的 名字 。 | I don't know his name.",
+  "155": "我 认识 王 老师 。 | I know Teacher Wang.",
+  "156": "我们 在 学校 学习 汉语 。 | We study Chinese at school.",
+  "157": "妈妈 在 医院 工作 。 | Mum works at a hospital.",
+  "158": "你 去 问 老师 。 | Go and ask the teacher.",
+  "159": "我 的 头 很 热 。 | My head feels hot.",
+  "160": "你 的 头发 怎么 了 ？ | What happened to your hair?",
+  "161": "猫 有 两 只 眼睛 。 | A cat has two eyes.",
+  "162": "这 是 猫 的 耳朵 。 | This is the cat's ear.",
+  "163": "这 是 狗 的 鼻子 。 | This is the dog's nose.",
+  "164": "这 是 我 的 嘴 。 | This is my mouth.",
+  "165": "我 的 手 很 冷 。 | My hands are cold.",
+  "166": "猫 有 四 只 脚 。 | A cat has four feet.",
+  "167": "我 给 妈妈 打 电话 。 | I am calling Mum.",
+  "168": "你 的 房间 很 漂亮 。 | Your room is pretty.",
+  "169": "今天 天气 怎么样 ？ | How is the weather today?",
+  "170": "我 也 想 去 。 | I want to go too.",
+  "171": "我们 都 是 学生 。 | We are all students.",
+  "172": "我 和 妹妹 都 在 家 。 | My younger sister and I are both at home.",
+  "173": "北京 很 大 。 | Beijing is big.",
+  "174": "这个 房间 很 小 。 | This room is small.",
+  "175": "你 几 点 回 家 ？ | What time are you going home?",
+  "176": "你 明天 有 时间 吗 ？ | Do you have time tomorrow?",
+  "177": "我 想 在 家 休息 。 | I want to rest at home.",
+  "178": "爸爸 今天 很 忙 。 | Dad is busy today.",
+  "179": "请 等 一下 。 | Please wait a moment.",
+  "180": "再见 ， 明天 见 ！ | Goodbye, see you tomorrow!",
+  "181": "我 送 你 去 火车站 。 | I'll take you to the railway station.",
+  "182": "我 帮 妈妈 买 东西 。 | I help Mum buy things.",
+  "183": "我 哥哥 很 高 。 | My older brother is tall.",
+  "184": "她 的 衣服 很 漂亮 。 | Her clothes are pretty.",
+  "185": "我 的 裤子 是 黑 的 。 | My trousers are black.",
+  "186": "我 想 买 鞋 。 | I want to buy shoes.",
+  "187": "妹妹 的 衣服 是 红 的 。 | My younger sister's clothes are red.",
+  "188": "他 的 鞋 是 白 的 。 | His shoes are white.",
+  "189": "我 的 猫 是 黑 的 。 | My cat is black.",
+  "190": "我们 几 点 见面 ？ | What time shall we meet?",
+  "191": "你 住 在 哪儿 ？ | Where do you live?",
+  "192": "喂 ， 你好 ！ 你 找 谁 ？ | Hello! Who are you looking for?",
+  "193": "我 明天 再 来 。 | I will come again tomorrow.",
+  "194": "太 贵 了 ！ | Too expensive!",
+  "195": "你 的 猫 真 漂亮 ！ | Your cat is really pretty!",
+  "196": "今天 非常 冷 。 | It is extremely cold today.",
+  "197": "我 觉得 这个 很 好 。 | I think this one is good.",
+  "198": "这个 菜 最 便宜 。 | This dish is the cheapest.",
+  "199": "别 看 电视 了 。 | Stop watching TV.",
+  "200": "我们 去 吃 饭 吧 。 | Let's go and eat.",
+  "201": "我们 一起 去 看 电影 。 | We are going to see a film together.",
+  "202": "我 想 买 一些 水果 。 | I want to buy some fruit.",
+  "203": "因为 天气 很 冷 ， 所以 我 在 家 。 | Because the weather is cold, I am at home.",
+  "204": "因为 我 很 忙 ， 所以 我 不 去 。 | Because I am busy, I am not going.",
+  "205": "我 想 去 ， 但是 没有 时间 。 | I want to go, but I have no time.",
+  "206": "先 吃 饭 ， 再 喝 咖啡 。 | Eat first, then have coffee.",
+  "207": "猫 在 桌子 上 。 | The cat is on the table.",
+  "208": "狗 在 椅子 下 睡觉 。 | The dog is sleeping under the chair.",
+  "209": "妹妹 在 房间 里 玩 。 | My younger sister is playing in the room.",
+  "210": "我 喝 茶 ， 你 呢 ？ | I'll have tea, and you?",
+  "211": "请问 ， 火车站 怎么 走 ？ | Excuse me, how do I get to the railway station?",
+  "212": "我 今天 想 吃 鱼 。 | I want to eat fish today.",
+  "213": "我们 去 看 熊猫 吧 。 | Let's go and see the pandas.",
+  "214": "今天 是 我 的 生日 。 | Today is my birthday."
+ },
+ "pictures": [
+  {
+   "id": "weekday",
+   "why": "The number after 星期 is the day: 一 is Monday, 六 is Saturday. Sunday is 日 or 天.",
+   "lines": [
+    {
+     "zh": "今天 星期一 。",
+     "en": "Today is Monday.",
+     "pic": "cal:1"
+    },
+    {
+     "zh": "今天 星期二 。",
+     "en": "Today is Tuesday.",
+     "pic": "cal:2"
+    },
+    {
+     "zh": "今天 星期三 。",
+     "en": "Today is Wednesday.",
+     "pic": "cal:3"
+    },
+    {
+     "zh": "今天 星期四 。",
+     "en": "Today is Thursday.",
+     "pic": "cal:4"
+    },
+    {
+     "zh": "今天 星期五 。",
+     "en": "Today is Friday.",
+     "pic": "cal:5"
+    },
+    {
+     "zh": "今天 星期六 。",
+     "en": "Today is Saturday.",
+     "pic": "cal:6"
+    },
+    {
+     "zh": "今天 星期天 。",
+     "en": "Today is Sunday.",
+     "pic": "cal:7"
+    }
+   ]
+  },
+  {
+   "id": "days",
+   "why": "前天, 昨天, 今天, 明天, 后天 run in order, from two days ago to two days ahead.",
+   "lines": [
+    {
+     "zh": "今天",
+     "en": "today",
+     "pic": "strip:0"
+    },
+    {
+     "zh": "明天",
+     "en": "tomorrow",
+     "pic": "strip:1"
+    },
+    {
+     "zh": "昨天",
+     "en": "yesterday",
+     "pic": "strip:-1"
+    },
+    {
+     "zh": "后天",
+     "en": "the day after tomorrow",
+     "pic": "strip:2"
+    },
+    {
+     "zh": "前天",
+     "en": "the day before yesterday",
+     "pic": "strip:-2"
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "why": "The number comes first, then 个, then 人.",
+   "lines": [
+    {
+     "zh": "一 个 人",
+     "en": "one person",
+     "pic": "count:person:1"
+    },
+    {
+     "zh": "两 个 人",
+     "en": "two people",
+     "pic": "count:person:2"
+    },
+    {
+     "zh": "三 个 人",
+     "en": "three people",
+     "pic": "count:person:3"
+    },
+    {
+     "zh": "四 个 人",
+     "en": "four people",
+     "pic": "count:person:4"
+    },
+    {
+     "zh": "六 个 人",
+     "en": "six people",
+     "pic": "count:person:6"
+    }
+   ]
+  },
+  {
+   "id": "polite",
+   "why": "谢谢 thanks, 对不起 says sorry, 再见 is for leaving, 你好 is for meeting.",
+   "lines": [
+    {
+     "zh": "你好 ！",
+     "en": "Hello!",
+     "pic": "greet:hello"
+    },
+    {
+     "zh": "谢谢 ！",
+     "en": "Thank you!",
+     "pic": "greet:thanks"
+    },
+    {
+     "zh": "对不起 ！",
+     "en": "Sorry!",
+     "pic": "greet:sorry"
+    },
+    {
+     "zh": "再见 ！",
+     "en": "Goodbye!",
+     "pic": "greet:bye"
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "why": "哥哥 and 弟弟 are brothers, 姐姐 and 妹妹 are sisters. 哥哥 and 姐姐 are older than you.",
+   "lines": [
+    {
+     "zh": "这 是 我 爸爸 。",
+     "en": "This is my dad.",
+     "pic": "kin:dad"
+    },
+    {
+     "zh": "这 是 我 妈妈 。",
+     "en": "This is my mum.",
+     "pic": "kin:mum"
+    },
+    {
+     "zh": "这 是 我 哥哥 。",
+     "en": "This is my older brother.",
+     "pic": "kin:ge"
+    },
+    {
+     "zh": "这 是 我 姐姐 。",
+     "en": "This is my older sister.",
+     "pic": "kin:jie"
+    },
+    {
+     "zh": "这 是 我 弟弟 。",
+     "en": "This is my younger brother.",
+     "pic": "kin:boy"
+    },
+    {
+     "zh": "这 是 我 妹妹 。",
+     "en": "This is my younger sister.",
+     "pic": "kin:girl"
+    }
+   ]
+  },
+  {
+   "id": "date",
+   "why": "月 is the month and comes first. 号 is the day. Listen for 四 sì and 十 shí.",
+   "lines": [
+    {
+     "zh": "今天 四 月 五 号 。",
+     "en": "Today is April 5.",
+     "pic": "date:4:5"
+    },
+    {
+     "zh": "今天 五 月 四 号 。",
+     "en": "Today is May 4.",
+     "pic": "date:5:4"
+    },
+    {
+     "zh": "今天 十 月 四 号 。",
+     "en": "Today is October 4.",
+     "pic": "date:10:4"
+    },
+    {
+     "zh": "今天 四 月 十 号 。",
+     "en": "Today is April 10.",
+     "pic": "date:4:10"
+    },
+    {
+     "zh": "今天 十 月 十 号 。",
+     "en": "Today is October 10.",
+     "pic": "date:10:10"
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "why": "块 kuài counts money here. Listen for 四 sì and 十 shí, and for 十二 (12) and 二十 (20).",
+   "lines": [
+    {
+     "zh": "四 块 钱",
+     "en": "four yuan",
+     "pic": "price:4"
+    },
+    {
+     "zh": "十 块 钱",
+     "en": "ten yuan",
+     "pic": "price:10"
+    },
+    {
+     "zh": "十 二 块 钱",
+     "en": "twelve yuan",
+     "pic": "price:12"
+    },
+    {
+     "zh": "二 十 块 钱",
+     "en": "twenty yuan",
+     "pic": "price:20"
+    },
+    {
+     "zh": "九 块 钱",
+     "en": "nine yuan",
+     "pic": "price:9"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "why": "点 is the hour, 分 the minutes, and 半 is half past and always comes last.",
+   "lines": [
+    {
+     "zh": "现在 八 点 半 。",
+     "en": "It is half past eight now.",
+     "pic": "clock:8:30"
+    },
+    {
+     "zh": "现在 八 点 。",
+     "en": "It is eight o'clock now.",
+     "pic": "clock:8:0"
+    },
+    {
+     "zh": "现在 十 点 。",
+     "en": "It is ten o'clock now.",
+     "pic": "clock:10:0"
+    },
+    {
+     "zh": "现在 四 点 。",
+     "en": "It is four o'clock now.",
+     "pic": "clock:4:0"
+    },
+    {
+     "zh": "现在 两 点 半 。",
+     "en": "It is half past two now.",
+     "pic": "clock:2:30"
+    },
+    {
+     "zh": "现在 十 二 点 。",
+     "en": "It is twelve o'clock now.",
+     "pic": "clock:12:0"
+    },
+    {
+     "zh": "现在 十 点 二 十 分 。",
+     "en": "It is 10:20 now.",
+     "pic": "clock:10:20"
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "why": "The verb and its object decide it: 喝 goes with drinks, 吃 goes with food.",
+   "lines": [
+    {
+     "zh": "她 喝 茶 。",
+     "en": "She is drinking tea.",
+     "pic": "do:she:drink:tea"
+    },
+    {
+     "zh": "他 喝 咖啡 。",
+     "en": "He is drinking coffee.",
+     "pic": "do:he:drink:coffee"
+    },
+    {
+     "zh": "弟弟 喝 水 。",
+     "en": "My younger brother is drinking water.",
+     "pic": "do:boy:drink:water"
+    },
+    {
+     "zh": "妹妹 喝 牛奶 。",
+     "en": "My younger sister is drinking milk.",
+     "pic": "do:girl:drink:milk"
+    },
+    {
+     "zh": "她 吃 苹果 。",
+     "en": "She is eating an apple.",
+     "pic": "do:she:eat:apple"
+    },
+    {
+     "zh": "他 吃 鸡蛋 。",
+     "en": "He is eating an egg.",
+     "pic": "do:he:eat:egg"
+    },
+    {
+     "zh": "弟弟 吃 香蕉 。",
+     "en": "My younger brother is eating a banana.",
+     "pic": "do:boy:eat:banana"
+    },
+    {
+     "zh": "妹妹 吃 西瓜 。",
+     "en": "My younger sister is eating watermelon.",
+     "pic": "do:girl:eat:melon"
+    },
+    {
+     "zh": "爸爸 吃 面条 。",
+     "en": "Dad is eating noodles.",
+     "pic": "do:dad:eat:noodles"
+    },
+    {
+     "zh": "妈妈 吃 米饭 。",
+     "en": "Mum is eating rice.",
+     "pic": "do:mum:eat:rice"
+    },
+    {
+     "zh": "他 吃 鱼 。",
+     "en": "He is eating fish.",
+     "pic": "do:he:eat:fish"
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "why": "在 + place tells you where someone is. Listen for the place.",
+   "lines": [
+    {
+     "zh": "妹妹 在 学校 。",
+     "en": "My younger sister is at school.",
+     "pic": "at:girl:school"
+    },
+    {
+     "zh": "妈妈 在 商店 。",
+     "en": "Mum is at the shop.",
+     "pic": "at:mum:shop"
+    },
+    {
+     "zh": "他 在 饭馆 。",
+     "en": "He is at a restaurant.",
+     "pic": "at:he:restaurant"
+    },
+    {
+     "zh": "她 在 医院 。",
+     "en": "She is at the hospital.",
+     "pic": "at:she:hospital"
+    },
+    {
+     "zh": "爸爸 在 火车站 。",
+     "en": "Dad is at the railway station.",
+     "pic": "at:dad:station"
+    },
+    {
+     "zh": "弟弟 在 家 。",
+     "en": "My younger brother is at home.",
+     "pic": "at:boy:home"
+    }
+   ]
+  },
+  {
+   "id": "doing",
+   "why": "The object decides it: 看 goes with TV, books and films, 听 with music, 打 with 电话.",
+   "lines": [
+    {
+     "zh": "爸爸 看 电视 。",
+     "en": "Dad is watching TV.",
+     "pic": "do:dad:watch:tv"
+    },
+    {
+     "zh": "她 看 书 。",
+     "en": "She is reading.",
+     "pic": "do:she:read:book"
+    },
+    {
+     "zh": "他们 看 电影 。",
+     "en": "They are watching a film.",
+     "pic": "film"
+    },
+    {
+     "zh": "她 听 音乐 。",
+     "en": "She is listening to music.",
+     "pic": "do:she:listen:music"
+    },
+    {
+     "zh": "妈妈 打 电话 。",
+     "en": "Mum is on the phone.",
+     "pic": "do:mum:call:phone"
+    },
+    {
+     "zh": "弟弟 睡觉 。",
+     "en": "My younger brother is sleeping.",
+     "pic": "sleep:boy"
+    },
+    {
+     "zh": "他 起床 。",
+     "en": "He is getting up.",
+     "pic": "wake:he"
+    },
+    {
+     "zh": "妈妈 做 饭 。",
+     "en": "Mum is cooking.",
+     "pic": "do:mum:cook:pan"
+    },
+    {
+     "zh": "他 买 东西 。",
+     "en": "He is shopping.",
+     "pic": "do:he:buy:bag"
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "why": "The adjective decides it: 热 rè is hot, 冷 lěng is cold.",
+   "lines": [
+    {
+     "zh": "今天 很 热 。",
+     "en": "It is hot today.",
+     "pic": "sky:hot"
+    },
+    {
+     "zh": "今天 很 冷 。",
+     "en": "It is cold today.",
+     "pic": "sky:cold"
+    },
+    {
+     "zh": "今天 天气 很 好 。",
+     "en": "The weather is good today.",
+     "pic": "sky:fine"
+    }
+   ]
+  },
+  {
+   "id": "ride",
+   "why": "坐 + vehicle is to ride in it. 开车 is to drive.",
+   "lines": [
+    {
+     "zh": "她 坐 火车 。",
+     "en": "She is taking the train.",
+     "pic": "ride:she:train"
+    },
+    {
+     "zh": "他 坐 飞机 。",
+     "en": "He is taking a plane.",
+     "pic": "ride:he:plane"
+    },
+    {
+     "zh": "妈妈 坐 出租车 。",
+     "en": "Mum is taking a taxi.",
+     "pic": "ride:mum:taxi"
+    },
+    {
+     "zh": "弟弟 坐 公共汽车 。",
+     "en": "My younger brother is taking the bus.",
+     "pic": "ride:boy:bus"
+    },
+    {
+     "zh": "爸爸 开 车 。",
+     "en": "Dad is driving.",
+     "pic": "ride:dad:car"
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "why": "The adjective after 很 decides it. 快 kuài here is fast, not money.",
+   "lines": [
+    {
+     "zh": "这个 很 贵 。",
+     "en": "This is expensive.",
+     "pic": "adj:dear"
+    },
+    {
+     "zh": "这个 很 便宜 。",
+     "en": "This is cheap.",
+     "pic": "adj:cheap"
+    },
+    {
+     "zh": "车 很 快 。",
+     "en": "The car is fast.",
+     "pic": "adj:fast"
+    },
+    {
+     "zh": "车 很 慢 。",
+     "en": "The car is slow.",
+     "pic": "adj:slow"
+    },
+    {
+     "zh": "他 很 高 。",
+     "en": "He is tall.",
+     "pic": "adj:tall"
+    },
+    {
+     "zh": "他 很 忙 。",
+     "en": "He is busy.",
+     "pic": "adj:busy"
+    },
+    {
+     "zh": "她 很 高兴 。",
+     "en": "She is happy.",
+     "pic": "adj:happy"
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "why": "只 counts animals. Listen for the animal and for the number.",
+   "lines": [
+    {
+     "zh": "一 只 猫",
+     "en": "one cat",
+     "pic": "count:cat:1"
+    },
+    {
+     "zh": "两 只 猫",
+     "en": "two cats",
+     "pic": "count:cat:2"
+    },
+    {
+     "zh": "一 只 狗",
+     "en": "one dog",
+     "pic": "count:dog:1"
+    },
+    {
+     "zh": "三 只 狗",
+     "en": "three dogs",
+     "pic": "count:dog:3"
+    },
+    {
+     "zh": "一 只 熊猫",
+     "en": "one panda",
+     "pic": "count:panda:1"
+    },
+    {
+     "zh": "四 只 猫",
+     "en": "four cats",
+     "pic": "count:cat:4"
+    }
+   ]
+  },
+  {
+   "id": "things",
+   "why": "The word after 这是 decides it. 桌子, 椅子 and 杯子 all end in a light zi.",
+   "lines": [
+    {
+     "zh": "这 是 桌子 。",
+     "en": "This is a table.",
+     "pic": "count:table:1"
+    },
+    {
+     "zh": "这 是 椅子 。",
+     "en": "This is a chair.",
+     "pic": "count:chair:1"
+    },
+    {
+     "zh": "这 是 床 。",
+     "en": "This is a bed.",
+     "pic": "count:bed:1"
+    },
+    {
+     "zh": "这 是 杯子 。",
+     "en": "This is a cup.",
+     "pic": "count:cup:1"
+    },
+    {
+     "zh": "这 是 电脑 。",
+     "en": "This is a computer.",
+     "pic": "count:pc:1"
+    },
+    {
+     "zh": "这 是 手机 。",
+     "en": "This is a mobile phone.",
+     "pic": "count:mobile:1"
+    },
+    {
+     "zh": "这 是 电视 。",
+     "en": "This is a television.",
+     "pic": "count:tv:1"
+    },
+    {
+     "zh": "这 是 书 。",
+     "en": "This is a book.",
+     "pic": "count:book:1"
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "why": "The word after 这是 decides it. 嘴, 手 and 脚 are all 3rd tone.",
+   "lines": [
+    {
+     "zh": "这 是 头发 。",
+     "en": "This is hair.",
+     "pic": "body:hair"
+    },
+    {
+     "zh": "这 是 眼睛 。",
+     "en": "These are eyes.",
+     "pic": "body:eyes"
+    },
+    {
+     "zh": "这 是 耳朵 。",
+     "en": "This is an ear.",
+     "pic": "body:ear"
+    },
+    {
+     "zh": "这 是 鼻子 。",
+     "en": "This is a nose.",
+     "pic": "body:nose"
+    },
+    {
+     "zh": "这 是 嘴 。",
+     "en": "This is a mouth.",
+     "pic": "body:mouth"
+    },
+    {
+     "zh": "这 是 手 。",
+     "en": "This is a hand.",
+     "pic": "body:hand"
+    },
+    {
+     "zh": "这 是 脚 。",
+     "en": "This is a foot.",
+     "pic": "body:foot"
+    }
+   ]
+  },
+  {
+   "id": "wear",
+   "why": "是 + colour + 的. Listen for the thing and the colour: 红 hóng is red, 黑 hēi is black.",
+   "lines": [
+    {
+     "zh": "衣服 是 红 的 。",
+     "en": "The clothes are red.",
+     "pic": "wear:shirt:red"
+    },
+    {
+     "zh": "衣服 是 白 的 。",
+     "en": "The clothes are white.",
+     "pic": "wear:shirt:white"
+    },
+    {
+     "zh": "衣服 是 黑 的 。",
+     "en": "The clothes are black.",
+     "pic": "wear:shirt:black"
+    },
+    {
+     "zh": "鞋 是 红 的 。",
+     "en": "The shoes are red.",
+     "pic": "wear:shoes:red"
+    },
+    {
+     "zh": "鞋 是 白 的 。",
+     "en": "The shoes are white.",
+     "pic": "wear:shoes:white"
+    },
+    {
+     "zh": "鞋 是 黑 的 。",
+     "en": "The shoes are black.",
+     "pic": "wear:shoes:black"
+    },
+    {
+     "zh": "裤子 是 红 的 。",
+     "en": "The trousers are red.",
+     "pic": "wear:trousers:red"
+    },
+    {
+     "zh": "裤子 是 黑 的 。",
+     "en": "The trousers are black.",
+     "pic": "wear:trousers:black"
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "why": "上 after the thing means on it, 下 means under it.",
+   "lines": [
+    {
+     "zh": "猫 在 桌子 上 。",
+     "en": "The cat is on the table.",
+     "pic": "on:cat:top:table"
+    },
+    {
+     "zh": "猫 在 桌子 下 。",
+     "en": "The cat is under the table.",
+     "pic": "on:cat:under:table"
+    },
+    {
+     "zh": "猫 在 椅子 上 。",
+     "en": "The cat is on the chair.",
+     "pic": "on:cat:top:chair"
+    },
+    {
+     "zh": "猫 在 椅子 下 。",
+     "en": "The cat is under the chair.",
+     "pic": "on:cat:under:chair"
+    },
+    {
+     "zh": "猫 在 床 上 。",
+     "en": "The cat is on the bed.",
+     "pic": "on:cat:top:bed"
+    },
+    {
+     "zh": "狗 在 床 上 。",
+     "en": "The dog is on the bed.",
+     "pic": "on:dog:top:bed"
+    },
+    {
+     "zh": "狗 在 椅子 下 。",
+     "en": "The dog is under the chair.",
+     "pic": "on:dog:under:chair"
+    },
+    {
+     "zh": "狗 在 桌子 下 。",
+     "en": "The dog is under the table.",
+     "pic": "on:dog:under:table"
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "why": "Place + 有 + thing. The last word is the thing on the table.",
+   "lines": [
+    {
+     "zh": "桌子 上 有 苹果 。",
+     "en": "There is an apple on the table.",
+     "pic": "on:apple:top:table"
+    },
+    {
+     "zh": "桌子 上 有 杯子 。",
+     "en": "There is a cup on the table.",
+     "pic": "on:cup:top:table"
+    },
+    {
+     "zh": "桌子 上 有 书 。",
+     "en": "There is a book on the table.",
+     "pic": "on:book:top:table"
+    },
+    {
+     "zh": "桌子 上 有 电脑 。",
+     "en": "There is a computer on the table.",
+     "pic": "on:pc:top:table"
+    },
+    {
+     "zh": "桌子 上 有 手机 。",
+     "en": "There is a mobile phone on the table.",
+     "pic": "on:mobile:top:table"
+    }
+   ]
+  }
+ ],
+ "pairs": {
+  "why": "Two people, two actions. Match each person to their own action.",
+  "people": [
+   "爸爸 | Dad | dad",
+   "妈妈 | Mum | mum",
+   "弟弟 | my younger brother | boy",
+   "妹妹 | my younger sister | girl"
+  ],
+  "acts": [
+   "看 电视 | is watching TV | watch:tv",
+   "看 书 | is reading | read:book",
+   "听 音乐 | is listening to music | listen:music",
+   "喝 茶 | is drinking tea | drink:tea",
+   "喝 牛奶 | is drinking milk | drink:milk",
+   "吃 苹果 | is eating an apple | eat:apple",
+   "吃 面条 | is eating noodles | eat:noodles",
+   "打 电话 | is on the phone | call:phone"
+  ]
+ },
+ "replies": {
+  "weekday": [
+   "星期四 。 | Thursday.",
+   "星期天 。 | Sunday.",
+   "星期二 。 | Tuesday."
+  ],
+  "day": [
+   "明天 。 | Tomorrow.",
+   "昨天 。 | Yesterday.",
+   "后天 。 | The day after tomorrow."
+  ],
+  "name": [
+   "我 叫 王明 。 | My name is Wang Ming.",
+   "她 叫 李月 。 | Her name is Li Yue."
+  ],
+  "person": [
+   "他 是 我 哥哥 。 | He is my older brother.",
+   "是 我 妈妈 。 | It's my mum.",
+   "王 先生 。 | Mr. Wang."
+  ],
+  "place": [
+   "在 学校 。 | At school.",
+   "在 家 。 | At home.",
+   "在 商店 。 | At the shop."
+  ],
+  "clock": [
+   "三 点 。 | Three o'clock.",
+   "八 点 半 。 | Half past eight.",
+   "下午 两 点 。 | Two in the afternoon."
+  ],
+  "date": [
+   "五 月 六 号 。 | May 6.",
+   "十 月 一 号 。 | October 1."
+  ],
+  "age": [
+   "他 六 岁 。 | He is six.",
+   "十 八 岁 。 | Eighteen years old."
+  ],
+  "count": [
+   "四 口 人 。 | Four people.",
+   "有 三 个 。 | There are three."
+  ],
+  "price": [
+   "二 十 块 钱 。 | Twenty yuan.",
+   "五 块 钱 。 | Five yuan."
+  ],
+  "drink": [
+   "我 喝 茶 。 | I drink tea.",
+   "喝 咖啡 。 | Coffee."
+  ],
+  "food": [
+   "我 吃 米饭 。 | I'll have rice.",
+   "吃 鸡蛋 。 | Eggs."
+  ],
+  "method": [
+   "坐 火车 去 。 | By train.",
+   "坐 出租车 去 。 | By taxi.",
+   "坐 公共汽车 去 。 | By bus."
+  ],
+  "eval": [
+   "很 好 。 | Very good.",
+   "很 漂亮 。 | Very pretty.",
+   "太 贵 了 。 | Too expensive."
+  ],
+  "can": [
+   "我 不 会 。 | I can't.",
+   "会 。 | Yes, I can."
+  ],
+  "have": [
+   "没有 。 | No, there isn't.",
+   "有 两 个 。 | Yes, two."
+  ],
+  "be": [
+   "是 ， 他 是 学生 。 | Yes, he is a student.",
+   "不 是 。 | No, it isn't."
+  ],
+  "thanks": [
+   "不客气 。 | You're welcome."
+  ],
+  "sorry": [
+   "没关系 。 | It's OK."
+  ],
+  "bye": [
+   "再见 ！ | Goodbye!"
+  ]
+ },
+ "why": {
+  "weekday": "星期几 asks for the day of the week.",
+  "person": "谁, or a question about someone, wants a person.",
+  "name": "什么名字 wants a name.",
+  "thanks": "谢谢 is answered with 不客气.",
+  "sorry": "对不起 is answered with 没关系.",
+  "eval": "怎么样 or 好吗 wants a description: 很 + adjective.",
+  "have": "有…吗 is answered with 有 or 没有.",
+  "be": "是…吗 is answered with 是 or 不是.",
+  "count": "几口人 wants a number of people.",
+  "date": "几月几号 wants a month and a day.",
+  "age": "几岁 wants an age with 岁.",
+  "price": "多少钱 wants a price with 块.",
+  "clock": "几点 wants a clock time with 点.",
+  "when": "什么时候 wants a time. It can be broad, such as 中午 or 明天.",
+  "drink": "喝什么 wants a drink.",
+  "food": "吃什么 wants food.",
+  "place": "哪儿 wants a place.",
+  "thing": "什么 wants a thing or an action.",
+  "can": "会…吗 is answered with 会 or 不会.",
+  "method": "怎么 + verb wants a way to do it, such as 坐车去.",
+  "want": "想…吗 is answered with 想 or 不想.",
+  "number": "号码是多少 wants a string of digits.",
+  "know": "The answer repeats the verb: 认识 or 不认识, 知道 or 不知道.",
+  "plan": "…吧 suggests something. Agree with 好, or say no.",
+  "wait": "…在吗 on the phone asks if someone is there: 在 or 不在.",
+  "birthday": "On a birthday, say 生日快乐."
+ },
+ "questions": [
+  {
+   "q": "今天 星期 几 ？ | What day is it today?",
+   "cat": "weekday",
+   "a": [
+    "星期三 。 | Wednesday.",
+    "星期一 。 | Monday."
+   ],
+   "vs": [
+    "day"
+   ]
+  },
+  {
+   "q": "明天 星期 几 ？ | What day is it tomorrow?",
+   "cat": "weekday",
+   "a": [
+    "明天 星期二 。 | Tomorrow is Tuesday."
+   ],
+   "vs": [
+    "day"
+   ]
+  },
+  {
+   "q": "昨天 星期 几 ？ | What day was it yesterday?",
+   "cat": "weekday",
+   "a": [
+    "昨天 星期一 。 | Yesterday was Monday."
+   ],
+   "vs": [
+    "day"
+   ]
+  },
+  {
+   "q": "后天 星期 几 ？ | What day is it the day after tomorrow?",
+   "cat": "weekday",
+   "a": [
+    "后天 星期五 。 | The day after tomorrow is Friday."
+   ],
+   "vs": [
+    "day"
+   ]
+  },
+  {
+   "q": "你 是 谁 ？ | Who are you?",
+   "cat": "person",
+   "a": [
+    "我 是 王明 。 | I am Wang Ming."
+   ],
+   "vs": [
+    "weekday",
+    "eval",
+    "day"
+   ]
+  },
+  {
+   "q": "他 是 谁 ？ | Who is he?",
+   "cat": "person",
+   "a": [
+    "他 是 王明 。 | He is Wang Ming."
+   ],
+   "vs": [
+    "weekday",
+    "eval",
+    "place"
+   ]
+  },
+  {
+   "q": "你 叫 什么 名字 ？ | What is your name?",
+   "cat": "name",
+   "a": [
+    "我 叫 李月 。 | My name is Li Yue."
+   ],
+   "vs": [
+    "weekday",
+    "eval",
+    "age"
+   ]
+  },
+  {
+   "q": "谢谢 你 ！ | Thank you!",
+   "cat": "thanks",
+   "a": [
+    "不客气 。 | You're welcome."
+   ],
+   "vs": [
+    "sorry",
+    "name",
+    "weekday"
+   ]
+  },
+  {
+   "q": "对不起 ！ | Sorry!",
+   "cat": "sorry",
+   "a": [
+    "没关系 。 | It's OK."
+   ],
+   "vs": [
+    "thanks",
+    "name",
+    "weekday"
+   ]
+  },
+  {
+   "q": "你 好 吗 ？ | How are you?",
+   "cat": "eval",
+   "a": [
+    "我 很 好 ， 谢谢 。 | I'm well, thank you."
+   ],
+   "vs": [
+    "name",
+    "weekday",
+    "bye"
+   ]
+  },
+  {
+   "q": "你 有 哥哥 吗 ？ | Do you have an older brother?",
+   "cat": "have",
+   "a": [
+    "有 ， 我 有 一 个 哥哥 。 | Yes, I have one older brother."
+   ],
+   "vs": [
+    "name",
+    "date",
+    "eval"
+   ]
+  },
+  {
+   "q": "她 是 你 妈妈 吗 ？ | Is she your mum?",
+   "cat": "be",
+   "a": [
+    "是 ， 她 是 我 妈妈 。 | Yes, she is my mum."
+   ],
+   "vs": [
+    "have",
+    "weekday",
+    "age"
+   ]
+  },
+  {
+   "q": "你 家 有 几 口 人 ？ | How many people are in your family?",
+   "cat": "count",
+   "a": [
+    "我 家 有 四 口 人 。 | There are four people in my family."
+   ],
+   "vs": [
+    "age",
+    "price",
+    "date"
+   ]
+  },
+  {
+   "q": "今天 几 月 几 号 ？ | What is the date today?",
+   "cat": "date",
+   "a": [
+    "五 月 六 号 。 | May 6."
+   ],
+   "vs": [
+    "age",
+    "price",
+    "clock"
+   ]
+  },
+  {
+   "q": "你 弟弟 几 岁 ？ | How old is your younger brother?",
+   "cat": "age",
+   "a": [
+    "他 六 岁 。 | He is six."
+   ],
+   "vs": [
+    "date",
+    "price",
+    "clock"
+   ]
+  },
+  {
+   "q": "这个 多少 钱 ？ | How much is this?",
+   "cat": "price",
+   "a": [
+    "二 十 块 钱 。 | Twenty yuan."
+   ],
+   "vs": [
+    "age",
+    "date",
+    "clock"
+   ]
+  },
+  {
+   "q": "现在 几 点 ？ | What time is it now?",
+   "cat": "clock",
+   "a": [
+    "现在 三 点 十 分 。 | It is ten past three."
+   ],
+   "vs": [
+    "price",
+    "date",
+    "age"
+   ]
+  },
+  {
+   "q": "你 几 点 吃 饭 ？ | What time do you eat?",
+   "cat": "clock",
+   "a": [
+    "我 十 二 点 吃 饭 。 | I eat at twelve."
+   ],
+   "vs": [
+    "food",
+    "place",
+    "method"
+   ]
+  },
+  {
+   "q": "你 什么 时候 吃 饭 ？ | When do you eat?",
+   "cat": "when",
+   "a": [
+    "中午 吃 。 | At noon."
+   ],
+   "vs": [
+    "food",
+    "place",
+    "price"
+   ]
+  },
+  {
+   "q": "你 喝 什么 ？ | What will you drink?",
+   "cat": "drink",
+   "a": [
+    "我 喝 水 。 | I'll have water.",
+    "我 喝 茶 。 | I'll have tea."
+   ],
+   "vs": [
+    "clock",
+    "place",
+    "price"
+   ]
+  },
+  {
+   "q": "你 在 哪儿 ？ | Where are you?",
+   "cat": "place",
+   "a": [
+    "我 在 学校 。 | I'm at school.",
+    "我 在 家 。 | I'm at home."
+   ],
+   "vs": [
+    "clock",
+    "drink",
+    "method"
+   ]
+  },
+  {
+   "q": "你 去 哪儿 ？ | Where are you going?",
+   "cat": "place",
+   "a": [
+    "我 去 商店 。 | I'm going to the shop.",
+    "我 去 医院 。 | I'm going to the hospital."
+   ],
+   "vs": [
+    "clock",
+    "method",
+    "price"
+   ]
+  },
+  {
+   "q": "你 去 商店 买 什么 ？ | What are you going to the shop to buy?",
+   "cat": "thing",
+   "a": [
+    "我 去 买 水 。 | I'm going to buy water.",
+    "我 去 买 水果 。 | I'm going to buy fruit."
+   ],
+   "vs": [
+    "clock",
+    "person",
+    "age"
+   ]
+  },
+  {
+   "q": "你 听 什么 ？ | What are you listening to?",
+   "cat": "thing",
+   "a": [
+    "我 听 音乐 。 | I'm listening to music."
+   ],
+   "vs": [
+    "place",
+    "clock",
+    "price"
+   ]
+  },
+  {
+   "q": "你 看 什么 ？ | What are you watching?",
+   "cat": "thing",
+   "a": [
+    "我 看 电视 。 | I'm watching TV.",
+    "我 看 电影 。 | I'm watching a film."
+   ],
+   "vs": [
+    "place",
+    "clock",
+    "price"
+   ]
+  },
+  {
+   "q": "她 在 家 做 什么 ？ | What is she doing at home?",
+   "cat": "thing",
+   "a": [
+    "她 听 音乐 。 | She is listening to music.",
+    "她 看 书 。 | She is reading."
+   ],
+   "vs": [
+    "clock",
+    "eval",
+    "price"
+   ]
+  },
+  {
+   "q": "你 会 说 汉语 吗 ？ | Can you speak Chinese?",
+   "cat": "can",
+   "a": [
+    "我 会 。 | Yes, I can."
+   ],
+   "vs": [
+    "have",
+    "place",
+    "clock"
+   ]
+  },
+  {
+   "q": "你 会 开 车 吗 ？ | Can you drive?",
+   "cat": "can",
+   "a": [
+    "我 不 会 开 车 。 | I can't drive."
+   ],
+   "vs": [
+    "have",
+    "price",
+    "clock"
+   ]
+  },
+  {
+   "q": "今天 天气 怎么样 ？ | How is the weather today?",
+   "cat": "eval",
+   "a": [
+    "今天 很 热 。 | It is hot today.",
+    "天气 很 冷 。 | The weather is cold."
+   ],
+   "vs": [
+    "clock",
+    "date",
+    "place"
+   ]
+  },
+  {
+   "q": "你 怎么 去 学校 ？ | How do you get to school?",
+   "cat": "method",
+   "a": [
+    "我 坐 公共汽车 去 。 | I go by bus.",
+    "我 坐 车 去 。 | I go by car."
+   ],
+   "vs": [
+    "place",
+    "clock",
+    "eval"
+   ]
+  },
+  {
+   "q": "你 怎么 去 北京 ？ | How are you getting to Beijing?",
+   "cat": "method",
+   "a": [
+    "我 坐 飞机 去 。 | I'm going by plane.",
+    "我 坐 火车 去 。 | I'm going by train."
+   ],
+   "vs": [
+    "place",
+    "clock",
+    "eval"
+   ]
+  },
+  {
+   "q": "王 老师 在 哪儿 ？ | Where is Teacher Wang?",
+   "cat": "place",
+   "a": [
+    "他 在 学校 。 | He is at school."
+   ],
+   "vs": [
+    "clock",
+    "method",
+    "price"
+   ]
+  },
+  {
+   "q": "你 想 去 哪儿 ？ | Where do you want to go?",
+   "cat": "place",
+   "a": [
+    "我 想 去 北京 。 | I want to go to Beijing."
+   ],
+   "vs": [
+    "method",
+    "clock",
+    "can"
+   ]
+  },
+  {
+   "q": "你 想 喝 咖啡 吗 ？ | Would you like some coffee?",
+   "cat": "want",
+   "a": [
+    "想 ， 谢谢 。 | Yes, thank you.",
+    "我 不 想 喝 。 | I don't want any."
+   ],
+   "vs": [
+    "clock",
+    "place",
+    "age"
+   ]
+  },
+  {
+   "q": "你 想 吃 什么 ？ | What would you like to eat?",
+   "cat": "food",
+   "a": [
+    "我 想 吃 面条 。 | I'd like noodles.",
+    "我 想 吃 鸡蛋 。 | I'd like eggs."
+   ],
+   "vs": [
+    "clock",
+    "place",
+    "method"
+   ]
+  },
+  {
+   "q": "你 是 学生 吗 ？ | Are you a student?",
+   "cat": "be",
+   "a": [
+    "是 ， 我 是 学生 。 | Yes, I am a student.",
+    "不 是 ， 我 是 老师 。 | No, I'm a teacher."
+   ],
+   "vs": [
+    "have",
+    "place",
+    "price"
+   ]
+  },
+  {
+   "q": "她 是 中国 人 吗 ？ | Is she Chinese?",
+   "cat": "be",
+   "a": [
+    "是 ， 她 是 中国 人 。 | Yes, she is Chinese."
+   ],
+   "vs": [
+    "have",
+    "price",
+    "clock"
+   ]
+  },
+  {
+   "q": "你 家 有 猫 吗 ？ | Do you have a cat at home?",
+   "cat": "have",
+   "a": [
+    "有 ， 我 家 有 一 只 猫 。 | Yes, we have a cat."
+   ],
+   "vs": [
+    "can",
+    "place",
+    "clock"
+   ]
+  },
+  {
+   "q": "商店 有 水果 吗 ？ | Does the shop have fruit?",
+   "cat": "have",
+   "a": [
+    "有 ， 苹果 很 便宜 。 | Yes, the apples are cheap."
+   ],
+   "vs": [
+    "can",
+    "clock",
+    "person"
+   ]
+  },
+  {
+   "q": "你 每天 几 点 起床 ？ | What time do you get up every day?",
+   "cat": "clock",
+   "a": [
+    "我 六 点 半 起床 。 | I get up at half past six."
+   ],
+   "vs": [
+    "place",
+    "method",
+    "price"
+   ]
+  },
+  {
+   "q": "你 的 电话 号码 是 多少 ？ | What is your phone number?",
+   "cat": "number",
+   "a": [
+    "是 六 二 五 八 三 一 九 。 | It's 625 8319."
+   ],
+   "vs": [
+    "price",
+    "clock",
+    "date"
+   ]
+  },
+  {
+   "q": "你 找 谁 ？ | Who are you looking for?",
+   "cat": "person",
+   "a": [
+    "我 找 王 老师 。 | I'm looking for Teacher Wang."
+   ],
+   "vs": [
+    "place",
+    "clock",
+    "price"
+   ]
+  },
+  {
+   "q": "你 认识 王 老师 吗 ？ | Do you know Teacher Wang?",
+   "cat": "know",
+   "a": [
+    "认识 ， 他 是 我 的 老师 。 | Yes, he is my teacher.",
+    "我 不 认识 他 。 | I don't know him."
+   ],
+   "vs": [
+    "can",
+    "have",
+    "place"
+   ]
+  },
+  {
+   "q": "你 知道 她 的 名字 吗 ？ | Do you know her name?",
+   "cat": "know",
+   "a": [
+    "知道 ， 她 叫 李月 。 | Yes, she is called Li Yue.",
+    "我 不 知道 。 | I don't know."
+   ],
+   "vs": [
+    "place",
+    "clock",
+    "price"
+   ]
+  },
+  {
+   "q": "你 妈妈 做 什么 工作 ？ | What does your mum do?",
+   "cat": "person",
+   "a": [
+    "她 是 老师 。 | She is a teacher."
+   ],
+   "vs": [
+    "clock",
+    "method",
+    "price"
+   ]
+  },
+  {
+   "q": "你 在 哪儿 工作 ？ | Where do you work?",
+   "cat": "place",
+   "a": [
+    "我 在 医院 工作 。 | I work at a hospital."
+   ],
+   "vs": [
+    "clock",
+    "method",
+    "price"
+   ]
+  },
+  {
+   "q": "这个 房间 怎么样 ？ | How is this room?",
+   "cat": "eval",
+   "a": [
+    "很 大 ， 也 很 漂亮 。 | It is big, and pretty too."
+   ],
+   "vs": [
+    "clock",
+    "person",
+    "date"
+   ]
+  },
+  {
+   "q": "谁 给 你 打 电话 ？ | Who is calling you?",
+   "cat": "person",
+   "a": [
+    "我 朋友 。 | My friend.",
+    "我 姐姐 。 | My older sister."
+   ],
+   "vs": [
+    "place",
+    "clock",
+    "price"
+   ]
+  },
+  {
+   "q": "你 几 点 回 家 ？ | What time are you going home?",
+   "cat": "clock",
+   "a": [
+    "我 下午 五 点 半 回 家 。 | I'm going home at half past five."
+   ],
+   "vs": [
+    "method",
+    "place",
+    "price"
+   ]
+  },
+  {
+   "q": "你 今天 有 时间 吗 ？ | Do you have time today?",
+   "cat": "have",
+   "a": [
+    "没有 ， 我 今天 很 忙 。 | No, I'm busy today."
+   ],
+   "vs": [
+    "place",
+    "person",
+    "price"
+   ]
+  },
+  {
+   "q": "我们 什么 时候 见面 ？ | When shall we meet?",
+   "cat": "when",
+   "a": [
+    "明天 上午 。 | Tomorrow morning."
+   ],
+   "vs": [
+    "place",
+    "person",
+    "method"
+   ]
+  },
+  {
+   "q": "我们 在 哪儿 见面 ？ | Where shall we meet?",
+   "cat": "place",
+   "a": [
+    "在 火车站 。 | At the railway station."
+   ],
+   "vs": [
+    "clock",
+    "method",
+    "price"
+   ]
+  },
+  {
+   "q": "你 的 鞋 是 红 的 吗 ？ | Are your shoes red?",
+   "cat": "be",
+   "a": [
+    "不 是 ， 是 黑 的 。 | No, they are black."
+   ],
+   "vs": [
+    "have",
+    "place",
+    "price"
+   ]
+  },
+  {
+   "q": "你 住 在 哪儿 ？ | Where do you live?",
+   "cat": "place",
+   "a": [
+    "我 住 在 北京 。 | I live in Beijing."
+   ],
+   "vs": [
+    "method",
+    "clock",
+    "price"
+   ]
+  },
+  {
+   "q": "你 觉得 这个 电影 怎么样 ？ | What do you think of this film?",
+   "cat": "eval",
+   "a": [
+    "我 觉得 很 好 。 | I think it's good."
+   ],
+   "vs": [
+    "clock",
+    "place",
+    "date"
+   ]
+  },
+  {
+   "q": "我们 一起 去 看 电影 吧 ！ | Let's go and see a film together!",
+   "cat": "plan",
+   "a": [
+    "好 ， 我们 几 点 去 ？ | OK, what time shall we go?"
+   ],
+   "vs": [
+    "thanks",
+    "age",
+    "price"
+   ]
+  },
+  {
+   "q": "我 喝 茶 ， 你 呢 ？ | I'll have tea, and you?",
+   "cat": "drink",
+   "a": [
+    "我 也 喝 茶 。 | I'll have tea too.",
+    "我 喝 咖啡 。 | I'll have coffee."
+   ],
+   "vs": [
+    "place",
+    "clock",
+    "age"
+   ]
+  },
+  {
+   "q": "你 的 生日 是 几 月 几 号 ？ | When is your birthday?",
+   "cat": "date",
+   "a": [
+    "十 月 八 号 。 | October 8."
+   ],
+   "vs": [
+    "age",
+    "clock",
+    "price"
+   ]
+  },
+  {
+   "q": "猫 在 哪儿 ？ | Where is the cat?",
+   "cat": "place",
+   "a": [
+    "在 椅子 上 。 | On the chair.",
+    "在 床 上 。 | On the bed."
+   ],
+   "vs": [
+    "clock",
+    "method",
+    "price"
+   ]
+  },
+  {
+   "q": "喂 ， 王 先生 在 吗 ？ | Hello, is Mr. Wang in?",
+   "cat": "wait",
+   "a": [
+    "在 ， 请 等 一下 。 | Yes, one moment, please."
+   ],
+   "vs": [
+    "age",
+    "price",
+    "method"
+   ]
+  },
+  {
+   "q": "今天 是 我 的 生日 ！ | Today is my birthday!",
+   "cat": "birthday",
+   "a": [
+    "生日 快乐 ！ | Happy birthday!"
+   ],
+   "vs": [
+    "sorry",
+    "thanks",
+    "price"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "zh": "今天 星期 _ ？",
+   "a": "几",
+   "no": [
+    "今天",
+    "明天"
+   ],
+   "en": "What day of the week is it today?",
+   "why": "星期几 asks for the day of the week."
+  },
+  {
+   "zh": "今天 星期二 ， _ 星期三 。",
+   "a": "明天",
+   "no": [
+    "昨天",
+    "几"
+   ],
+   "en": "Today is Tuesday, tomorrow is Wednesday.",
+   "why": "Wednesday comes after Tuesday, so it is 明天."
+  },
+  {
+   "zh": "今天 星期五 ， _ 星期四 。",
+   "a": "昨天",
+   "no": [
+    "明天",
+    "后天"
+   ],
+   "en": "Today is Friday, yesterday was Thursday.",
+   "why": "Thursday comes before Friday, so it was 昨天."
+  },
+  {
+   "zh": "我 _ 王明 。",
+   "a": "叫",
+   "no": [
+    "好",
+    "几"
+   ],
+   "en": "My name is Wang Ming.",
+   "why": "叫 goes in front of a name."
+  },
+  {
+   "zh": "我 今天 _ 好 。",
+   "a": "很",
+   "no": [
+    "是",
+    "叫"
+   ],
+   "en": "I am well today.",
+   "why": "A bare adjective needs 很 in front of it, not 是."
+  },
+  {
+   "zh": "你 叫 _ 名字 ？",
+   "a": "什么",
+   "no": [
+    "几",
+    "谁"
+   ],
+   "en": "What is your name?",
+   "why": "什么 + noun asks \"what\"."
+  },
+  {
+   "zh": "今天 有 三 _ 人 。",
+   "a": "个",
+   "no": [
+    "天",
+    "是"
+   ],
+   "en": "There are three people today.",
+   "why": "A measure word goes between the number and 人: 三个人."
+  },
+  {
+   "zh": "我 _ 王 ， 叫 王明 。",
+   "a": "姓",
+   "no": [
+    "请",
+    "有"
+   ],
+   "en": "My surname is Wang, my name is Wang Ming.",
+   "why": "姓 + family name, 叫 + name."
+  },
+  {
+   "zh": "你 是 王 先生 _ ？",
+   "a": "吗",
+   "no": [
+    "几",
+    "谁"
+   ],
+   "en": "Are you Mr. Wang?",
+   "why": "吗 turns a statement into a yes/no question."
+  },
+  {
+   "zh": "我 家 有 四 _ 人 。",
+   "a": "口",
+   "no": [
+    "岁",
+    "号"
+   ],
+   "en": "There are four people in my family.",
+   "why": "口 counts family members."
+  },
+  {
+   "zh": "我 弟弟 七 _ 。",
+   "a": "岁",
+   "no": [
+    "年",
+    "口"
+   ],
+   "en": "My younger brother is seven.",
+   "why": "岁 is only for age. 年 is never an age."
+  },
+  {
+   "zh": "今天 五 月 六 _ 。",
+   "a": "号",
+   "no": [
+    "岁",
+    "块"
+   ],
+   "en": "Today is May 6.",
+   "why": "Month 月, then day 号."
+  },
+  {
+   "zh": "这个 十 _ 钱 。",
+   "a": "块",
+   "no": [
+    "号",
+    "岁"
+   ],
+   "en": "This is ten yuan.",
+   "why": "块 counts money."
+  },
+  {
+   "zh": "这个 _ 钱 ？",
+   "a": "多少",
+   "no": [
+    "什么",
+    "谁"
+   ],
+   "en": "How much is this?",
+   "why": "多少钱 asks a price."
+  },
+  {
+   "zh": "现在 八 _ 半 。",
+   "a": "点",
+   "no": [
+    "分",
+    "号"
+   ],
+   "en": "It is half past eight now.",
+   "why": "The hour takes 点, and 半 comes last."
+  },
+  {
+   "zh": "你 什么 _ 吃 饭 ？",
+   "a": "时候",
+   "no": [
+    "现在",
+    "点"
+   ],
+   "en": "When do you eat?",
+   "why": "什么时候 asks \"when\"."
+  },
+  {
+   "zh": "我 早上 _ 咖啡 。",
+   "a": "喝",
+   "no": [
+    "吃",
+    "分"
+   ],
+   "en": "I drink coffee in the morning.",
+   "why": "Drinks take 喝, food takes 吃."
+  },
+  {
+   "zh": "弟弟 _ 鸡蛋 。",
+   "a": "吃",
+   "no": [
+    "喝",
+    "听"
+   ],
+   "en": "My younger brother eats eggs.",
+   "why": "Food takes 吃, drinks take 喝."
+  },
+  {
+   "zh": "我 _ 商店 买 东西 。",
+   "a": "去",
+   "no": [
+    "有",
+    "买"
+   ],
+   "en": "I go to the shop to buy things.",
+   "why": "去 + place + verb."
+  },
+  {
+   "zh": "我 妈妈 _ 家 看 电视 。",
+   "a": "在",
+   "no": [
+    "有",
+    "是"
+   ],
+   "en": "My mum watches TV at home.",
+   "why": "在 + place goes before the verb."
+  },
+  {
+   "zh": "姐姐 _ 音乐 。",
+   "a": "听",
+   "no": [
+    "看",
+    "喝"
+   ],
+   "en": "My older sister listens to music.",
+   "why": "Music takes 听. TV and books take 看."
+  },
+  {
+   "zh": "我 _ 书 。",
+   "a": "看",
+   "no": [
+    "听",
+    "说"
+   ],
+   "en": "I read.",
+   "why": "Reading is 看书, never 听书."
+  },
+  {
+   "zh": "今天 天气 _ 热 。",
+   "a": "很",
+   "no": [
+    "有",
+    "会"
+   ],
+   "en": "The weather is hot today.",
+   "why": "A bare adjective needs 很 in front of it."
+  },
+  {
+   "zh": "你 _ 说 汉语 吗 ？",
+   "a": "会",
+   "no": [
+    "很",
+    "有"
+   ],
+   "en": "Can you speak Chinese?",
+   "why": "会 + verb is something you have learned to do."
+  },
+  {
+   "zh": "你 _ 去 学校 ？",
+   "a": "怎么",
+   "no": [
+    "什么",
+    "多少"
+   ],
+   "en": "How do you get to school?",
+   "why": "怎么 + verb asks the way you do it."
+  },
+  {
+   "zh": "她 _ 飞机 去 北京 。",
+   "a": "坐",
+   "no": [
+    "走",
+    "吃"
+   ],
+   "en": "She goes to Beijing by plane.",
+   "why": "坐 + vehicle + 去 + place."
+  },
+  {
+   "zh": "我 _ 买 苹果 。",
+   "a": "想",
+   "no": [
+    "很",
+    "坐"
+   ],
+   "en": "I want to buy apples.",
+   "why": "想 + verb is something you want to do."
+  },
+  {
+   "zh": "这个 两 块 钱 ， 很 _ 。",
+   "a": "便宜",
+   "no": [
+    "贵",
+    "慢"
+   ],
+   "en": "This is two yuan, very cheap.",
+   "why": "Two yuan is a low price: 便宜."
+  },
+  {
+   "zh": "王 老师 _ 中国 人 。",
+   "a": "是",
+   "no": [
+    "很",
+    "有"
+   ],
+   "en": "Teacher Wang is Chinese.",
+   "why": "是 joins two nouns."
+  },
+  {
+   "zh": "我 家 有 一 _ 猫 。",
+   "a": "只",
+   "no": [
+    "口",
+    "块"
+   ],
+   "en": "We have a cat at home.",
+   "why": "只 counts animals. 口 is for family members."
+  },
+  {
+   "zh": "他 不 _ 米饭 。",
+   "a": "吃",
+   "no": [
+    "喝",
+    "坐"
+   ],
+   "en": "He doesn't eat rice.",
+   "why": "Rice takes 吃."
+  },
+  {
+   "zh": "桌子 上 _ 一 个 杯子 。",
+   "a": "有",
+   "no": [
+    "在",
+    "去"
+   ],
+   "en": "There is a cup on the table.",
+   "why": "Place + 有 + thing. 在 goes the other way: thing + 在 + place."
+  },
+  {
+   "zh": "我 每天 七 点 _ 。",
+   "a": "起床",
+   "no": [
+    "床",
+    "房间"
+   ],
+   "en": "I get up at seven every day.",
+   "why": "The sentence needs a verb: 起床. 床 alone is a bed."
+  },
+  {
+   "zh": "弟弟 在 床 上 _ 。",
+   "a": "睡觉",
+   "no": [
+    "起床",
+    "房间"
+   ],
+   "en": "My younger brother is sleeping in bed.",
+   "why": "睡觉 is what you do in bed. 起床 is getting out of it."
+  },
+  {
+   "zh": "我 下午 _ 电话 。",
+   "a": "打",
+   "no": [
+    "做",
+    "坐"
+   ],
+   "en": "I will make a phone call this afternoon.",
+   "why": "打电话 is a fixed pair."
+  },
+  {
+   "zh": "我 _ 他 的 电话 号码 。",
+   "a": "知道",
+   "no": [
+    "认识",
+    "来"
+   ],
+   "en": "I know his phone number.",
+   "why": "知道 + a fact. 认识 is for people."
+  },
+  {
+   "zh": "我 _ 王 老师 ， 她 是 我 朋友 。",
+   "a": "认识",
+   "no": [
+    "会",
+    "做"
+   ],
+   "en": "I know Teacher Wang, she is my friend.",
+   "why": "认识 + a person."
+  },
+  {
+   "zh": "你 下午 _ 什么 ？",
+   "a": "做",
+   "no": [
+    "坐",
+    "来"
+   ],
+   "en": "What are you doing this afternoon?",
+   "why": "做 and 坐 sound the same. 什么 is a thing to do, so it is 做."
+  },
+  {
+   "zh": "我 不 知道 ， 你 去 _ 老师 。",
+   "a": "问",
+   "no": [
+    "做",
+    "说"
+   ],
+   "en": "I don't know, go and ask the teacher.",
+   "why": "问 + a person."
+  },
+  {
+   "zh": "我 有 两 _ 手 。",
+   "a": "只",
+   "no": [
+    "口",
+    "岁"
+   ],
+   "en": "I have two hands.",
+   "why": "只 also counts paired parts of the body."
+  },
+  {
+   "zh": "我 _ 妈妈 打 电话 。",
+   "a": "给",
+   "no": [
+    "也",
+    "都"
+   ],
+   "en": "I am calling Mum.",
+   "why": "给 + person + verb: the person goes before the verb."
+  },
+  {
+   "zh": "我 喝 茶 ， 妹妹 _ 喝 茶 。",
+   "a": "也",
+   "no": [
+    "和",
+    "给"
+   ],
+   "en": "I drink tea, and my younger sister drinks tea too.",
+   "why": "也 goes after the subject and before the verb. 和 cannot join two sentences."
+  },
+  {
+   "zh": "我 和 妹妹 _ 在 家 。",
+   "a": "都",
+   "no": [
+    "和",
+    "给"
+   ],
+   "en": "My younger sister and I are both at home.",
+   "why": "都 goes after the people and before the verb."
+  },
+  {
+   "zh": "我 想 买 苹果 _ 香蕉 。",
+   "a": "和",
+   "no": [
+    "也",
+    "都"
+   ],
+   "en": "I want to buy apples and bananas.",
+   "why": "和 joins two nouns."
+  },
+  {
+   "zh": "这个 菜 _ ？ 很 好 。",
+   "a": "怎么样",
+   "no": [
+    "怎么",
+    "哪儿"
+   ],
+   "en": "How is this dish? Very good.",
+   "why": "很好 answers 怎么样."
+  },
+  {
+   "zh": "我 下午 六 点 _ 家 。",
+   "a": "回",
+   "no": [
+    "去",
+    "有"
+   ],
+   "en": "I go home at six.",
+   "why": "It is always 回家, never 去家."
+  },
+  {
+   "zh": "我 很 忙 ， 没有 _ 休息 。",
+   "a": "时间",
+   "no": [
+    "时候",
+    "点"
+   ],
+   "en": "I am busy, I have no time to rest.",
+   "why": "时间 is an amount of time. 时候 is a moment."
+  },
+  {
+   "zh": "我 _ 妈妈 买 东西 。",
+   "a": "帮",
+   "no": [
+    "也",
+    "忙"
+   ],
+   "en": "I help Mum buy things.",
+   "why": "帮 + person + verb."
+  },
+  {
+   "zh": "请 _ 一下 。",
+   "a": "等",
+   "no": [
+    "忙",
+    "时间"
+   ],
+   "en": "Please wait a moment.",
+   "why": "请等一下 is the set phrase."
+  },
+  {
+   "zh": "妹妹 的 衣服 是 红 _ 。",
+   "a": "的",
+   "no": [
+    "很",
+    "是"
+   ],
+   "en": "My younger sister's clothes are red.",
+   "why": "是 + colour + 的. The 的 closes it."
+  },
+  {
+   "zh": "我 和 朋友 三 点 _ 。",
+   "a": "见面",
+   "no": [
+    "送",
+    "找"
+   ],
+   "en": "My friend and I are meeting at three.",
+   "why": "A 和 B + time + 见面."
+  },
+  {
+   "zh": "_ 贵 了 ！",
+   "a": "太",
+   "no": [
+    "真",
+    "非常"
+   ],
+   "en": "Too expensive!",
+   "why": "太 + adjective + 了. 真 and 非常 take no 了."
+  },
+  {
+   "zh": "你 的 猫 _ 漂亮 ！",
+   "a": "真",
+   "no": [
+    "再",
+    "住"
+   ],
+   "en": "Your cat is really pretty!",
+   "why": "真 + adjective, with no 了."
+  },
+  {
+   "zh": "我 _ 在 北京 。",
+   "a": "住",
+   "no": [
+    "去",
+    "开"
+   ],
+   "en": "I live in Beijing.",
+   "why": "住在 + place."
+  },
+  {
+   "zh": "我 _ 这个 电影 很 好 。",
+   "a": "觉得",
+   "no": [
+    "认识",
+    "学习"
+   ],
+   "en": "I think this film is good.",
+   "why": "觉得 + your opinion."
+  },
+  {
+   "zh": "_ 说话 了 ， 妹妹 在 睡觉 。",
+   "a": "别",
+   "no": [
+    "吧",
+    "也"
+   ],
+   "en": "Stop talking, my younger sister is sleeping.",
+   "why": "别 + verb tells someone not to."
+  },
+  {
+   "zh": "我们 去 吃 饭 _ 。",
+   "a": "吧",
+   "no": [
+    "别",
+    "先"
+   ],
+   "en": "Let's go and eat.",
+   "why": "吧 at the end makes a suggestion."
+  },
+  {
+   "zh": "我们 _ 去 看 电影 吧 。",
+   "a": "一起",
+   "no": [
+    "一些",
+    "但是"
+   ],
+   "en": "Let's go and see a film together.",
+   "why": "一起 + verb is together. 一些 is some."
+  },
+  {
+   "zh": "我 想 买 _ 水果 。",
+   "a": "一些",
+   "no": [
+    "一起",
+    "非常"
+   ],
+   "en": "I want to buy some fruit.",
+   "why": "一些 + noun is some of it."
+  },
+  {
+   "zh": "_ 我 很 忙 ， 所以 我 不 去 。",
+   "a": "因为",
+   "no": [
+    "但是",
+    "先"
+   ],
+   "en": "Because I am busy, I am not going.",
+   "why": "因为 gives the reason, 所以 the result."
+  },
+  {
+   "zh": "因为 天气 很 冷 ， _ 我 在 家 。",
+   "a": "所以",
+   "no": [
+    "因为",
+    "但是"
+   ],
+   "en": "Because the weather is cold, I am at home.",
+   "why": "因为 gives the reason, 所以 the result."
+  },
+  {
+   "zh": "我 想 去 ， _ 没有 时间 。",
+   "a": "但是",
+   "no": [
+    "所以",
+    "吧"
+   ],
+   "en": "I want to go, but I have no time.",
+   "why": "The second half turns the other way: 但是."
+  },
+  {
+   "zh": "我 先 起床 ， _ 吃 饭 。",
+   "a": "再",
+   "no": [
+    "太",
+    "最"
+   ],
+   "en": "I get up first, then eat.",
+   "why": "先 … 再 … puts two actions in order."
+  },
+  {
+   "zh": "猫 在 床 _ 睡觉 。",
+   "a": "上",
+   "no": [
+    "呢",
+    "的"
+   ],
+   "en": "The cat is sleeping on the bed.",
+   "why": "A place word needs 上 or 里 after the thing."
+  },
+  {
+   "zh": "妹妹 在 房间 _ 玩 。",
+   "a": "里",
+   "no": [
+    "上",
+    "呢"
+   ],
+   "en": "My younger sister is playing in the room.",
+   "why": "里 is inside: 房间里."
+  },
+  {
+   "zh": "我 喝 茶 ， 你 _ ？",
+   "a": "呢",
+   "no": [
+    "里",
+    "上"
+   ],
+   "en": "I'll have tea, and you?",
+   "why": "你呢 sends the question back."
+  },
+  {
+   "zh": "_ ， 火车站 怎么 走 ？",
+   "a": "请问",
+   "no": [
+    "不客气",
+    "生日"
+   ],
+   "en": "Excuse me, how do I get to the railway station?",
+   "why": "请问 opens a polite question."
+  },
+  {
+   "zh": "今天 是 我 的 _ 。",
+   "a": "生日",
+   "no": [
+    "时候",
+    "上"
+   ],
+   "en": "Today is my birthday.",
+   "why": "我的 needs a noun after it: 生日."
+  }
+ ],
+ "stories": [
+  {
+   "zh": "昨天 {prev} 。",
+   "q": "今天 星期 几 ？",
+   "o": [
+    "{day}",
+    "{prev}",
+    "{next}"
+   ],
+   "en": "Yesterday was {prev}.",
+   "qEn": "What day is it today?",
+   "why": "今天 is the day after 昨天."
+  },
+  {
+   "zh": "今天 {day} 。",
+   "q": "明天 星期 几 ？",
+   "o": [
+    "{next}",
+    "{day}",
+    "{prev}"
+   ],
+   "en": "Today is {day}.",
+   "qEn": "What day is it tomorrow?",
+   "why": "明天 is one day later."
+  },
+  {
+   "zh": "今天 {day} 。",
+   "q": "昨天 星期 几 ？",
+   "o": [
+    "{prev}",
+    "{day}",
+    "{next}"
+   ],
+   "en": "Today is {day}.",
+   "qEn": "What day was it yesterday?",
+   "why": "昨天 is one day earlier."
+  },
+  {
+   "zh": "他 叫 王明 ， 她 叫 李月 。",
+   "q": "她 叫 什么 名字 ？",
+   "o": [
+    "李月",
+    "王明",
+    "李明"
+   ],
+   "en": "His name is Wang Ming, her name is Li Yue.",
+   "qEn": "What is her name?",
+   "why": "他 and 她 sound the same but are different people. Read which one is asked."
+  },
+  {
+   "zh": "今天 有 三 个 人 ， 明天 有 五 个 人 。",
+   "q": "明天 有 几 个 人 ？",
+   "o": [
+    "五 个",
+    "三 个",
+    "八 个"
+   ],
+   "en": "There are three people today, and there will be five tomorrow.",
+   "qEn": "How many people tomorrow?",
+   "why": "Three is today. The question asks about 明天."
+  },
+  {
+   "zh": "他 姓 王 ， 她 姓 李 。",
+   "q": "谁 姓 李 ？",
+   "o": [
+    "她",
+    "他",
+    "我"
+   ],
+   "en": "His surname is Wang, her surname is Li.",
+   "qEn": "Whose surname is Li?",
+   "why": "Two people. Find the one with 李."
+  },
+  {
+   "zh": "我 有 两 个 哥哥 ， 一 个 妹妹 。",
+   "q": "我 有 几 个 妹妹 ？",
+   "o": [
+    "一 个",
+    "两 个",
+    "三 个"
+   ],
+   "en": "I have two older brothers and one younger sister.",
+   "qEn": "How many younger sisters do I have?",
+   "why": "两个 belongs to 哥哥. The question asks about 妹妹."
+  },
+  {
+   "zh": "{A} 六 岁 ， {B} 十 岁 。",
+   "q": "{A} 几 岁 ？",
+   "o": [
+    "六 岁",
+    "十 岁",
+    "八 岁"
+   ],
+   "en": "{A} is six, {B} is ten.",
+   "qEn": "How old is {A}?",
+   "why": "Two people, two ages. Read who is asked."
+  },
+  {
+   "zh": "我 家 有 爸爸 、 妈妈 、 姐姐 、 我 。 姐姐 现在 不 在 家 。",
+   "q": "我 家 有 几 口 人 ？",
+   "o": [
+    "四 口",
+    "三 口",
+    "五 口"
+   ],
+   "en": "In my family there are Dad, Mum, my older sister and me. My older sister is not at home now.",
+   "qEn": "How many people are in my family?",
+   "why": "Someone who is out still counts as family."
+  },
+  {
+   "zh": "茶 十 块 钱 ， 咖啡 二 十 块 钱 。",
+   "q": "咖啡 多少 钱 ？",
+   "o": [
+    "二 十 块",
+    "十 块",
+    "十 二 块"
+   ],
+   "en": "Tea is ten yuan, coffee is twenty.",
+   "qEn": "How much is the coffee?",
+   "why": "十块 is the tea."
+  },
+  {
+   "zh": "{A} 喝 茶 ， {B} 喝 咖啡 。",
+   "q": "{B} 喝 什么 ？",
+   "o": [
+    "咖啡",
+    "茶",
+    "水"
+   ],
+   "en": "{A} drinks tea, {B} drinks coffee.",
+   "qEn": "What does {B} drink?",
+   "why": "Tea belongs to the other person."
+  },
+  {
+   "zh": "{A} 上午 {t} 点 喝 茶 ， 下午 {u} 点 喝 咖啡 。",
+   "q": "{A} 几 点 喝 咖啡 ？",
+   "o": [
+    "下午 {u} 点",
+    "上午 {t} 点",
+    "上午 {u} 点"
+   ],
+   "en": "{A} drinks tea at {t} in the morning and coffee at {u} in the afternoon.",
+   "qEn": "What time does {A} drink coffee?",
+   "why": "Check the hour and the half of the day: 上午 or 下午."
+  },
+  {
+   "zh": "{A} 去 学校 ， {B} 去 商店 。",
+   "q": "谁 去 商店 ？",
+   "o": [
+    "{B}",
+    "{A}",
+    "{C}"
+   ],
+   "en": "{A} goes to school, {B} goes to the shop.",
+   "qEn": "Who goes to the shop?",
+   "why": "The first person goes somewhere else."
+  },
+  {
+   "zh": "{A} 中午 去 饭馆 ， 下午 去 商店 。",
+   "q": "{A} 下午 去 哪儿 ？",
+   "o": [
+    "商店",
+    "饭馆",
+    "学校"
+   ],
+   "en": "{A} goes to a restaurant at noon and to the shop in the afternoon.",
+   "qEn": "Where does {A} go in the afternoon?",
+   "why": "The restaurant is at 中午. The question asks about 下午."
+  },
+  {
+   "zh": "{A} 看 电视 ， {B} 听 音乐 。",
+   "q": "谁 听 音乐 ？",
+   "o": [
+    "{B}",
+    "{A}",
+    "{C}"
+   ],
+   "en": "{A} watches TV, {B} listens to music.",
+   "qEn": "Who listens to music?",
+   "why": "The first person is watching TV."
+  },
+  {
+   "zh": "昨天 很 冷 ， 今天 很 热 。",
+   "q": "今天 天气 怎么样 ？",
+   "o": [
+    "很 热",
+    "很 冷",
+    "不 热"
+   ],
+   "en": "It was cold yesterday, it is hot today.",
+   "qEn": "How is the weather today?",
+   "why": "很冷 describes 昨天. The question asks about 今天."
+  },
+  {
+   "zh": "{A} 会 说 汉语 ， {B} 不 会 说 。",
+   "q": "谁 会 说 汉语 ？",
+   "o": [
+    "{A}",
+    "{B}",
+    "{C}"
+   ],
+   "en": "{A} can speak Chinese, {B} can't.",
+   "qEn": "Who can speak Chinese?",
+   "why": "不会 means the second person can't."
+  },
+  {
+   "zh": "{A} 坐 火车 去 北京 ， {B} 坐 飞机 去 北京 。",
+   "q": "{B} 怎么 去 北京 ？",
+   "o": [
+    "坐 飞机",
+    "坐 火车",
+    "坐 出租车"
+   ],
+   "en": "{A} goes to Beijing by train, {B} goes by plane.",
+   "qEn": "How does {B} go to Beijing?",
+   "why": "The train belongs to the other person."
+  },
+  {
+   "zh": "{A} 想 吃 苹果 ， {B} 想 吃 鸡蛋 。",
+   "q": "谁 想 吃 苹果 ？",
+   "o": [
+    "{A}",
+    "{B}",
+    "{C}"
+   ],
+   "en": "{A} wants to eat an apple, {B} wants to eat an egg.",
+   "qEn": "Who wants to eat an apple?",
+   "why": "Match the person to the food."
+  },
+  {
+   "zh": "{A} 有 一 只 猫 ， {B} 有 一 只 狗 。",
+   "q": "谁 有 狗 ？",
+   "o": [
+    "{B}",
+    "{A}",
+    "{C}"
+   ],
+   "en": "{A} has a cat, {B} has a dog.",
+   "qEn": "Who has a dog?",
+   "why": "The first person has the cat."
+  },
+  {
+   "zh": "{A} 早上 六 点 半 起床 ， {B} 七 点 半 起床 。",
+   "q": "{B} 几 点 起床 ？",
+   "o": [
+    "七 点 半",
+    "六 点 半",
+    "八 点 半"
+   ],
+   "en": "{A} gets up at half past six, {B} at half past seven.",
+   "qEn": "What time does {B} get up?",
+   "why": "Two people, two times. Read who is asked."
+  },
+  {
+   "zh": "{A} 每天 喝 咖啡 ， {B} 每天 喝 茶 。",
+   "q": "谁 每天 喝 茶 ？",
+   "o": [
+    "{B}",
+    "{A}",
+    "{C}"
+   ],
+   "en": "{A} drinks coffee every day, {B} drinks tea every day.",
+   "qEn": "Who drinks tea every day?",
+   "why": "Coffee belongs to the first person."
+  },
+  {
+   "zh": "我 认识 王 老师 ， 我 妹妹 不 认识 他 。",
+   "q": "谁 认识 王 老师 ？",
+   "o": [
+    "我",
+    "我 妹妹",
+    "我 妈妈"
+   ],
+   "en": "I know Teacher Wang, my younger sister doesn't.",
+   "qEn": "Who knows Teacher Wang?",
+   "why": "不认识 is the younger sister."
+  },
+  {
+   "zh": "{A} 和 {B} 都 在 家 ， {C} 在 学校 。",
+   "q": "谁 在 学校 ？",
+   "o": [
+    "{C}",
+    "{A}",
+    "{B}"
+   ],
+   "en": "{A} and {B} are both at home, {C} is at school.",
+   "qEn": "Who is at school?",
+   "why": "都在家 covers the first two people."
+  },
+  {
+   "zh": "{A} 今天 很 忙 ， 没有 时间 休息 ， {B} 下午 在 家 休息 。",
+   "q": "谁 有 时间 休息 ？",
+   "o": [
+    "{B}",
+    "{A}",
+    "{A} 和 {B}"
+   ],
+   "en": "{A} is busy today and has no time to rest, {B} is resting at home this afternoon.",
+   "qEn": "Who has time to rest?",
+   "why": "没有时间 belongs to the first person."
+  },
+  {
+   "zh": "{A} 上午 {t} 点 去 学校 ， 下午 {u} 点 回 家 。",
+   "q": "{A} 几 点 回 家 ？",
+   "o": [
+    "下午 {u} 点",
+    "上午 {t} 点",
+    "上午 {u} 点"
+   ],
+   "en": "{A} goes to school at {t} in the morning and goes home at {u} in the afternoon.",
+   "qEn": "What time does {A} go home?",
+   "why": "Going to school is 上午. Going home is 下午."
+  },
+  {
+   "zh": "我 的 衣服 是 白 的 ， 妹妹 的 衣服 是 红 的 。",
+   "q": "谁 的 衣服 是 红 的 ？",
+   "o": [
+    "妹妹 的",
+    "我 的",
+    "妈妈 的"
+   ],
+   "en": "My clothes are white, my younger sister's are red.",
+   "qEn": "Whose clothes are red?",
+   "why": "White is mine. Red is my sister's."
+  },
+  {
+   "zh": "我 觉得 这个 手机 很 贵 ， {A} 觉得 很 便宜 。",
+   "q": "谁 觉得 手机 很 贵 ？",
+   "o": [
+    "我",
+    "{A}",
+    "我 和 {A}"
+   ],
+   "en": "I think this phone is expensive, {A} thinks it is cheap.",
+   "qEn": "Who thinks the phone is expensive?",
+   "why": "Two people, two opinions."
+  },
+  {
+   "zh": "因为 {A} 今天 很 忙 ， 所以 {A} 明天 去 看 电影 。",
+   "q": "{A} 什么 时候 去 看 电影 ？",
+   "o": [
+    "明天",
+    "今天",
+    "昨天"
+   ],
+   "en": "Because {A} is busy today, {A} is going to see a film tomorrow.",
+   "qEn": "When is {A} going to see a film?",
+   "why": "今天 is the busy day. The film is 明天."
+  },
+  {
+   "zh": "{A} 先 去 商店 ， 再 去 医院 。",
+   "q": "{A} 先 去 哪儿 ？",
+   "o": [
+    "商店",
+    "医院",
+    "学校"
+   ],
+   "en": "{A} goes to the shop first, then to the hospital.",
+   "qEn": "Where does {A} go first?",
+   "why": "先 is first, 再 is next."
+  },
+  {
+   "zh": "猫 在 椅子 上 ， 狗 在 椅子 下 。",
+   "q": "椅子 下 有 什么 ？",
+   "o": [
+    "狗",
+    "猫",
+    "鱼"
+   ],
+   "en": "The cat is on the chair, the dog is under the chair.",
+   "qEn": "What is under the chair?",
+   "why": "上 is on, 下 is under."
+  },
+  {
+   "zh": "{A} 的 生日 是 五 月 六 号 ， {B} 的 生日 是 六 月 五 号 。",
+   "q": "{B} 的 生日 是 几 月 几 号 ？",
+   "o": [
+    "六 月 五 号",
+    "五 月 六 号",
+    "五 月 五 号"
+   ],
+   "en": "{A}'s birthday is May 6, {B}'s birthday is June 5.",
+   "qEn": "When is {B}'s birthday?",
+   "why": "Two people, two dates. Month first, then day."
+  }
+ ]
+}

@@ -10,6 +10,7 @@
 - **Watch 看戏.** Every role-play as a short animated show with subtitles, slow speed, and “play a part yourself”.
 - **100 new lines.** Chinese: first words, eating out, family dinner, making friends, getting around. English: everyday chat, cafes, travel, school and exams, talking about China. Four new role-plays.
 - **The day is the learner's own.** Streaks and daily games follow the time zone of the phone, not Shanghai.
+- **HSK 1** (Learn tab, while learning Chinese). A 15-minute lesson a day: recall, eight new words, listening, reading, and a line to say. 214 words in 26 bands, 52 sentence patterns, reviews after 1, 3, 7 and 21 days, and a drill for the kind of question you miss most. The mock test has 40 questions in 40 minutes and passes at 120 of 200. See `docs/hsk1.md`.
 
 **1.2.0 — puzzles, a coach, and Echo Plus.**
 

@@ -7,6 +7,7 @@ Echo Plus is the paid study package inside the Android app. The code is in the a
 | | Free | Echo Plus |
 | --- | --- | --- |
 | Lessons (all 340 lines), Watch, Translate | yes | yes |
+| HSK 1 lessons, mock test, word review | yes | yes |
 | Friends and challenges | yes | yes |
 | Daily puzzle, daily word games, coach warm-up | yes | yes |
 | Rated puzzles a day | 10 | no limit |

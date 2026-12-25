@@ -64,7 +64,7 @@ export type StreakView = {
   best: number;
   lastPracticeDay: string | null;
   practiceDays: readonly string[];
-  /** Clear matches ever. At least `practiceDays.length` for older records. */
+  /** Clear matches ever. Older records without a count start at `practiceDays.length`. */
   completed: number;
   /** Clear matches on the Shanghai day of `now`. 0 after midnight until the next Clear. */
   todayClears: number;
@@ -139,10 +139,13 @@ function countOf(value: unknown): number {
   return Math.floor(n);
 }
 
-/** Missing `completed` means one sentence per counted day. Never under-count those days. */
+/**
+ * Missing `completed` means one sentence per counted day. A stored count is kept as it is:
+ * a day finished with an HSK lesson has no clear lines of its own.
+ */
 function lifetimeCompletions(stored: unknown, practiceDays: readonly string[]): number {
   if (stored === undefined || stored === null) return practiceDays.length;
-  return Math.max(countOf(stored), practiceDays.length);
+  return countOf(stored);
 }
 
 export function readStreakRecord(storage: Pick<Storage, "getItem"> | null): StreakRecord {
@@ -299,6 +302,29 @@ export function recordClearMatch(
     recorded: true,
     dayJustCompleted: true,
   };
+  emitStreakChanged(storage, update);
+  return update;
+}
+
+/**
+ * A finished HSK lesson counts the day, the same as five Clears. It adds no Clears,
+ * because nothing has to be said out loud to finish one.
+ */
+export function recordLessonDay(storage: Pick<Storage, "getItem" | "setItem"> | null, now = new Date()): StreakUpdate {
+  const before = readStreakRecord(storage);
+  const view = viewStreak(before, now);
+  if (!storage || view.dayComplete) return noChange(view);
+  const today = shanghaiDateKey(now);
+  const current = (before.lastPracticeDay === addShanghaiDays(today, -1) ? view.current : 0) + 1;
+  const next: StreakRecord = {
+    ...before,
+    current,
+    best: Math.max(before.best, view.best, current),
+    lastPracticeDay: today,
+    practiceDays: normalizePracticeDays([...before.practiceDays, today]),
+  };
+  if (!writeRecord(storage, next)) return noChange(view);
+  const update: StreakUpdate = { view: viewStreak(next, now), milestoneJustHit: milestoneForDays(current), recorded: true, dayJustCompleted: true };
   emitStreakChanged(storage, update);
   return update;
 }
