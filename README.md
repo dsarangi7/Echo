@@ -33,6 +33,8 @@ Chinese cards show tone-marked pinyin, one syllable at a time, so that is the li
 
 The cat is an original mascot. Not Talking Tom, and not Talking Tat.
 
+iPhone: the App Store version is prepared but not published. Steps for the owner: [docs/ios.md](docs/ios.md). Until then, open the site in Safari and choose Share → Add to Home Screen.
+
 Live sites:
 
 - GitHub Pages: https://dsarangi7.github.io/Echo/ (base `/Echo/`)
