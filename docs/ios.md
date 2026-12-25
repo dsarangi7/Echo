@@ -105,7 +105,7 @@ Friends (top right) is optional: a name and a password, no email. There is no ch
 Echo Plus: tap the diamond.
 ```
 
-Screenshots: 6.9-inch iPhone (1320×2868 or 1290×2796). The `iPhone app` workflow keeps the simulator's pictures under *Artifacts*.
+Screenshots: `docs/app-store/iphone-6.9/`, eight pictures of 1320×2868, in the order of their numbers. Apple scales them for smaller iPhones. For the Simplified Chinese page put `08-home-cn.png` first.
 
 ### Mainland China
 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { inStoreApp } from "../native/platform";
 import { MODEL_LOAD_ERROR, formatMegabytes } from "../speech/model";
 import { ensureModel, modelDownload, subscribeModelDownload, type ModelDownload } from "../speech/stt";
 import {
@@ -125,7 +126,8 @@ export function ModelInterstitial({ onHearFirst }: { onHearFirst: () => void }) 
     sawPartial,
     latched,
   });
-  if (!view.show) return null;
+  // The store apps carry the voice model. Only the website downloads it.
+  if (!view.show || inStoreApp()) return null;
 
   return (
     <ModelInterstitialCard

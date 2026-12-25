@@ -22,6 +22,10 @@ xcrun simctl status_bar "$device" override --time 9:41 --batteryState charged --
 xcrun simctl install "$device" "$app"
 xcrun simctl privacy "$device" grant microphone "$id"
 
+# The first picture after a start can take a minute. Take it before the app is timed.
+xcrun simctl io "$device" screenshot "$out/warm-up.png" > /dev/null 2>&1 || true
+rm -f "$out/warm-up.png"
+
 log="$out/console.txt"
 : > "$log"
 xcrun simctl launch --console-pty "$device" "$id" > "$log" 2>&1 &
@@ -44,4 +48,6 @@ xcrun simctl terminate "$device" "$id" || true
 
 tr -d '\r' < "$log" | grep -o 'ECHO_TEST .*' | tee "$out/result.txt" || true
 grep -q ECHO_DONE "$log" || { echo "The app did not finish its self-test."; tail -40 "$log"; exit 1; }
+twice=$(md5 -q "$out"/*.png | sort | uniq -d | wc -l | tr -d ' ')
+[ "$twice" = 0 ] || echo "ECHO_TEST note: $twice picture(s) came late and show the wrong screen" | tee -a "$out/result.txt"
 ! grep -q 'ECHO_TEST FAIL' "$out/result.txt"

@@ -1,27 +1,34 @@
 /**
- * Takes the eight Play Store phone screenshots from the real app build.
+ * Takes the eight store screenshots from the real app build.
  *
  *   CAPACITOR=1 npm run build
  *   npx vite preview --port 4180 --base /     (leave it running)
  *   node scripts/play-screenshots.cjs http://localhost:4180/
  *
  * 360×720 at scale 3, so each PNG is 1080×2160. Needs Playwright with Chromium.
+ *
+ * For the App Store, build with CAPACITOR=ios and add "ios": 440×956 at scale 3 is 1320×2868,
+ * Apple's 6.9-inch size, saved in docs/app-store/iphone-6.9.
  */
 const { chromium } = require("playwright");
 const { join } = require("node:path");
 
 const url = process.argv[2] ?? "http://localhost:4180/";
-const out = join(__dirname, "../docs/play-store/phone");
+const apple = process.argv[3] === "ios";
+const out = join(__dirname, apple ? "../docs/app-store/iphone-6.9" : "../docs/play-store/phone");
+const viewport = apple ? { width: 440, height: 956 } : { width: 360, height: 720 };
 
 (async () => {
   const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
   const open = async (lang, seed = {}) => {
-    const context = await browser.newContext({ viewport: { width: 360, height: 720 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: lang === "zh" ? "en-US" : "zh-CN" });
+    const context = await browser.newContext({ viewport, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: lang === "zh" ? "en-US" : "zh-CN" });
     await context.addInitScript((items) => { for (const [key, value] of Object.entries(items)) localStorage.setItem(key, value); }, {
       "echo-landing-dismissed": "1", "echo-match-tip": "1", "echo-whisper-interstitial": "1", "echo-color-theme": "light", "echo-seals-seen": "[]", "echo-practice-lang": lang, ...seed,
     });
     const page = await context.newPage();
     await page.goto(url);
+    // This browser counts as the website. The store apps have the voice model inside and never show its download.
+    await page.addStyleTag({ content: "#model-interstitial, #model-note { display: none !important; }" });
     await page.waitForTimeout(1500);
     return { page, shot: (name) => page.screenshot({ path: join(out, `${name}.png`) }), close: () => context.close() };
   };
