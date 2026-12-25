@@ -1,4 +1,6 @@
+import { SystemBars, SystemBarsStyle } from "@capacitor/core";
 import { useEffect, useState } from "react";
+import { platform } from "../native/platform";
 
 /** Saved appearance. Missing key follows the system, then the dark default. */
 export const THEME_STORAGE_KEY = "echo-color-theme";
@@ -91,6 +93,8 @@ export function applyTheme(theme: ThemeChoice): void {
   paintTheme(theme, document.documentElement, meta);
   const apple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
   apple?.setAttribute("content", theme === "light" ? "default" : "black-translucent");
+  // The clock and battery have to stay readable when the app's look differs from the phone's.
+  if (platform() === "ios") void SystemBars.setStyle({ style: theme === "light" ? SystemBarsStyle.Light : SystemBarsStyle.Dark }).catch(() => undefined);
 }
 
 /** Apply before React paints. The head script does the same on first load. */

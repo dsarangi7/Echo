@@ -689,6 +689,8 @@ html[data-first="zh"] :is(.home, .play, .learn, .watch, .more, .friends-page, .p
 .scroll-gem { position: relative; display: inline-block; width: 150px; line-height: 0; }
 .scroll-gem > svg:first-child { width: 116px; height: auto; overflow: visible; }
 .scroll-gem .gem { position: absolute; right: -4px; bottom: -4px; transform: rotate(9deg); filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3)); }
+.plus-legal { display: flex; justify-content: center; gap: 20px; }
+.plus-legal a { color: inherit; }
 .theme-switch.is-three { grid-template-columns: repeat(3, 1fr); }
 
 /* ---------- Large screens: tabs move to the side ---------- */

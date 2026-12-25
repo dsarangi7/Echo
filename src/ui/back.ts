@@ -1,6 +1,6 @@
 import { App as NativeApp } from "@capacitor/app";
 import { useEffect, useRef } from "react";
-import { onAndroid } from "../plus/store";
+import { platform } from "../native/platform";
 
 /**
  * Android's Back button. The last screen opened closes first. With nothing open,
@@ -9,7 +9,7 @@ import { onAndroid } from "../plus/store";
 const stack: (() => void)[] = [];
 
 export function startBackButton(): () => void {
-  if (!onAndroid()) return () => undefined;
+  if (platform() !== "android") return () => undefined;
   const handle = NativeApp.addListener("backButton", () => {
     const top = stack[stack.length - 1];
     if (top) top();

@@ -72,7 +72,7 @@ describe("settings reminder", () => {
 
   it("arms the Android shell only after permission, and keeps the website on enableDailyReminder", () => {
     const src = readFileSync(new URL("../src/components/SettingsSheet.tsx", import.meta.url), "utf8");
-    expect(src).toContain("isAndroidShell()");
+    expect(src).toContain("isNativeShell()");
     expect(src).toContain("armNativeReminder(");
     expect(src).toContain("enableDailyReminder");
     expect(src).toContain("disableDailyReminder");

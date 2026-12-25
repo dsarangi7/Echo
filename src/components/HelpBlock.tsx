@@ -1,3 +1,4 @@
+import { inStoreApp } from "../native/platform";
 import { useState } from "react";
 import { detectInAppBrowser, inAppBannerCopy, pageHttpsUrl } from "../ui/inAppBrowser";
 import { Two } from "../ui/first";
@@ -31,7 +32,7 @@ export function HelpBlock({ ua, href }: Props) {
       <p className="theme-label" id="help-title">
         <Two en="Help" zh="帮助" />
       </p>
-      <aside className="browser-banner" id="wechat-banner" role="note">
+      {inStoreApp() ? null : <aside className="browser-banner" id="wechat-banner" role="note">
         <p className="zh">{banner.zh}</p>
         <p className="en">{banner.en}</p>
         {httpsUrl ? (
@@ -44,7 +45,7 @@ export function HelpBlock({ ua, href }: Props) {
             </button>
           </div>
         ) : null}
-      </aside>
+      </aside>}
       <p className="help-mail" id="help-feedback">
         <Two en="Feedback" zh="建议" />
         <a id="help-email" href="mailto:dsarangi7@gmail.com">

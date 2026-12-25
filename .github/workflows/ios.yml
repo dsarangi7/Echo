@@ -1,0 +1,56 @@
+name: iPhone app
+
+# Compiles the iPhone app with Xcode and lets it test itself in the simulator. No Apple account needed.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["ios/**", "src/**", "public/**", "scripts/ios-selftest.sh", "capacitor.config.ts", "vite.config.ts", "package-lock.json", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the web part, with the self-test
+        run: npm run build && npx cap sync ios
+        env:
+          CAPACITOR: ios
+          VITE_SELFTEST: "1"
+      - name: Compile with Xcode
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO build > build-ios.log 2>&1 || { grep -E "error:|warning: unable|BUILD FAILED" build-ios.log | sort -u | head -30 | while read -r l; do echo "::error::$l"; done; exit 1; }
+          du -sh build/ios/Build/Products/Debug-iphonesimulator/App.app
+      - name: Run it in the simulator
+        run: scripts/ios-selftest.sh build/ios/Build/Products/Debug-iphonesimulator/App.app shots
+      - name: Say what happened
+        if: always()
+        run: |
+          { echo '```'; cat shots/result.txt 2>/dev/null || echo "no result"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f shots/result.txt ]; then echo "::notice title=self-test::$(python3 -c 'import sys;print(open("shots/result.txt").read().replace("%","%25").replace("\n","%0A"))')"; fi
+          if [ -f shots/console.txt ] && ! grep -q ECHO_DONE shots/console.txt; then echo "::warning title=console::$(tail -40 shots/console.txt | cut -c1-300 | python3 -c 'import sys;print(sys.stdin.read().replace("%","%25").replace("\r","").replace("\n","%0A"))')"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-screens
+          path: |
+            shots
+            build-ios.log
+          if-no-files-found: ignore

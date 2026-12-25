@@ -1,24 +1,27 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { PLAN_COPY, PLUS_LIFETIME, PLUS_TABLE, type PlanId } from "../plus/plans";
-import { buyPlus, managePlus, refreshPlus, restorePlus, usePlus, type PlusState } from "../plus/store";
+import { platform } from "../native/platform";
+import { buyPlus, managePlus, refreshPlus, restorePlus, storeName, usePlus, type PlusState } from "../plus/store";
 import { useBack } from "../ui/back";
 import { CatFigure } from "./CatFigure";
 import { Gem } from "./Icons";
-import { Both, Two } from "../ui/first";
+import { Both, One, Two } from "../ui/first";
 
-const NOTE: Record<Exclude<PlusState["note"], "">, { en: string; zh: string }> = {
+const note = (store: string): Record<Exclude<PlusState["note"], "">, { en: string; zh: string }> => ({
   thanks: { en: "Thank you! Echo Plus is on.", zh: "谢谢支持！Echo Plus 已开通。" },
-  pending: { en: "Google Play is still taking the payment. Plus turns on when it clears.", zh: "Google Play 正在处理付款，到账后自动开通。" },
-  failed: { en: "Google Play could not finish that. You can try again.", zh: "Google Play 没有完成操作，可以再试一次。" },
+  pending: { en: `${store} is still taking the payment. Plus turns on when it clears.`, zh: `${store} 正在处理付款，到账后自动开通。` },
+  failed: { en: `${store} could not finish that. You can try again.`, zh: `${store} 没有完成操作，可以再试一次。` },
   restored: { en: "Found your purchase. Echo Plus is on.", zh: "已找到购买记录，Echo Plus 已开通。" },
-  nothing: { en: "No Echo Plus purchase on this Google account.", zh: "这个 Google 账号没有 Echo Plus 购买记录。" },
-};
+  nothing: { en: `No Echo Plus purchase on this ${store} account.`, zh: `这个 ${store} 账号没有 Echo Plus 购买记录。` },
+});
 
-/** The paper scroll that sells Echo Plus. Prices always come from Google Play. */
+/** The paper scroll that sells Echo Plus. Prices always come from the store. */
 export function PlusSheet({ onClose }: { onClose: () => void }) {
   const calm = Boolean(useReducedMotion());
   const plus = usePlus();
+  const store = storeName();
+  const apple = platform() === "ios";
   const [pick, setPick] = useState<PlanId | null>(null);
   const panel = useRef<HTMLElement>(null);
   useBack(true, onClose);
@@ -84,7 +87,7 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
 
             {plus.note ? (
               <p className="plus-note" id="plus-note" role="status">
-                <Two en={NOTE[plus.note].en} zh={NOTE[plus.note].zh} gap />
+                <Two en={note(store)[plus.note].en} zh={note(store)[plus.note].zh} gap />
               </p>
             ) : null}
 
@@ -119,21 +122,21 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
                   ))}
                 </div>
                 <button type="button" className="act primary plus-buy" id="plus-buy" disabled={plus.busy} onClick={() => void buyPlus(offer)}>
-                  <Two en={<>{plus.busy ? "Opening Google Play…" : `Get Plus for ${offer.price}`}</>} zh={<>{plus.busy ? "正在打开 Google Play" : `用 Google Play 付款 · ${PLAN_COPY[offer.plan].zh}`}</>} />
+                  <Two en={<>{plus.busy ? `Opening ${store}…` : `Get Plus for ${offer.price}`}</>} zh={<>{plus.busy ? `正在打开 ${store}` : `用 ${store} 付款 · ${PLAN_COPY[offer.plan].zh}`}</>} />
                 </button>
                 <p className="fine">
-                  <Both en={<>Google Play takes the payment. {offer.plan === "lifetime" ? "You pay once." : "It renews until you cancel in Google Play → Subscriptions."}</>} zh={<>由 Google Play 收款。{offer.plan === "lifetime" ? "只付一次。" : "会自动续订，可在 Google Play → 订阅 中取消。"}</>} />
+                  <Both en={<>{apple ? "Your Apple Account is charged." : "Google Play takes the payment."} {offer.plan === "lifetime" ? "You pay once." : apple ? "It renews until you cancel, at least 24 hours before the period ends, in Settings → Apple Account → Subscriptions." : "It renews until you cancel in Google Play → Subscriptions."}</>} zh={<>{apple ? "由你的 Apple 账户付款。" : "由 Google Play 收款。"}{offer.plan === "lifetime" ? "只付一次。" : apple ? "会自动续订，可在到期前至少 24 小时，到 设置 → Apple 账户 → 订阅 中取消。" : "会自动续订，可在 Google Play → 订阅 中取消。"}</>} />
                 </p>
               </>
             ) : (
               <p className="plus-note" id="plus-status" role="status">
                 {plus.status === "loading" ? (
                   <>
-                    <Two en="Asking Google Play…" zh="正在连接 Google Play" gap />
+                    <Two en={`Asking ${store}…`} zh={`正在连接 ${store}`} gap />
                   </>
                 ) : plus.status === "offline" ? (
                   <>
-                    <Two en="Google Play did not answer. Check the network and open this page again." zh="连接不上 Google Play，请检查网络后重新打开。" gap />
+                    <Two en={`${store} did not answer. Check the network and open this page again.`} zh={`连接不上 ${store}，请检查网络后重新打开。`} gap />
                   </>
                 ) : plus.status === "closed" ? (
                   <>
@@ -147,6 +150,18 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
               </p>
             )}
 
+            {plus.status !== "web" ? (
+              <p className="fine plus-legal" id="plus-legal">
+                <a href="https://dsarangi7.github.io/Echo/privacy/" target="_blank" rel="noreferrer">
+                  <One en="Privacy" zh="隐私政策" />
+                </a>
+                {apple ? (
+                  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer">
+                    <One en="Terms of use" zh="使用条款" />
+                  </a>
+                ) : null}
+              </p>
+            ) : null}
             {plus.status !== "web" && !bought && !plus.preview ? (
               <button type="button" className="quiet-link" id="plus-restore" disabled={plus.busy} onClick={() => void restorePlus()}>
                 <Both en="Restore a purchase" zh="恢复购买" />

@@ -1,6 +1,6 @@
 /**
  * Renders every icon, splash and Play graphic from the same ink-and-seal art.
- *   node scripts/make-brand-art.cjs
+ *   node scripts/make-brand-art.cjs          (or with part of a path, to draw only those: ios/)
  * Uses the Playwright Chromium that ships with the dev environment.
  */
 const { chromium } = require("playwright");
@@ -100,19 +100,24 @@ add("public/icons/icon-192.png", 192, 192, icon(192));
 add("public/icons/icon-512.png", 512, 512, icon(512));
 add("public/icons/icon-maskable-512.png", 512, 512, maskable(512));
 add("public/icons/apple-touch-icon.png", 180, 180, maskable(180));
+// Apple rounds the corners itself and refuses an icon with transparency.
+add("ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png", 1024, 1024, maskable(1024));
+for (const name of ["splash-2732x2732", "splash-2732x2732-1", "splash-2732x2732-2"]) add(`ios/App/App/Assets.xcassets/Splash.imageset/${name}.png`, 2732, 2732, splash(2732, 2732));
 add("docs/play-store/hi-res-icon-512.png", 512, 512, maskable(512));
 add("docs/play-store/feature-graphic-1024x500.png", 1024, 500, feature());
 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  for (const job of jobs) {
+  const only = process.argv[2];
+  const wanted = jobs.filter((job) => !only || job.path.includes(only));
+  for (const job of wanted) {
     await page.setViewportSize({ width: job.w, height: job.h });
     await page.setContent(`<html><body style="margin:0;background:transparent">${job.markup}</body></html>`);
     mkdirSync(dirname(job.path), { recursive: true });
     await page.locator("svg").screenshot({ path: job.path, omitBackground: true });
   }
   await browser.close();
-  writeFileSync(join(root, "public/favicon.svg"), icon(64).replace('width="64" height="64"', 'width="32" height="32"') + "\n");
-  console.log(`brand art: ${jobs.length} images`);
+  if (!only) writeFileSync(join(root, "public/favicon.svg"), icon(64).replace('width="64" height="64"', 'width="32" height="32"') + "\n");
+  console.log(`brand art: ${wanted.length} images`);
 })();

@@ -8,7 +8,7 @@ import { tipsFor } from "../../coach/tips";
 import { useVoiceTurn, type SayResult } from "../../coach/useVoiceTurn";
 import { InkBurst } from "../../motion/InkBurst";
 import { SceneArt } from "../../motion/SceneArt";
-import { onAndroid } from "../../plus/store";
+import { inStoreApp } from "../../native/platform";
 import { todayKey } from "../../puzzles/store";
 import { buzz, flipSound, stampSound } from "../../ui/feedback";
 import { CatFigure, type CatMood } from "../CatFigure";
@@ -101,9 +101,9 @@ export function CoachRun({ run, plus, onClose, onPlus }: Props) {
   const goRef = useRef(go);
   goRef.current = go;
 
-  // On the website, get this run's clips now. The Android app already has them.
+  // On the website, get this run's clips now. The store apps already have them.
   useEffect(() => {
-    if (onAndroid()) return;
+    if (inStoreApp()) return;
     for (const clip of new Set(run.steps.map((s) => s.clip))) void fetch(clip).catch(() => undefined);
   }, [run]);
 

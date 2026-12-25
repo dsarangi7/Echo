@@ -217,7 +217,7 @@ describe("streak chrome wiring", () => {
     expect(settings).toContain("enableDailyReminder");
     expect(settings).toContain("disableDailyReminder");
     expect(settings).toContain("armNativeReminder(");
-    expect(settings).toContain("isAndroidShell()");
+    expect(settings).toContain("isNativeShell()");
     expect(settings).not.toContain("syncNativeReminders()");
     expect(settings).not.toContain("recordPracticeClearOrPartial");
     expect(settings).not.toMatch(/\blocalStorage\b/);
