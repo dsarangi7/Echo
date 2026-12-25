@@ -1,6 +1,6 @@
 # Echo on the iPhone
 
-Version 1.3.0 (10), bundle id `com.ayk.echo`, iPhone only. The same web app as on Android, inside a Capacitor shell in `ios/`.
+Version 1.4.0 (11), bundle id `com.ayk.echo`, iPhone only. The same web app as on Android, inside a Capacitor shell in `ios/`.
 
 ## What works today without the App Store
 

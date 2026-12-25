@@ -2,7 +2,7 @@
 
 Draft for the owner to paste into Play Console. Nothing in this file was submitted.
 
-Package name stays `com.ayk.echo`. This release is `versionCode` **10**, `versionName` **1.3.0** (new Home and tabs, word games, friends, Watch, lessons for people new to Chinese). It installs over 1.2.0 (`versionCode` 9), 1.1.0 (`versionCode` 8), sideload 1.0.6 (`versionCode` 7) and 1.0.5 when Play signs with the same `echo` certificate. Play has not hosted this package before.
+Package name stays `com.ayk.echo`. This release is `versionCode` **11**, `versionName` **1.4.0** (the puzzle trail and the free-trial offer, on top of the new Home, word games, friends and Watch of 1.3.0). It installs over 1.3.0 (`versionCode` 10), 1.2.0 (`versionCode` 9), 1.1.0 (`versionCode` 8), sideload 1.0.6 (`versionCode` 7) and 1.0.5 when Play signs with the same `echo` certificate. Play has not hosted this package before.
 
 ## App identity
 
@@ -59,7 +59,7 @@ PLAY
 • Quick pairs: match words and meanings for one minute.
 • Four families: sixteen words, four hidden groups.
 • Ink word: find the hidden word, letter by letter.
-• Puzzles: build the line, hear the tone, choose the best reply, with a rating that grows with you.
+• Puzzles: walk with Echo through tea hills, bamboo and water towns to the Great Wall. Build the line, hear the tone, choose the best reply. Four right answers take you one step further.
 New daily games for everyone, every day.
 
 WATCH
@@ -90,7 +90,7 @@ All lessons, all shows, Translate, the daily games, challenges and friends are f
 • 快手配对：一分钟，把词和意思配成对。
 • 四家团圆：十六个词，藏着四家人。
 • 墨猜：一个字母一个字母，猜出藏着的词。
-• 解题：排词成句、听句选句、选回答，等级分跟着你涨。
+• 解题之路：跟课猫一起走过茶山、竹林、水乡，一直到长城和雪山。排词成句、听句选句、选回答，答对四题走一步。
 每天都有新题，大家的题都一样。
 
 【看戏】
@@ -124,10 +124,10 @@ Play’s rules, from [Add preview assets](https://support.google.com/googleplay/
 Phone files, in this order:
 
 1. `docs/play-store/phone/01-home.png` — Home: puzzles, a match, ratings, friends, Play.
-2. `docs/play-store/phone/02-practice-zh.png` — a Chinese lesson card with pinyin and characters.
-3. `docs/play-store/phone/03-families.png` — Four families.
+2. `docs/play-store/phone/02-trail.png` — the puzzle trail through China.
+3. `docs/play-store/phone/03-practice-zh.png` — a Chinese lesson card with pinyin and characters.
 4. `docs/play-store/phone/04-watch.png` — a show playing.
-5. `docs/play-store/phone/05-ink.png` — Ink word.
+5. `docs/play-store/phone/05-families.png` — Four families.
 6. `docs/play-store/phone/06-role-play.png` — a role-play: your turn to speak.
 7. `docs/play-store/phone/07-learn.png` — the lessons.
 8. `docs/play-store/phone/08-home-cn.png` — Home for someone learning English, in Chinese. For a zh-CN listing, put this one first.
@@ -251,7 +251,7 @@ A personal Play Console account created after 13 November 2023 must run a closed
 Suggested setup when you are ready:
 
 1. Testing → Closed testing → create a track (for example Alpha).
-2. Create a release and upload the **signed** AAB. Release name `1.3.0 (10)`.
+2. Create a release and upload the **signed** AAB. Release name `1.4.0 (11)`.
 3. Add a tester list or a Google Group you control. Testers must opt in from the link and install from Play, not only sideload the old APK.
 4. Roll out the closed release. Leave it running until 12 testers have stayed opted in for 14 days.
 5. Only then use “Apply for production”.
@@ -260,7 +260,7 @@ This draft does not create the track or add testers.
 
 ## Merchant profile
 
-A merchant profile (payments profile) is required before the app can charge money. 1.3.0 contains Google Play Billing and the Echo Plus page, but no product exists until you create it. You can publish 1.3.0 without a merchant profile: the page then says Echo Plus is not on sale yet, and everything free works. When you are ready, follow [echo-plus.md](echo-plus.md). If you publish without products, leave the Echo Plus sentence out of the full description until they are active.
+A merchant profile (payments profile) is required before the app can charge money. 1.4.0 contains Google Play Billing and the Echo Plus page, but no product exists until you create it. You can publish 1.4.0 without a merchant profile: the page then says Echo Plus is not on sale yet, and everything free works. When you are ready, follow [echo-plus.md](echo-plus.md). If you publish without products, leave the Echo Plus sentence out of the full description until they are active.
 
 ## Build the AAB
 
@@ -311,7 +311,7 @@ Confirm `applicationId` after a build:
 ./android/gradlew -p android :app:properties | grep -E 'applicationId|versionCode|versionName'
 ```
 
-The Gradle file sets `applicationId "com.ayk.echo"`, `versionCode 10`, `versionName "1.3.0"`.
+The Gradle file sets `applicationId "com.ayk.echo"`, `versionCode 11`, `versionName "1.4.0"`.
 
 More signing notes: [android.md](android.md).
 
@@ -331,16 +331,16 @@ Do these in Play Console yourself. This repository change does not call the Play
 10. **Store settings**: App, Education, email dsarangi7@gmail.com. Website https://dsarangi7.github.io/Echo/ .
 11. **Main store listing**: paste the name, short description, and full description. Upload `public/icons/icon-512.png`, `docs/play-store/feature-graphic-1024x500.png`, and the eight phone screenshots. Add the zh-CN listing if you want it.
 12. **App signing**: enroll in Play App Signing. New apps must. Prefer uploading the **existing** `echo` key so Play’s app signing certificate stays `9E:AA:B4:7F:…` and sideload installs can update later. Letting Google generate a new app signing key means everyone who installed the sideload APK must uninstall before they can install from Play. Do not create a second keystore for this.
-13. **Closed testing** → Create track → Create release → Upload the **signed** AAB. Release name `1.3.0 (10)`. Add release notes if you want. Save. Review the release. Start rollout to the closed track only.
+13. **Closed testing** → Create track → Create release → Upload the **signed** AAB. Release name `1.4.0 (11)`. Add release notes if you want. Save. Review the release. Start rollout to the closed track only.
 14. Invite testers. For a personal account created after 13 November 2023, keep at least 12 testers opted in for 14 continuous days before you apply for production.
 15. Do not open Production and do not submit the app for production review in this pass.
 16. Merchant profile and Echo Plus products: only when you decide to sell, with [echo-plus.md](echo-plus.md).
 
-After upload, Play Console → the release → App bundle explorer should show package `com.ayk.echo`, version code 10, version name 1.3.0.
+After upload, Play Console → the release → App bundle explorer should show package `com.ayk.echo`, version code 11, version name 1.4.0.
 
 ## Questions for the owner
 
-1. This tree is `versionCode` 10 / `versionName` 1.3.0 so 1.2.0, 1.1.0, sideload 1.0.6 or 1.0.5 can upgrade, if Play uses the same certificate.
+1. This tree is `versionCode` 11 / `versionName` 1.4.0 so 1.3.0, 1.2.0, 1.1.0, sideload 1.0.6 or 1.0.5 can upgrade, if Play uses the same certificate.
 2. On the Play App Signing screen, upload the existing key as the app signing key, or accept a Google-generated key and lose in-place updates from the sideload APK?
 3. Target age: 18+ as written, or include younger learners?
 4. Default store language: English, or 中文?

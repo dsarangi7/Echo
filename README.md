@@ -1,5 +1,7 @@
 # 课猫 Echo
 
+**1.4.0 — the puzzle trail.** Rated puzzles are a walk through China: tea hills, bamboo grove, water town, Great Wall, snow mountain. Four right answers clear a step and press a seal with its number in Chinese. The place follows from the number of solved puzzles, so nobody walks backwards and nothing extra is stored. Where a store reports a free trial of Echo Plus, the app offers it after the day's first cleared step, at zero in the shopper's own currency, with the later price and how to cancel below it. There is an iPhone app project too ([docs/ios.md](docs/ios.md)).
+
 **1.3.0 — a new Home, word games, friends, and Watch.** Tabs at the bottom: Home, Puzzles, Learn, Watch, More.
 
 - **Two editions of one app.** Someone learning Chinese reads the app in English with small Chinese. Someone learning English reads it in Chinese with small English. Settings → App language can fix it either way. The welcome screen asks what you are learning and what for, and puts those lessons first.
@@ -19,7 +21,7 @@
 
 All progress stays on the device. Every recording uses a voice that may be used in a paid app: Piper's `en_US-kristin` and `en_US-norman` for English (public-domain recordings) and Kokoro v1.1-zh for Chinese (Apache 2.0).
 
-**1.1.0 — the redesign.** Ink on rice paper with one red seal. Echo the cat is a character now: it listens (ears up, reacting to your voice), thinks while Whisper works, cheers on a clear line, worries on a miss, naps when left alone, and wears a scarf and lantern at Spring Festival (Asia/Shanghai calendar). A Clear presses a 很好 seal onto the card; a Partial presses 加油. Pinyin can be tone-colored. Taps and stamps have sound and vibration (Settings can turn each off). Fonts are self-hosted (Fraunces + a Noto Serif SC subset, `npm run fonts`) because Google Fonts does not load in mainland China. Icons, splash and Play graphics come from `scripts/make-brand-art.cjs`. Closed-testing steps: `docs/closed-testing-1.3.0.md`.
+**1.1.0 — the redesign.** Ink on rice paper with one red seal. Echo the cat is a character now: it listens (ears up, reacting to your voice), thinks while Whisper works, cheers on a clear line, worries on a miss, naps when left alone, and wears a scarf and lantern at Spring Festival (Asia/Shanghai calendar). A Clear presses a 很好 seal onto the card; a Partial presses 加油. Pinyin can be tone-colored. Taps and stamps have sound and vibration (Settings can turn each off). Fonts are self-hosted (Fraunces + a Noto Serif SC subset, `npm run fonts`) because Google Fonts does not load in mainland China. Icons, splash and Play graphics come from `scripts/make-brand-art.cjs`. Closed-testing steps: `docs/closed-testing-1.4.0.md`.
 
 **Speech scoring.** Whisper often writes traditional characters (會議) and picks a homophone for a syllable you said right (才购 for 采购). Chinese scoring now folds both sides to simplified (OpenCC character table, `src/data/t2s.json`) and compares toneless pinyin readings (pinyin-pro, loaded on the first Chinese Say it). On the app's own clips this took Whisper tiny from about 60% to 91% of syllables matched. The Android app also bundles **Whisper base** as the default *Accurate* model (93%, about 1.5× slower, +77 MB); *Fast* (tiny) is one tap away in Settings. The website ships tiny only — the build deletes `models/Xenova/whisper-base` unless `CAPACITOR=1`.
 

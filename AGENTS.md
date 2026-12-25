@@ -7,7 +7,7 @@ Handover notes for any coding agent working on this repo. Read this first, then 
 课猫 Echo is a free speaking-practice app for **English and Chinese**, built for two groups: people in China learning English (the main market), and English speakers, many in the USA, learning Chinese. One sentence card at a time: **Hear it** plays a recorded clip, **Say it** records the learner and marks matched words (English) or pinyin syllables (Chinese). Scoring is a count of matches, never an accent percentage. 1.3.0 has five tabs at the bottom: **Home, Puzzles, Learn, Watch, More**. Around the lessons there are puzzles, word games, a coach, role-plays, study courses, animated shows, friends and challenges, and Translate. **Echo Plus** is an optional Google Play purchase.
 
 - Owner's goal: a polished **Google Play** app (closed testing first), and later Chinese Android stores.
-- Package `com.ayk.echo`. Current version **1.3.0 / versionCode 10**.
+- Package `com.ayk.echo`. Current version **1.4.0 / versionCode 11** (iPhone: 1.4.0, build 11).
 - Live web: GitHub Pages `https://dsarangi7.github.io/Echo/` (base `/Echo/`, deploys from `main` only) and Vercel `https://echo-psi-ashen.vercel.app` (base `/`; previews per branch).
 
 ## Stack
@@ -64,7 +64,13 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 | Sentence data | `src/data/pack-en.json`, `pack-zh.json` (`zh`, `py`, `en`, `set`, `zhSet`), `intro.json`, `coach-scenes.json`, `coach-courses.json`, `twin-sounds.json`, `zh-words.json` (word tiles, generated), `word-topics.json` (word bank), `en-guess.json` (words Ink word accepts) |
 | Android | `android/`, `capacitor.config.ts`, `docs/android.md` |
 | iPhone | `ios/`, `src/native/platform.ts`, `docs/ios.md`, `scripts/ios-selftest.sh` + `src/dev/selftest.ts` (runs in the simulator), `.github/workflows/ios.yml`, `ios-release.yml` (TestFlight, needs the owner's Apple key) |
-| Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.3.0.md`, `docs/echo-plus.md`, `docs/play-store/` |
+| Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.4.0.md`, `docs/echo-plus.md`, `docs/play-store/` |
+
+## 1.4.0 — puzzle trail, free-trial offer, iPhone project
+
+- The trail is our own: the cat, a stone path, Chinese scenery, red seals. The owner showed another app's puzzle map as the idea. Do not copy its art.
+- The trial offer shows only what the store reports for that person, at most once a day, never on the website. The terms under the button are required by both stores.
+- The free limit is still 10 rated puzzles a day.
 
 ## 1.3.0 — new Home, word games, friends, Watch, two editions (merged to `main` 2026-12-25)
 
@@ -136,7 +142,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 **Android / Play**
 - New adaptive launcher icon (cat in red seal) incl. monochrome (themed icons), round icon, splash (paper), Android 12 splash attributes, notification color → seal red.
 - Web icons, favicon, Play hi-res icon, feature graphic, phone screenshots (1080×2160) regenerated.
-- versionCode 8 / versionName 1.1.0. `docs/closed-testing-1.3.0.md` (was 1.1.0): build steps, release notes (EN/中文), tester checklist. New personal Play accounts need **12 testers opted in for 14 consecutive days** before production.
+- versionCode 8 / versionName 1.1.0. `docs/closed-testing-1.4.0.md` (was 1.1.0): build steps, release notes (EN/中文), tester checklist. New personal Play accounts need **12 testers opted in for 14 consecutive days** before production.
 
 ### Commit 2 — "Hide Word decks" (`fa59ea2`)
 - Practice first, Translate second, word decks hidden. (Replaced by the tabs of 1.3.0.)
@@ -169,7 +175,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 ## Open items / next ideas
 
-1. Build the signed AAB from `main`, start the Play closed test (`docs/closed-testing-1.3.0.md`), create the Echo Plus products (`docs/echo-plus.md`), and connect a database to open friends accounts (`docs/friends-server.md`). In mainland China `*.vercel.app` is often blocked, so accounts there need another address.
+1. Build the signed AAB from `main`, start the Play closed test (`docs/closed-testing-1.4.0.md`), create the Echo Plus products (`docs/echo-plus.md`), and connect a database to open friends accounts (`docs/friends-server.md`). In mainland China `*.vercel.app` is often blocked, so accounts there need another address.
 2. Measure Say it speed on real (older) phones; if Whisper base is often >8 s, make Fast the default.
 3. Real-voice accuracy check (benchmarks used the app's own TTS clips).
 4. Content: more role-plays and courses. Hospital, renting, bank, trains, parcels and home repairs exist since 1.2.0.

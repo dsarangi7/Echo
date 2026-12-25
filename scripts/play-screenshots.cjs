@@ -45,7 +45,7 @@ const viewport = apple ? { width: 440, height: 956 } : { width: 360, height: 720
     await app.shot("07-learn");
     await app.page.click("#open-practice");
     await app.page.waitForTimeout(1200);
-    await app.shot("02-practice-zh");
+    await app.shot("03-practice-zh");
     await app.close();
   };
   const families = async () => {
@@ -55,7 +55,7 @@ const viewport = apple ? { width: 440, height: 956 } : { width: 360, height: 720
     await app.page.waitForTimeout(800);
     for (const at of [1, 6, 11]) await app.page.locator("[data-tile]").nth(at).click();
     await app.page.waitForTimeout(500);
-    await app.shot("03-families");
+    await app.shot("05-families");
     await app.close();
   };
   const watch = async () => {
@@ -66,18 +66,12 @@ const viewport = apple ? { width: 440, height: 956 } : { width: 360, height: 720
     await app.shot("04-watch");
     await app.close();
   };
-  const ink = async () => {
-    const app = await open("en");
-    await app.page.click("#home-ink");
-    await app.page.click("#game-begin");
-    await app.page.waitForTimeout(700);
-    const size = Number(await app.page.getAttribute("#ink-board", "data-size"));
-    for (const word of { 4: ["rain", "tone"], 5: ["train", "house"], 6: ["orange", "listen"] }[size]) {
-      await app.page.keyboard.type(word);
-      await app.page.keyboard.press("Enter");
-      await app.page.waitForTimeout(900);
-    }
-    await app.shot("05-ink");
+  const trail = async () => {
+    // Someone on step 13, where the tea hills end and the bamboo begins.
+    const app = await open("zh", { "echo-puzzles": JSON.stringify({ zh: { rating: 1012, best: 1012, played: 58, solved: 50 } }) });
+    await app.page.click("#home-solve");
+    await app.page.waitForTimeout(1400);
+    await app.shot("02-trail");
     await app.close();
   };
   const rolePlay = async () => {
@@ -93,7 +87,7 @@ const viewport = apple ? { width: 440, height: 956 } : { width: 360, height: 720
   };
 
   await Promise.all([home("zh", "01-home"), home("en", "08-home-cn"), practice(), families()]);
-  await Promise.all([watch(), ink(), rolePlay()]);
+  await Promise.all([watch(), trail(), rolePlay()]);
   await browser.close();
 })().catch((error) => {
   console.error(error);

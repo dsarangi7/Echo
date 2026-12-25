@@ -21,7 +21,7 @@ Nothing that was free in 1.1.0 became paid. The limits live in `src/puzzles/stor
 ## Set it up in Play Console
 
 1. **Payments profile (merchant).** Play Console → Settings → Payments profile. You need this before you can charge. Google's list of supported countries is at https://support.google.com/googleplay/android-developer/answer/9306917 . Mainland China and India were both on it when this was written. Check there whether your account type (personal or organization) qualifies.
-2. **Upload 1.3.0 (or 1.2.0) to a testing track first.** Play only lets you create products after it has seen a build with the billing permission.
+2. **Upload a build with billing to a testing track first** (1.2.0 or newer). Play only lets you create products after it has seen the billing permission. The free trial needs 1.4.0 or newer in the app; older versions ignore it and sell at the normal price.
 3. **Subscription.** Monetize → Products → Subscriptions → Create. The ids must match exactly:
    - Product id `echo_plus`
    - Base plan `monthly`, auto-renewing, every month

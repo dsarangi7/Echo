@@ -623,8 +623,9 @@ html:not([data-theme="light"]) .ink-clue > span { color: #ff9a85; }
 .trail-prop { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 7px 6px rgba(60, 44, 20, 0.16)); }
 .trail-gate.is-left { left: 14px; }
 .trail-gate.is-right { right: 14px; }
-.trail-gate { position: absolute; margin: 0; padding: 4px 16px; border-radius: 999px; background: rgba(255, 250, 238, 0.86); color: #2a2520; font: 680 15px var(--font-display); white-space: nowrap; }
-.trail-gate small { color: #6b6153 !important; }
+.trail-gate { position: absolute; margin: 0; padding: 5px 13px; border-radius: 14px; background: rgba(255, 250, 238, 0.86); color: #2a2520; font: 680 15px/1.25 var(--font-display); white-space: nowrap; }
+/* Two short lines, so that the sign stays clear of the stone on a narrow phone. */
+.trail-gate small { display: block; color: #6b6153 !important; }
 .stone {
   appearance: none;
   position: absolute;
