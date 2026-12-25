@@ -17,6 +17,7 @@ Handover notes for any coding agent working on this repo. Read this first, then 
 - Hear it: pre-generated MP3s in `public/audio/{en,zh}/NNN.mp3` (`scripts/generate-audio.py`). Voices for every clip: `scripts/echo_voices.py`.
 - Role-play, course and coach clips: `public/audio/coach/{en,zh}/<fnv1a of the text>.mp3` (`scripts/generate-coach-audio.py`).
 - HSK 1 clips: `public/audio/hsk/<fnv1a of the text>.mp3` (`scripts/generate-hsk-audio.py`), played at the exam's pace (`HSK_PACE`).
+- iPhone: Capacitor 8 shell in `ios/`, built on GitHub's Macs. Read `docs/ios.md`.
 - Android: Capacitor 8 shell in `android/` (local notifications, haptics, app/Back button, Google Play Billing through `@capgo/native-purchases`).
 - Friends server: `server/` (plain `Request` → `Response`, Postgres), served by `api/echo.ts` on Vercel or `server/node.ts` anywhere. Closed until `DATABASE_URL` exists. See `docs/friends-server.md`.
 - Tests: Vitest (`tests/`), ~330 tests. `tests/community.test.ts` runs the real SQL on PGlite. PWA via vite-plugin-pwa (web only, not in the Capacitor build).
@@ -29,6 +30,7 @@ npm run dev            # http://localhost:5173/Echo/
 npm test               # vitest run — must stay green
 npm run build          # web build (Whisper tiny only)
 CAPACITOR=1 npm run build && npx cap sync android   # app build (tiny + base)
+CAPACITOR=ios npm run build && npx cap sync ios   # iPhone build (tiny only)
 npm run android:bundle # signed AAB — needs Android SDK + the owner's `echo` keystore (owner's machine only)
 npm run server         # friends server on :8787, in memory without DATABASE_URL (then VITE_ECHO_API=http://localhost:8787/api/echo npm run dev)
 npm run fonts          # re-subset Chinese serif font after editing sentence text
@@ -62,6 +64,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 | Styles | `src/index.css` (base, older), `src/design.css` (1.1.0 design layer), `src/play.css` (1.2.0 screens), `src/shell.css` (1.3.0, loaded last), `src/fonts.css` (generated) |
 | Sentence data | `src/data/pack-en.json`, `pack-zh.json` (`zh`, `py`, `en`, `set`, `zhSet`), `intro.json`, `coach-scenes.json`, `coach-courses.json`, `twin-sounds.json`, `zh-words.json` (word tiles, generated), `word-topics.json` (word bank), `en-guess.json` (words Ink word accepts) |
 | Android | `android/`, `capacitor.config.ts`, `docs/android.md` |
+| iPhone | `ios/`, `src/native/platform.ts`, `docs/ios.md`, `scripts/ios-selftest.sh` + `src/dev/selftest.ts` (runs in the simulator), `.github/workflows/ios.yml`, `ios-release.yml` (TestFlight, needs the owner's Apple key) |
 | Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.3.0.md`, `docs/echo-plus.md`, `docs/play-store/` |
 
 ## HSK 1 course (after 1.3.0, version not bumped)
@@ -88,6 +91,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 - A word for the bank needs English, 汉字 and pinyin in `word-topics.json`. Then run `npm run pinyin` (it fills `also`, so that a word never fits two families, and fails on a misfit), `scripts/generate-coach-audio.py`, and the tests.
 - Single words are recorded with a lead-in ("The next word is, …") that is cut off afterwards (`after_pause` in `scripts/echo_voices.py`). Both voices mumble a word that stands alone.
 - Imports in `server/` and `api/` need the `.js` ending, or Vercel cannot load them.
+- The database address is taken apart in `connectionPlan` (`server/db.ts`). Neon adds `channel_binding=require`, the driver would pass that on, and Postgres refuses it. The tables are made in one locked step (`SETUP` in `server/schema.ts`), because several copies of the function can start together.
 
 ## 1.2.0 — puzzles, coach, Echo Plus (merged to `main` 2026-12-23)
 
@@ -155,6 +159,8 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 ## Rules and gotchas
 
+- **Two stores.** Text that an iPhone shows must not say Google, Play or Android, and the Play app must not say App Store. Use `storeName()` and `platform()`. The iPhone self-test and `tests/ios.test.ts` look for it.
+- The version is in `package.json`, `android/app/build.gradle` and the Xcode project. Raise all three together.
 - **Keep `npm test` green.** Many tests read source files as strings (e.g. element ids like `#cat-intro`, `#say`, `#hear`, `#landing-start`, attribute order in rendered HTML). Don't rename ids casually.
 - **No cloud speech or remote model hosts.** Tests forbid `SpeechRecognition` and `huggingface.co` in `src/speech`. `allowRemoteModels` stays false.
 - Don't put the Whisper ONNX files in the service-worker precache (12 MB cap).

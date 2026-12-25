@@ -2,7 +2,7 @@
  * Echo community, the whole database. Run on every cold start; each line is safe to repeat.
  * No email, no phone number, no messages. A name, a password hash, and scores.
  */
-export const SCHEMA = [
+const SCHEMA = [
   `create table if not exists echo_users (
     id text primary key,
     name text not null,
@@ -72,3 +72,12 @@ export const SCHEMA = [
     primary key (key, slot)
   )`,
 ];
+
+/**
+ * All of it in one trip, one server at a time. On a new database several copies of the function
+ * can start together, and two that create the same table would make one of them fail.
+ */
+export const SETUP = `do $setup$ begin
+  perform pg_advisory_xact_lock(732019);
+  ${SCHEMA.join(";\n  ")};
+end $setup$`;

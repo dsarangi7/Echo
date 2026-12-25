@@ -1,3 +1,4 @@
+import { InstallTip } from "./InstallTip";
 import { motion, useReducedMotion } from "framer-motion";
 import { useMemo, useState, type ReactNode } from "react";
 import { readMemory } from "../../coach/memory";
@@ -77,6 +78,8 @@ export function HomePanel({ lang, set }: Props) {
         })}
         <SmallCard id="home-warmup" art={<GameArt id="warmup" />} en="Warm-up" zh="今日热身" note={coach.warmups.includes(today) ? { en: "Done today", zh: "今天已完成" } : { en: "Five lines", zh: "五句话" }} fresh={!coach.warmups.includes(today)} onClick={() => go.run(warmupRun(lang, readMemory(), today, set))} />
       </motion.section>
+
+      <InstallTip />
 
       <Match lang={lang} suggest={community.data?.suggest[0] ?? null} best={book.pairsBest} rise={rise(1)} />
 

@@ -1,3 +1,4 @@
+import { REMINDER_APP_NOTE } from "../native/reminderCopy";
 import { parseReminderTime } from "../practice/shanghai";
 import {
   REMINDER_DENIED,
@@ -16,6 +17,8 @@ type Props = {
   /** 24-hour HH:MM from useReminderSettings(). */
   time: string;
   note: ReminderNote;
+  /** In the store apps the phone itself rings. */
+  inApp?: boolean;
   onChange: (next: { enabled: boolean; time: string }) => void;
 };
 
@@ -26,7 +29,8 @@ function timeFromInput(value: string): string | null {
 }
 
 /** Daily reminder toggle and 24h time. Storage and delivery stay in Kai's modules. */
-export function ReminderControl({ enabled, time, note, onChange }: Props) {
+export function ReminderControl({ enabled, time, note, inApp = false, onChange }: Props) {
+  const about = inApp ? REMINDER_APP_NOTE : REMINDER_HONESTY;
   const status =
     note === "denied"
       ? REMINDER_DENIED
@@ -77,7 +81,7 @@ export function ReminderControl({ enabled, time, note, onChange }: Props) {
             <Two as="span" en={status.en} zh={status.zh} />
           </>
         ) : null}
-        <Two as="span" en={REMINDER_HONESTY.en} zh={REMINDER_HONESTY.zh} />
+        <Two as="span" en={about.en} zh={about.zh} />
       </p>
     </div>
   );

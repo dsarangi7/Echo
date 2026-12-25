@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { armNativeReminder, isAndroidShell, reminderArmListener, type SyncResult } from "../native/syncReminders";
+import { platform } from "../native/platform";
+import { armNativeReminder, isNativeShell, reminderArmListener, type SyncResult } from "../native/syncReminders";
 import {
   REMINDER_ANDROID_BATTERY,
   REMINDER_ANDROID_DENIED,
   REMINDER_ANDROID_EXACT,
   REMINDER_ANDROID_FAILED,
   REMINDER_ANDROID_ON,
+  REMINDER_IOS_DENIED,
+  REMINDER_IOS_FAILED,
 } from "../native/reminderCopy";
 import { disableDailyReminder, enableDailyReminder, publishPracticeSnapshot } from "../practice/reminder-runtime";
 import { parseReminderTime, reminderSlotPassed, saveReminderSettings } from "../practice/reminder";
@@ -33,6 +36,7 @@ type Props = {
 };
 
 function alertCopy(result: SyncResult | null): { en: string; zh: string } | null {
+  if (platform() === "ios") return result === "denied" ? REMINDER_IOS_DENIED : result === "failed" ? REMINDER_IOS_FAILED : null;
   if (result === "denied") return REMINDER_ANDROID_DENIED;
   if (result === "exact-denied") return REMINDER_ANDROID_EXACT;
   if (result === "failed") return REMINDER_ANDROID_FAILED;
@@ -56,14 +60,14 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
   };
   const panelRef = useRef<HTMLElement>(null);
   useBack(open, onClose);
-  const [native, setNative] = useState(() => isAndroidShell());
+  const [native, setNative] = useState(() => isNativeShell());
   const [problem, setProblem] = useState<SyncResult | null>(null);
   const [webProblem, setWebProblem] = useState<"denied" | "unavailable" | null>(null);
   const [draftTime, setDraftTime] = useState<string | null>(null);
   const time = draftTime ?? reminder.time;
 
   useEffect(() => {
-    setNative(isAndroidShell());
+    setNative(isNativeShell());
     return reminderArmListener((detail) => {
       setProblem(detail.result === "off" || detail.result === "skipped" ? null : detail.result);
     });
@@ -83,7 +87,7 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
   async function apply(next: { enabled: boolean; time: string }) {
     const parsed = parseReminderTime(next.time) ?? reminder.time;
     setDraftTime(parsed);
-    if (isAndroidShell()) {
+    if (isNativeShell()) {
       const turningOn = next.enabled && !reminder.enabled;
       const result = await armNativeReminder({ enabled: next.enabled, time: parsed, test: turningOn });
       setProblem(result === "off" || result === "skipped" ? null : result);
@@ -150,11 +154,11 @@ export function SettingsSheet({ open, onClose, onShowLanding, onPlus }: Props) {
             </span>
           </button>
         ) : null}
-        <ReminderControl enabled={native ? on : reminder.enabled} time={time} note={note} onChange={(next) => void apply(next)} />
+        <ReminderControl inApp={native} enabled={native ? on : reminder.enabled} time={time} note={note} onChange={(next) => void apply(next)} />
         {on ? (
           <p className="reminder-alert is-on" id="reminder-android-note" role="status">
             <Two en={REMINDER_ANDROID_ON.en} zh={REMINDER_ANDROID_ON.zh} />
-            <Two as="span" en={REMINDER_ANDROID_BATTERY.en} zh={REMINDER_ANDROID_BATTERY.zh} />
+            {platform() === "ios" ? null : <Two as="span" en={REMINDER_ANDROID_BATTERY.en} zh={REMINDER_ANDROID_BATTERY.zh} />}
           </p>
         ) : null}
         {alert ? (

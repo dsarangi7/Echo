@@ -259,6 +259,11 @@ html:not([data-theme="light"]) .card-note.is-new { color: #ff9a85; }
 .match-close { appearance: none; position: absolute; top: -12px; right: -6px; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: var(--toggle); color: var(--text); cursor: pointer; }
 .match-close::after { content: ""; position: absolute; inset: -8px; }
 
+.install-tip { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; padding: 12px 34px 12px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow-lift); }
+.install-tip img { border-radius: 12px; }
+.install-tip p { display: grid; gap: 3px; margin: 0; font-size: 14.5px; line-height: 1.4; }
+.install-tip p > b { font-size: 16.5px; }
+.install-tip svg { vertical-align: -3px; }
 .tile-card { width: 116px; height: 118px; padding: 8px 6px; }
 .tile-art { display: grid; place-items: center; height: 44px; }
 .tile-art .game-art { width: 54px; height: auto; }
@@ -689,6 +694,8 @@ html[data-first="zh"] :is(.home, .play, .learn, .watch, .more, .friends-page, .p
 .scroll-gem { position: relative; display: inline-block; width: 150px; line-height: 0; }
 .scroll-gem > svg:first-child { width: 116px; height: auto; overflow: visible; }
 .scroll-gem .gem { position: absolute; right: -4px; bottom: -4px; transform: rotate(9deg); filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3)); }
+.plus-legal { display: flex; justify-content: center; gap: 20px; }
+.plus-legal a { color: inherit; }
 .theme-switch.is-three { grid-template-columns: repeat(3, 1fr); }
 
 /* ---------- Large screens: tabs move to the side ---------- */

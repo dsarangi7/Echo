@@ -20,3 +20,6 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 );
+
+// Only in the build that the iPhone simulator test makes (scripts/ios-selftest.sh).
+if (import.meta.env.VITE_SELFTEST === "1") void import("./dev/selftest").then((test) => test.run());

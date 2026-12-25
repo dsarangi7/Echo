@@ -24,10 +24,15 @@ function bridge(): NativeBridge | null {
   return host.Capacitor ?? null;
 }
 
-/** True inside the Capacitor Android shell. False on the website. */
-export function isAndroidShell(): boolean {
+function shell(): "android" | "ios" | null {
   const cap = bridge();
-  return Boolean(cap?.isNativePlatform?.() && cap.getPlatform?.() === "android");
+  const name = cap?.isNativePlatform?.() ? cap.getPlatform?.() : null;
+  return name === "android" || name === "ios" ? name : null;
+}
+
+/** True inside the Android and iPhone apps, which can ring while closed. False on the website. */
+export function isNativeShell(): boolean {
+  return shell() !== null;
 }
 
 export type SyncResult = ArmResult;
@@ -76,6 +81,8 @@ export async function prepareReminderPermissions(options?: { openExactSettings?:
   } catch {
     return "need-notification";
   }
+  // An iPhone rings on the minute without a second permission.
+  if (shell() === "ios") return display === "granted" ? "schedule" : "need-notification";
   const exactAlarm = await readExactAlarm();
   const gate = gateReminderPermissions({ display, exactAlarm });
   if (gate === "need-exact" && options?.openExactSettings) {
@@ -101,7 +108,7 @@ function persist(enabled: boolean, time: string, now: Date): void {
  * scheduling actually succeeds.
  */
 export async function syncNativeReminders(options?: { test?: boolean; now?: Date }): Promise<SyncResult> {
-  if (!isAndroidShell()) return "skipped";
+  if (!isNativeShell()) return "skipped";
   const now = options?.now ?? new Date();
   const storage = practiceLocalStorage();
   if (!storage) return "failed";
@@ -128,7 +135,7 @@ export async function syncNativeReminders(options?: { test?: boolean; now?: Date
  */
 export async function armNativeReminder(input: { enabled: boolean; time: string; test?: boolean; now?: Date }): Promise<SyncResult> {
   const now = input.now ?? new Date();
-  if (!isAndroidShell()) return "skipped";
+  if (!isNativeShell()) return "skipped";
   const storage = practiceLocalStorage();
   if (!storage) return "failed";
   migrateLegacyPracticeStorage(storage, now);
@@ -164,12 +171,15 @@ async function commitSchedule(time: string, includeTest: boolean, now: Date, ope
   const days = readStreakRecord(storage).practiceDays;
   const notifications = buildNativeReminderPlan(state, days, now);
   if (includeTest) notifications.push(buildTestReminder(now));
-  try {
-    await LocalNotifications.deleteChannel({ id: LEGACY_CHANNEL_ID });
-  } catch {
-    /* The 1.0.0 channel may not exist. */
+  // Channels are an Android idea. An iPhone has none and would refuse.
+  if (shell() === "android") {
+    try {
+      await LocalNotifications.deleteChannel({ id: LEGACY_CHANNEL_ID });
+    } catch {
+      /* The 1.0.0 channel may not exist. */
+    }
+    await LocalNotifications.createChannel(practiceChannel());
   }
-  await LocalNotifications.createChannel(practiceChannel());
   await cancelReminders();
   let scheduled: ScheduleResult;
   try {

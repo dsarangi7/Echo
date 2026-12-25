@@ -13,7 +13,7 @@ export type VoiceModelChoice = "fast" | "accurate";
 
 export const VOICE_MODEL_STORAGE_KEY = "echo-voice-model";
 
-/** True in the Capacitor build, which copies whisper-base into the app. */
+/** True in the Android build, which copies whisper-base into the app. */
 export function accurateModelBundled(): boolean {
   try {
     return import.meta.env.VITE_ECHO_ACCURATE === "1";

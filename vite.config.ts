@@ -34,10 +34,11 @@ function bundleEchoSync(): Plugin {
 }
 
 /**
- * The website ships Whisper tiny only. The Android app also ships Whisper base
- * (Settings → Voice model → Accurate). Drop the model a build does not use.
+ * The website and the iPhone app ship Whisper tiny only. The Android app also ships Whisper
+ * base (Settings → Voice model → Accurate). iOS ends a web view that uses too much memory, so
+ * base has to prove itself on real iPhones first. Drop the model a build does not use.
  */
-function pruneModels(capacitor: boolean): Plugin {
+function pruneModels(keepBase: boolean): Plugin {
   let outDir = "dist";
   return {
     name: "echo-prune-models",
@@ -46,24 +47,27 @@ function pruneModels(capacitor: boolean): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      if (!capacitor) rmSync(resolve(outDir, "models/Xenova/whisper-base"), { recursive: true, force: true });
+      if (!keepBase) rmSync(resolve(outDir, "models/Xenova/whisper-base"), { recursive: true, force: true });
     },
   };
 }
 
 const shim = (name: string) => fileURLToPath(new URL(`./src/speech/shims/${name}.ts`, import.meta.url));
 
-// /Echo/ on GitHub Pages. / on Vercel and in the Capacitor Android shell.
+// /Echo/ on GitHub Pages. / on Vercel and in the Capacitor shells.
 const base = resolveAppBase();
 const capacitorBuild = Boolean(process.env.CAPACITOR || process.env.VITE_CAPACITOR);
+/** CAPACITOR=1 is the Android app, CAPACITOR=ios the iPhone app. */
+const accurate = capacitorBuild && process.env.CAPACITOR !== "ios";
 
 export default defineConfig(({ command }) => ({
   define: {
-    "import.meta.env.VITE_ECHO_ACCURATE": JSON.stringify(capacitorBuild ? "1" : ""),
+    "import.meta.env.VITE_SELFTEST": JSON.stringify(process.env.VITE_SELFTEST === "1" ? "1" : ""),
+    "import.meta.env.VITE_ECHO_ACCURATE": JSON.stringify(accurate ? "1" : ""),
   },
   plugins: [
     react(),
-    pruneModels(capacitorBuild),
+    pruneModels(accurate),
     // A service worker fights the Capacitor WebView (stale shell, broken navigation).
     ...(capacitorBuild
       ? []

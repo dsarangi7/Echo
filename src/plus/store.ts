@@ -1,18 +1,18 @@
-import { Capacitor } from "@capacitor/core";
 import { useSyncExternalStore } from "react";
+import { inStoreApp, platform } from "../native/platform";
 import { practiceLocalStorage } from "../practice/streak";
-import { PLUS_LIFETIME, PLUS_PRODUCTS, PLUS_SUBSCRIPTION, ownedProduct, toOffers, type Offer, type StoreProduct, type StorePurchase } from "./plans";
+import { APPLE_PRODUCTS, PLUS_LIFETIME, PLUS_PRODUCTS, PLUS_SUBSCRIPTION, ownedApple, ownedProduct, toAppleOffers, toOffers, type Offer, type StoreProduct, type StorePurchase } from "./plans";
 
 /**
  * Who has Echo Plus.
  *
- * Google Play is the only source. When Play answers, its answer wins, including
- * "no longer owned". When Play cannot be reached (offline, no Play services),
+ * The phone's own store is the only source: Google Play, or the App Store on an iPhone. When
+ * it answers, its answer wins, including "no longer owned". When it cannot be reached (offline),
  * the last answer is kept: a lifetime purchase for good, a subscription for
  * OFFLINE_DAYS. There is no account and no server, so nothing leaves the phone.
  *
  * The website cannot sell anything. VITE_ECHO_PLUS_PREVIEW=1 unlocks Plus in a
- * build made for the owner to look at. Never set it for a build that goes to Play.
+ * build made for the owner to look at. Never set it for a build that goes to a store.
  */
 export const PLUS_STORAGE_KEY = "echo-plus";
 export const OFFLINE_DAYS = 14;
@@ -21,11 +21,11 @@ const DAY_MS = 86_400_000;
 export type Owned = { product: string; checkedAt: number };
 
 export type PlusStatus =
-  | "web" // Browser. Buying happens in the Android app.
+  | "web" // Browser. Buying happens in the app.
   | "loading"
-  | "ready" // Play returned at least one offer.
-  | "closed" // Play answered, and nothing is on sale.
-  | "offline"; // Play could not be reached.
+  | "ready" // The store returned at least one offer.
+  | "closed" // The store answered, and nothing is on sale.
+  | "offline"; // The store could not be reached.
 
 export type PlusState = {
   active: boolean;
@@ -57,20 +57,15 @@ export function stillOwned(owned: Owned | null, now: number): boolean {
   return now >= owned.checkedAt - DAY_MS && now - owned.checkedAt < OFFLINE_DAYS * DAY_MS;
 }
 
-export function onAndroid(): boolean {
-  try {
-    return Capacitor.isNativePlatform() && Capacitor.getPlatform() === "android";
-  } catch {
-    return false;
-  }
-}
+/** The name to show where a payment is explained. Each store forbids naming the other one. */
+export const storeName = (): string => (platform() === "ios" ? "App Store" : "Google Play");
 
 const PREVIEW = import.meta.env.VITE_ECHO_PLUS_PREVIEW === "1";
 
 function firstState(): PlusState {
   let owned: Owned | null = null;
   try {
-    owned = onAndroid() ? parseOwned(practiceLocalStorage()?.getItem(PLUS_STORAGE_KEY) ?? null) : null;
+    owned = inStoreApp() ? parseOwned(practiceLocalStorage()?.getItem(PLUS_STORAGE_KEY) ?? null) : null;
   } catch {
     /* private mode */
   }
@@ -79,7 +74,7 @@ function firstState(): PlusState {
     active: active || PREVIEW,
     preview: PREVIEW && !active,
     product: active ? owned!.product : null,
-    status: onAndroid() ? "loading" : "web",
+    status: inStoreApp() ? "loading" : "web",
     offers: [],
     busy: false,
     note: "",
@@ -118,9 +113,13 @@ function loadBilling(): Promise<Billing> {
   return billing;
 }
 
-/** Ask Play what this account owns. Throws when Play cannot answer. */
+/** Ask the store what this account owns. Throws when it cannot answer. */
 async function askOwned(): Promise<string | null> {
   const { NativePurchases } = await loadBilling();
+  if (platform() === "ios") {
+    const { purchases } = (await NativePurchases.getPurchases({ onlyCurrentEntitlements: true })) as { purchases: StorePurchase[] };
+    return ownedApple(purchases);
+  }
   const { purchases } = (await NativePurchases.getPurchases()) as { purchases: StorePurchase[] };
   // A pending payment that cleared later still needs its receipt confirmed, or Play refunds it after 3 days.
   for (const purchase of purchases) {
@@ -143,12 +142,16 @@ async function askOffers(): Promise<Offer[]> {
       throw err;
     }
   };
+  if (platform() === "ios") {
+    const { products } = await NativePurchases.getProducts({ productIdentifiers: Object.values(APPLE_PRODUCTS) });
+    return toAppleOffers(products as unknown as StoreProduct[]);
+  }
   return toOffers(await ask(PLUS_SUBSCRIPTION, "SUBS"), await ask(PLUS_LIFETIME, "INAPP"));
 }
 
 /** On launch and when the Plus page opens. Safe to call often. */
 export async function refreshPlus(): Promise<void> {
-  if (!onAndroid()) return;
+  if (!inStoreApp()) return;
   try {
     setOwned(await askOwned());
     const offers = await askOffers();
@@ -159,7 +162,7 @@ export async function refreshPlus(): Promise<void> {
 }
 
 export async function buyPlus(offer: Offer): Promise<void> {
-  if (!onAndroid() || readPlus().busy) return;
+  if (!inStoreApp() || readPlus().busy) return;
   patch({ busy: true, note: "" });
   try {
     const { NativePurchases, PURCHASE_TYPE } = await loadBilling();
@@ -169,14 +172,15 @@ export async function buyPlus(offer: Offer): Promise<void> {
       ...(offer.basePlanId ? { planIdentifier: offer.basePlanId } : {}),
       ...(offer.offerToken ? { offerToken: offer.offerToken } : {}),
     });
-    // Unlock on Play's own list, not on the reply to the tap.
+    // Unlock on the store's own list, not on the reply to the tap.
     const product = await askOwned();
     setOwned(product);
     patch({ note: product ? "thanks" : "pending" });
   } catch (err) {
-    const code = (err as { code?: string } | null)?.code;
-    if (code === "USER_CANCELED") patch({ note: "" });
-    else if (code === "PURCHASE_PENDING") patch({ note: "pending" });
+    const { code, message } = (err ?? {}) as { code?: string; message?: string };
+    // The App Store side sends words where Google Play sends a code.
+    if (code === "USER_CANCELED" || message === "User cancelled") patch({ note: "" });
+    else if (code === "PURCHASE_PENDING" || message === "Transaction pending") patch({ note: "pending" });
     else if (code === "ITEM_ALREADY_OWNED") await restorePlus(true);
     else patch({ note: "failed" });
   } finally {
@@ -185,9 +189,11 @@ export async function buyPlus(offer: Offer): Promise<void> {
 }
 
 export async function restorePlus(force = false): Promise<void> {
-  if (!onAndroid() || (readPlus().busy && !force)) return;
+  if (!inStoreApp() || (readPlus().busy && !force)) return;
   patch({ busy: true, note: "" });
   try {
+    // Apple wants a sign-in when someone asks to restore. Play already knows the account.
+    if (platform() === "ios" && !force) await (await loadBilling()).NativePurchases.restorePurchases();
     const product = await askOwned();
     setOwned(product);
     patch({ note: product ? "restored" : "nothing" });
@@ -198,9 +204,9 @@ export async function restorePlus(force = false): Promise<void> {
   }
 }
 
-/** Google Play's own page to change or cancel the subscription. */
+/** The store's own page to change or cancel the subscription. */
 export async function managePlus(): Promise<void> {
-  if (!onAndroid()) return;
+  if (!inStoreApp()) return;
   const { NativePurchases } = await loadBilling();
   await NativePurchases.manageSubscriptions().catch(() => undefined);
 }

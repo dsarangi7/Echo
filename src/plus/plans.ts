@@ -5,7 +5,11 @@
  *   subscription  echo_plus           base plans: monthly, yearly
  *   one-time      echo_plus_lifetime
  *
- * The app shows whichever of them Google Play returns, at Play's own price.
+ * App Store Connect has no base plans, so an iPhone needs three products (docs/ios.md):
+ *   subscriptions echo_plus_monthly, echo_plus_yearly
+ *   one-time      echo_plus_lifetime
+ *
+ * The app shows whichever of them the store returns, at the store's own price.
  * A price is never written in the app.
  */
 export const PLUS_SUBSCRIPTION = "echo_plus";
@@ -13,6 +17,7 @@ export const PLUS_LIFETIME = "echo_plus_lifetime";
 export const PLUS_PRODUCTS = [PLUS_SUBSCRIPTION, PLUS_LIFETIME] as const;
 
 export type PlanId = "monthly" | "yearly" | "lifetime";
+export const APPLE_PRODUCTS: Record<PlanId, string> = { monthly: "echo_plus_monthly", yearly: "echo_plus_yearly", lifetime: PLUS_LIFETIME };
 export const PLAN_ORDER: readonly PlanId[] = ["yearly", "monthly", "lifetime"];
 
 export const PLAN_COPY: Record<PlanId, { en: string; zh: string; per: string; perZh: string }> = {
@@ -24,7 +29,7 @@ export const PLAN_COPY: Record<PlanId, { en: string; zh: string; per: string; pe
 export type Offer = {
   plan: PlanId;
   productId: string;
-  /** Google Play's own text, such as "¥18.00". */
+  /** The store's own text, such as "¥18.00". */
   price: string;
   offerToken?: string;
   basePlanId?: string;
@@ -44,6 +49,10 @@ export type StorePurchase = {
   purchaseState?: string;
   isAcknowledged?: boolean;
   purchaseToken?: string;
+  /** iPhone only. */
+  isActive?: boolean;
+  revocationDate?: string;
+  subscriptionState?: string;
 };
 
 /** Subscriptions come back as identifier = base plan, planIdentifier = product. */
@@ -71,6 +80,25 @@ export function toOffers(subs: readonly StoreProduct[], once: readonly StoreProd
 export function ownedProduct(purchases: readonly StorePurchase[]): string | null {
   const mine = purchases.filter((p) => p.purchaseState === "1" && (PLUS_PRODUCTS as readonly string[]).includes(p.productIdentifier));
   return (mine.find((p) => p.productIdentifier === PLUS_LIFETIME) ?? mine[0])?.productIdentifier ?? null;
+}
+
+/** The App Store sells each plan as a product of its own. */
+export function toAppleOffers(products: readonly StoreProduct[]): Offer[] {
+  return PLAN_ORDER.flatMap((plan) => {
+    const product = products.find((p) => p.identifier === APPLE_PRODUCTS[plan]);
+    return product ? [{ plan, productId: product.identifier, price: product.priceString }] : [];
+  });
+}
+
+/**
+ * What an Apple account owns, under the same two names as on Android. Refunded purchases carry
+ * a revocation date. A subscription counts while Apple calls it active or still retries a card.
+ */
+export function ownedApple(purchases: readonly StorePurchase[]): string | null {
+  const live = purchases.filter((p) => !p.revocationDate);
+  if (live.some((p) => p.productIdentifier === APPLE_PRODUCTS.lifetime)) return PLUS_LIFETIME;
+  const subs: readonly string[] = [APPLE_PRODUCTS.monthly, APPLE_PRODUCTS.yearly];
+  return live.some((p) => subs.includes(p.productIdentifier) && (p.isActive === true || p.subscriptionState === "inGracePeriod")) ? PLUS_SUBSCRIPTION : null;
 }
 
 /** What stays free and what Plus adds. Shown on the Plus page. */

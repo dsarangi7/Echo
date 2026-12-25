@@ -7,6 +7,11 @@ const config: CapacitorConfig = {
   android: {
     allowMixedContent: false,
   },
+  ios: {
+    // The page draws under the status bar and leaves room with safe-area insets.
+    contentInset: "never",
+    backgroundColor: "#f4eee2",
+  },
   plugins: {
     LocalNotifications: {
       smallIcon: "ic_stat_echo",

@@ -11,7 +11,7 @@ import { RECALL_TAG } from "../../hsk/recall";
 import type { ErrorTag, Line, Pattern } from "../../hsk/types";
 import { InkBurst } from "../../motion/InkBurst";
 import { syncNativeReminders } from "../../native/syncReminders";
-import { onAndroid } from "../../plus/store";
+import { inStoreApp } from "../../native/platform";
 import { publishPracticeSnapshot } from "../../practice/reminder-runtime";
 import { addShanghaiDays } from "../../practice/shanghai";
 import { practiceLocalStorage, recordLessonDay } from "../../practice/streak";
@@ -59,10 +59,10 @@ export function HskSession({ onClose }: { onClose: () => void }) {
   const [finished, setFinished] = useState<OpenSession | null>(null);
   const open = state.open;
 
-  // On the website, get this lesson's clips now. The Android app already has them.
+  // On the website, get this lesson's clips now. The phone apps already have them.
   const plan = open?.plan;
   useEffect(() => {
-    if (!plan || onAndroid()) return;
+    if (!plan || inStoreApp()) return;
     const lines = [...plan.newIds.flatMap((id) => [wordOf(id).hanzi, exampleOf(id).zh]), ...plan.listening.map((item) => item.line.zh), read(plan.say).zh];
     for (const zh of new Set(lines)) void fetch(hskClipUrl(zh)).catch(() => undefined);
   }, [plan]);
