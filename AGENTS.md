@@ -62,7 +62,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 | Android | `android/`, `capacitor.config.ts`, `docs/android.md` |
 | Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.3.0.md`, `docs/echo-plus.md`, `docs/play-store/` |
 
-## 1.3.0 — new Home, word games, friends, Watch, two editions
+## 1.3.0 — new Home, word games, friends, Watch, two editions (merged to `main` 2026-12-25)
 
 **Decisions**
 - The owner wanted the *layout* of a well-known chess app's home screen. Only the layout is shared. Every drawing, name, color and text is ours. Keep it that way: copied art can get the app removed from Google Play, and a test forbids other products' names in `src`.
