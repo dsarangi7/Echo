@@ -2,6 +2,7 @@ import { platform } from "../native/platform";
 import { gradeTranscript } from "../practice/score";
 import type { Lang } from "../practice/types";
 import { resampleTo16k } from "../speech/resample";
+import { requestMicrophone } from "../speech/record";
 import { ensureModel, transcribe } from "../speech/stt";
 import enPack from "../data/pack-en.json";
 import zhPack from "../data/pack-zh.json";
@@ -83,11 +84,29 @@ export async function run(): Promise<void> {
   await check("say-it-en", () => heard("en", 0));
   await check("say-it-zh", () => heard("zh", 140));
   await check("microphone", async () => {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // The way the app asks. After Hear it, an iPhone refuses to record until the sound mode is switched.
+    const stream = await requestMicrophone();
     const label = stream.getAudioTracks()[0]?.label ?? "no track";
     stream.getTracks().forEach((track) => track.stop());
     return label;
   });
+  await check("buttons", async () => {
+    // As a learner does it: hear the line, then say it. The simulator's microphone hears a quiet room.
+    await tap("#tab-learn");
+    await tap("#open-practice");
+    await tap("#hear");
+    await wait(2500);
+    await tap("#say");
+    const live = document.querySelector("#say")?.className ?? "";
+    const problem = document.querySelector("#err")?.textContent?.trim();
+    if (problem) throw new Error(problem);
+    if (!/live|listening/.test(live)) throw new Error(`Say it is "${live}"`);
+    await shot("0-listening");
+    await tap("#say");
+    await wait(1500);
+    return `listening, then: ${document.querySelector("#notice-heard, #err")?.textContent?.trim().slice(0, 80) || "stopped"}`;
+  });
+  await tap("#practice-back").catch(() => undefined);
   const screens: [string, string[]][] = [
     ["3-lesson", ["#tab-learn", "#open-practice"]],
     ["4-puzzles", ["#practice-back", "#tab-puzzles"]],
