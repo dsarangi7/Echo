@@ -11,6 +11,7 @@ import { CatFigure } from "../CatFigure";
 import { SealStamp } from "../SealStamp";
 import { Stage } from "../play/Stage";
 import { TAG_NAME, TagChip } from "./bits";
+import { Two, Both } from "../../ui/first";
 import { AnswerLines, QuizCard } from "./QuizCard";
 
 const clock = (ms: number) => {
@@ -72,7 +73,7 @@ function Paper({ mock, onClose }: { mock: OpenMock; onClose: () => void }) {
       onClose={onClose}
       top={
         <p className={left < 300_000 ? "mock-clock is-low" : "mock-clock"} id="mock-clock" role="timer">
-          {clock(left)} <small>{item.tag[0] === "L" ? "Listening 听力" : "Reading 阅读"}</small>
+          <Both en={clock(left)} zh={item.tag[0] === "L" ? "Listening 听力" : "Reading 阅读"} />
         </p>
       }
       side={
@@ -83,16 +84,13 @@ function Paper({ mock, onClose }: { mock: OpenMock; onClose: () => void }) {
       foot={sheet ? null : (
         <div className="play-acts mock-acts">
           <button type="button" className="act ghost" id="mock-back" disabled={at === 0} onClick={() => go(at - 1)}>
-            <b>Back</b>
-            <small>上一题</small>
+            <Two en="Back" zh="上一题" />
           </button>
           <button type="button" className={flagged ? "act ghost is-flagged" : "act ghost"} id="mock-flag" aria-pressed={flagged} onClick={() => change((old) => ({ flags: flagged ? old.flags.filter((one) => one !== at) : [...old.flags, at] }))}>
-            <b>{flagged ? "Flagged" : "Flag"}</b>
-            <small>{flagged ? "已标记" : "标记"}</small>
+            <Two en={flagged ? "Flagged" : "Flag"} zh={flagged ? "已标记" : "标记"} />
           </button>
           <button type="button" className="act primary" id="mock-next" onClick={() => (last ? setSheet(true) : go(at + 1))}>
-            <b>{last ? "Review" : "Next"}</b>
-            <small>{last ? "检查" : "下一题"}</small>
+            <Two en={last ? "Review" : "Next"} zh={last ? "检查" : "下一题"} />
           </button>
         </div>
       )}
@@ -100,11 +98,11 @@ function Paper({ mock, onClose }: { mock: OpenMock; onClose: () => void }) {
       {sheet ? (
         <section className="end-card mock-sheet" id="mock-grid">
           <h2>
-            {answered} of {items.length} answered <small>已答 {answered}/{items.length} 题</small>
+            <Both en={`${answered} of ${items.length} answered`} zh={`已答 ${answered}/${items.length} 题`} />
           </h2>
           {(["listening", "reading"] as const).map((part) => (
             <div key={part}>
-              <p className="who">{part === "listening" ? "Listening" : "Reading"} <small>{part === "listening" ? "听力" : "阅读"}</small></p>
+              <p className="who"><Both en={part === "listening" ? "Listening" : "Reading"} zh={part === "listening" ? "听力" : "阅读"} /></p>
               <ol>
                 {items.map((one, i) =>
                   (one.tag[0] === "L") === (part === "listening") ? (
@@ -120,15 +118,14 @@ function Paper({ mock, onClose }: { mock: OpenMock; onClose: () => void }) {
           ))}
           {answered < items.length ? (
             <p className="play-note">
-              {items.length - answered} still empty. An empty answer scores 0. <small>还有 {items.length - answered} 题没答，不答不得分。</small>
+              <Both en={`${items.length - answered} still empty. An empty answer scores 0.`} zh={`还有 ${items.length - answered} 题没答，不答不得分。`} />
             </p>
           ) : null}
           <button type="button" className="act primary" id="mock-submit" onClick={handIn}>
-            <b>Hand it in</b>
-            <small>交卷</small>
+            <Two en="Hand it in" zh="交卷" />
           </button>
           <button type="button" className="quiet-link" onClick={() => setSheet(false)}>
-            Back to question {at + 1} <small>回到第 {at + 1} 题</small>
+            <Both en={`Back to question ${at + 1}`} zh={`回到第 ${at + 1} 题`} />
           </button>
         </section>
       ) : (
@@ -154,7 +151,7 @@ export function MockReport({ result, onClose }: { result: MockResult; onClose: (
   const wrong = items.filter((item, i) => result.answers[i] !== item.answer);
   const { maxScore } = curriculum.exam;
   return (
-    <Stage id="hsk-mock" label="Mock test result. 模拟考试成绩" onClose={onClose} top={<p className="play-name"><b>Mock test</b> <small>模拟考试</small></p>}>
+    <Stage id="hsk-mock" label="Mock test result. 模拟考试成绩" onClose={onClose} top={<p className="play-name"><Two en="Mock test" zh="模拟考试" gap /></p>}>
       <section className="end-card" id="mock-report">
         <div className="end-cat">
           <CatFigure mood={result.passed ? "happy" : "idle"} season="scholar" variant="peek" />
@@ -164,12 +161,12 @@ export function MockReport({ result, onClose }: { result: MockResult; onClose: (
           <RollNumber value={result.score} id="mock-score" /> <small>/ {maxScore}</small>
         </p>
         <h2>
-          {result.passed ? "That is a pass" : `${PASS - result.score} points to a pass`} <small>{result.passed ? `过了！合格线 ${PASS} 分` : `离合格还差 ${PASS - result.score} 分`}</small>
+          <Both en={result.passed ? "That is a pass" : `${PASS - result.score} points to a pass`} zh={result.passed ? `过了！合格线 ${PASS} 分` : `离合格还差 ${PASS - result.score} 分`} />
         </h2>
         <div className="mock-parts">
           {(["listening", "reading"] as const).map((part) => (
             <p key={part}>
-              <b>{result[part]}</b>/100 <span>{part === "listening" ? "Listening" : "Reading"} <small>{part === "listening" ? "听力" : "阅读"}</small></span>
+              <b>{result[part]}</b>/100 <span><Both en={part === "listening" ? "Listening" : "Reading"} zh={part === "listening" ? "听力" : "阅读"} /></span>
             </p>
           ))}
         </div>
@@ -195,7 +192,7 @@ export function MockReport({ result, onClose }: { result: MockResult; onClose: (
       {wrong.length > 0 ? (
         <section className="shelf mock-wrong">
           <h2>
-            What went wrong <small>错题</small>
+            <Both en="What went wrong" zh="错题" />
           </h2>
           {wrong.map((item) => {
             const i = items.indexOf(item);
@@ -213,8 +210,7 @@ export function MockReport({ result, onClose }: { result: MockResult; onClose: (
         </section>
       ) : null}
       <button type="button" className="act primary puzzle-check" id="mock-done" onClick={onClose}>
-        <b>Done</b>
-        <small>好的</small>
+        <Two en="Done" zh="好的" />
       </button>
     </Stage>
   );

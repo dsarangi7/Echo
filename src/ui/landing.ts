@@ -1,10 +1,10 @@
-import type { EchoMode } from "../components/ModeNav";
+import { TABS, type Tab } from "./go";
 
 /** Set after the cat landing is dismissed. Stays set across reloads. */
 export const LANDING_DISMISSED_KEY = "echo-landing-dismissed";
 
 /** The open tab, so a later visit opens where they left off. */
-export const APP_MODE_KEY = "echo-app-mode";
+export const APP_TAB_KEY = "echo-app-tab";
 
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem"> | null;
 
@@ -32,19 +32,18 @@ export function clearLandingDismissed(storage: StorageLike): void {
   }
 }
 
-export function readAppMode(storage: StorageLike): EchoMode {
+export function readAppTab(storage: StorageLike): Tab {
   try {
-    const value = storage?.getItem(APP_MODE_KEY);
-    if (value === "translate" || value === "puzzles" || value === "coach" || value === "hsk" || value === "words") return value;
-    return "practice";
+    const value = storage?.getItem(APP_TAB_KEY);
+    return TABS.find((tab) => tab.id === value)?.id ?? "home";
   } catch {
-    return "practice";
+    return "home";
   }
 }
 
-export function writeAppMode(storage: StorageLike, mode: EchoMode): void {
+export function writeAppTab(storage: StorageLike, tab: Tab): void {
   try {
-    storage?.setItem(APP_MODE_KEY, mode);
+    storage?.setItem(APP_TAB_KEY, tab);
   } catch {
     /* Ignore. */
   }

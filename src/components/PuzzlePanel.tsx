@@ -1,24 +1,23 @@
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
-import { useCoach } from "../coach/store";
+import { motion, useReducedMotion } from "framer-motion";
 import { IncenseTimer } from "../motion/IncenseTimer";
 import { RollNumber } from "../motion/RollNumber";
 import type { Lang } from "../practice/types";
-import { usePracticeStreak } from "../practice/usePracticeSignals";
+import { FREE_GAMES_PER_DAY, dailyMark, extraLeft, gameChain, useGames } from "../games/store";
+import { GAMES } from "../games/types";
 import { FREE_RATED_PER_DAY, dailyChain, dailyDone, nextRank, rankFor, ratedLeft, runsLeft, todayKey, useAllPuzzles } from "../puzzles/store";
-import { SEALS, earnedSeals } from "../ui/seals";
-import { SealMark } from "./SealMark";
-import { PuzzlePlay, type PuzzleMode } from "./play/PuzzlePlay";
+import { Both, One, Two } from "../ui/first";
+import { useGo } from "../ui/go";
+import { GameArt } from "./Icons";
+import { SealAlbum } from "./SealAlbum";
 
-type Props = { lang: Lang; plus: boolean; onPlus: () => void };
+type Props = { lang: Lang; plus: boolean };
 
-export function PuzzlePanel({ lang, plus, onPlus }: Props) {
+export function PuzzlePanel({ lang, plus }: Props) {
+  const go = useGo();
+  const games = useGames();
   const calm = Boolean(useReducedMotion());
   const all = useAllPuzzles();
   const record = all[lang];
-  const coach = useCoach();
-  const streak = usePracticeStreak();
-  const [mode, setMode] = useState<PuzzleMode | null>(null);
   const today = todayKey();
   const [, month, date] = today.split("-").map(Number);
   const rank = rankFor(record.rating);
@@ -28,27 +27,24 @@ export function PuzzlePanel({ lang, plus, onPlus }: Props) {
   const chain = dailyChain(record.dailyDays, today);
   const left = ratedLeft(record, today, plus);
   const runs = runsLeft(record, today, plus);
-  const mine = new Set(earnedSeals({ streak, puzzles: all, coach }));
   const pop = (i: number) => (calm ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { type: "spring" as const, stiffness: 300, damping: 28, delay: i * 0.05 } });
 
   return (
     <div className="play" id="puzzle-panel">
-      <motion.button type="button" className="daily-card" id="open-daily" onClick={() => setMode("daily")} {...pop(0)}>
+      <motion.button type="button" className="daily-card" id="open-daily" onClick={() => go.puzzles("daily")} {...pop(0)}>
         <span className="tearoff" aria-hidden="true">
           <i>{month}月</i>
           <b>{date}</b>
           {done ? <em>完成</em> : null}
         </span>
         <span className="daily-copy">
-          <b>Daily puzzle</b>
-          <small>每日一题</small>
+          <Two en="Daily puzzle" zh="每日一题" />
           <span>
-            {done ? "Done for today. A new one comes at midnight, Beijing time." : "One line: hear it, build it, say it."}
-            <small>{done ? "今天完成了，北京时间零点换新题。" : "一句话：听、排、说。"}</small>
+            <Both en={done ? "Done for today. A new one comes at midnight." : "One line: hear it, build it, say it."} zh={done ? "今天完成了，零点换新题。" : "一句话：听、排、说。"} />
           </span>
           {chain > 0 ? (
             <span className="chain" id="home-chain">
-              {chain} {chain === 1 ? "day" : "days"} in a row <small>连续 {chain} 天</small>
+              <Both en={<>{chain} {chain === 1 ? "day" : "days"} in a row</>} zh={<>连续 {chain} 天</>} />
             </span>
           ) : null}
         </span>
@@ -82,63 +78,73 @@ export function PuzzlePanel({ lang, plus, onPlus }: Props) {
             <RollNumber value={record.rating} id="home-rating" />
           </p>
           <p className="rank-name">
-            {rank.en} <small>{rank.zh}级</small>
+            <Both en={rank.en} zh={<>{rank.zh}级</>} />
           </p>
           <p className="rank-next">
-            {next ? `${next.from - record.rating} to ${next.en}` : "The top rank"} <small>{next ? `离${next.zh}级还差 ${next.from - record.rating} 分` : "最高级"}</small>
+            <Both en={next ? `${next.from - record.rating} to ${next.en}` : "The top rank"} zh={next ? `离${next.zh}级还差 ${next.from - record.rating} 分` : "最高级"} />
           </p>
         </div>
         <div className="rank-act">
-          <button type="button" className="act primary" id="open-rated" onClick={() => setMode("rated")}>
-            <b>Solve puzzles</b>
-            <small>开始解题</small>
+          <button type="button" className="act primary" id="open-rated" onClick={() => go.puzzles("rated")}>
+            <Two en="Solve puzzles" zh="开始解题" />
           </button>
           <p className="left-note" id="home-left">
-            {plus ? "No limit 不限题数" : `${left} of ${FREE_RATED_PER_DAY} free today 今天还有 ${left} 题`}
+            {plus ? <One en="No limit" zh="不限题数" /> : <One en={`${left} of ${FREE_RATED_PER_DAY} free today`} zh={`今天还有 ${left} 题免费`} />}
           </p>
         </div>
       </motion.section>
 
-      <motion.button type="button" className="run-card" id="open-run" onClick={() => setMode("run")} {...pop(2)}>
+      <motion.section className="shelf" aria-label="Word games. 单词游戏" {...pop(2)}>
+        <h2>
+          <Both en="Word games" zh="单词游戏" />
+        </h2>
+        <ul className="game-list" id="game-list">
+          {GAMES.map((game) => {
+            const mark = game.id === "families" || game.id === "ink" ? dailyMark(games[lang], game.id, today) : null;
+            const daily = game.id === "families" || game.id === "ink";
+            const chain = game.id === "families" || game.id === "ink" ? gameChain(games[lang], game.id, today) : 0;
+            return (
+              <li key={game.id}>
+                <button type="button" className="game-card" id={`open-${game.id}`} onClick={() => go.game({ game: game.id, daily: daily && !mark })}>
+                  <GameArt id={game.id} />
+                  <span className="game-copy">
+                    <Two en={game.en} zh={game.zh} />
+                    <span>
+                      <Both en={game.how} zh={game.zhHow} />
+                    </span>
+                  </span>
+                  {daily ? (
+                    <span className={mark ? "card-note" : "card-note is-new"}>
+                      {mark ? <One en={`${chain} in a row`} zh={`连续 ${chain} 天`} /> : <One en="New today" zh="今日新题" />}
+                    </span>
+                  ) : null}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="left-note" id="games-left">
+          {plus ? <One en="No limit" zh="不限次数" /> : <One en={`${extraLeft(games, today, plus)} of ${FREE_GAMES_PER_DAY} extra games left today. Daily games and challenges are always free.`} zh={`今天还能多玩 ${extraLeft(games, today, plus)} 局。每日题和好友挑战一直免费。`} />}
+        </p>
+      </motion.section>
+
+      <motion.button type="button" className="run-card" id="open-run" onClick={() => go.puzzles("run")} {...pop(3)}>
         <span className="run-copy">
-          <b>One incense</b>
-          <small>一炷香</small>
+          <Two en="One incense" zh="一炷香" />
           <span>
-            Three minutes, three misses.
-            <small>三分钟，错三次就结束。</small>
+            <Both en="Three minutes, three misses." zh="三分钟，错三次就结束。" />
           </span>
           <span className="run-best">
-            {record.runBest > 0 ? `Best ${record.runBest} 最好 ${record.runBest}` : "No score yet 还没有成绩"} · {plus ? "no limit 不限" : runs > 0 ? "1 free today 今天可玩一次" : "back tomorrow 明天再来"}
+            <One en={record.runBest > 0 ? `Best ${record.runBest}` : "No score yet"} zh={record.runBest > 0 ? `最好 ${record.runBest}` : "还没有成绩"} /> · <One en={plus ? "no limit" : runs > 0 ? "1 free today" : "back tomorrow"} zh={plus ? "不限次数" : runs > 0 ? "今天可玩一次" : "明天再来"} />
           </span>
         </span>
         <IncenseTimer left={0.86} label="Incense" />
         <Go />
       </motion.button>
 
-      <motion.section className="album" id="seal-album" aria-label="Seal album. 印章册" {...pop(3)}>
-        <h2>
-          Seal album <small>印章册</small>
-          <span className="album-count" id="album-count">
-            {mine.size}/{SEALS.length}
-          </span>
-        </h2>
-        <ul>
-          {SEALS.map((seal) => {
-            const got = mine.has(seal.id);
-            return (
-              <li key={seal.id} className={got ? "got" : undefined} data-seal={seal.id}>
-                <SealMark mark={seal.mark} round={seal.round} empty={!got} />
-                <b>{seal.en}</b>
-                <small>{seal.zh}</small>
-              </li>
-            );
-          })}
-        </ul>
-      </motion.section>
-
-      <AnimatePresence>
-        {mode ? <PuzzlePlay key={mode} mode={mode} lang={lang} plus={plus} onClose={() => setMode(null)} onPlus={onPlus} /> : null}
-      </AnimatePresence>
+      <motion.div {...pop(4)}>
+        <SealAlbum />
+      </motion.div>
     </div>
   );
 }

@@ -24,6 +24,7 @@ import { SealStamp } from "../SealStamp";
 import { Stage } from "../play/Stage";
 import { HearButton, Pinyin, TAG_NAME, WordLine, hearHsk } from "./bits";
 import { QuizCard, QuizVerdict } from "./QuizCard";
+import { Two, Both } from "../../ui/first";
 import { RecallCard, RecallVerdict, WordFacts } from "./RecallRun";
 
 export const STEPS = [
@@ -115,7 +116,7 @@ function Steps({ step }: { step: number }) {
         <b>
           {step + 1}. {STEPS[step]!.en}
         </b>{" "}
-        <small>{STEPS[step]!.zh}</small>
+       <Both en="" zh={STEPS[step]!.zh} />
       </p>
     </div>
   );
@@ -256,8 +257,7 @@ function NewStep({ open, at, voice, tally, move, done, frame }: Framed) {
             setLevel(level + 1);
           }}
         >
-          <b>{level === 0 ? "Show pinyin" : "Show meaning"}</b>
-          <small>{level === 0 ? "看拼音" : "看意思"}</small>
+          <Two en={level === 0 ? "Show pinyin" : "Show meaning"} zh={level === 0 ? "看拼音" : "看意思"} />
         </button>
       </div>
       ),
@@ -302,7 +302,7 @@ function NewWord({ id, level, voice }: { id: number; level: number; voice: Voice
       <p className="hsk-big" lang="zh-CN">
         {word.hanzi}
       </p>
-      <p className="hsk-reading">{level > 0 ? <Pinyin text={word.pinyin} /> : <span className="hsk-wait">Say it to yourself first <small>先自己读一读</small></span>}</p>
+      <p className="hsk-reading">{level > 0 ? <Pinyin text={word.pinyin} /> : <span className="hsk-wait"><Both en="Say it to yourself first" zh="先自己读一读" /></span>}</p>
       {level > 0 && said ? (
         <p className="hsk-note">
           Say it as <Pinyin text={said} />: two 3rd tones, so the first one rises.
@@ -312,7 +312,7 @@ function NewWord({ id, level, voice }: { id: number; level: number; voice: Voice
         <>
           <p className="hsk-meaning">{word.meaning}</p>
           {word.note ? <p className="hsk-note">{word.note}</p> : null}
-          {word.status === "R-only" ? <p className="hsk-note">Only to recognise when you hear it. It is not tested. <small>听懂就行，不考。</small></p> : null}
+          {word.status === "R-only" ? <p className="hsk-note"><Both en="Only to recognise when you hear it. It is not tested." zh="听懂就行，不考。" /></p> : null}
           <div className="hsk-example">
             <WordLine line={example} py />
             <p className="verdict-mean">{example.en}</p>
@@ -357,9 +357,9 @@ export function SayDock({ voice, zh, onNext, next, nextZh, onSaid }: { voice: Vo
       {said ? (
         <p className="play-note" role="status" id="say-result">
           {said.outcome === "recognition_fail" ? (
-            <>The microphone may have misheard. Try once more. <small>可能没听清，再说一次。</small></>
+            <><Both en="The microphone may have misheard. Try once more." zh="可能没听清，再说一次。" /></>
           ) : clear ? (
-            <>Clear. Every character matched. <small>很好，都说对了。</small></>
+            <><Both en="Clear. Every character matched." zh="很好，都说对了。" /></>
           ) : (
             <>{said.label} <small>再听一遍，再说一次。</small></>
           )}
@@ -380,12 +380,10 @@ export function SayDock({ voice, zh, onNext, next, nextZh, onSaid }: { voice: Vo
             })
           }
         >
-          <b>{voice.phase === "listening" ? "Listening…" : voice.phase === "thinking" ? "Checking…" : said ? "Say it again" : "Say it"}</b>
-          <small>{voice.phase === "listening" ? "在听" : voice.phase === "thinking" ? "在核对" : said ? "再说一次" : "说一说"}</small>
+          <Two en={voice.phase === "listening" ? "Listening…" : voice.phase === "thinking" ? "Checking…" : said ? "Say it again" : "Say it"} zh={voice.phase === "listening" ? "在听" : voice.phase === "thinking" ? "在核对" : said ? "再说一次" : "说一说"} />
         </button>
         <button type="button" className={clear ? "act primary" : "act ghost"} id="say-next" disabled={busy} onClick={onNext}>
-          <b>{next}</b>
-          <small>{nextZh}</small>
+          <Two en={next} zh={nextZh} />
         </button>
       </div>
     </div>
@@ -442,7 +440,7 @@ function CloseStep({ open, at, voice, move, done, frame }: Framed) {
     return frame(
       <section className="hsk-card" id="hsk-flash" data-word={id}>
         <p className="puzzle-ask">
-          For tomorrow <small>明天还会见到</small>
+          <Both en="For tomorrow" zh="明天还会见到" />
         </p>
         {turned ? <WordFacts id={id} /> : <p className="hsk-big" lang="zh-CN">{wordOf(id).hanzi}</p>}
       </section>,
@@ -462,8 +460,7 @@ function CloseStep({ open, at, voice, move, done, frame }: Framed) {
             move(at + 1);
           }}
         >
-          <b>{turned ? "Next" : "Turn it over"}</b>
-          <small>{turned ? "下一张" : "翻面"}</small>
+          <Two en={turned ? "Next" : "Turn it over"} zh={turned ? "下一张" : "翻面"} />
         </button>
       </div>,
       `${at + 1}/${cards.length}`,
@@ -477,7 +474,7 @@ function CloseStep({ open, at, voice, move, done, frame }: Framed) {
         <CatFigure mood={mood} level={voice.level} season="scholar" variant="peek" />
       </div>
       <p className="puzzle-ask">
-        Say today's line <small>说说今天的句子</small>
+        <Both en="Say today's line" zh="说说今天的句子" />
       </p>
       <SaidLine line={line} said={said} />
       {said?.outcome === "clear" ? <SealStamp kind="clear" /> : null}
@@ -505,7 +502,7 @@ function Done({ session, onClose }: { session: OpenSession; onClose: () => void 
   const missed = [...new Set(state.log.filter((miss) => miss.day === today).map((miss) => miss.tag))] as ErrorTag[];
   const all = session.answered > 0 && session.right === session.answered;
   return (
-    <Stage id="hsk-session" label="Lesson done. 课程完成" onClose={onClose} top={<p className="play-name"><b>Lesson done</b> <small>今天的课完成了</small></p>}>
+    <Stage id="hsk-session" label="Lesson done. 课程完成" onClose={onClose} top={<p className="play-name"><Two en="Lesson done" zh="今天的课完成了" gap /></p>}>
       <section className="end-card" id="hsk-done">
         <div className="end-cat">
           <CatFigure mood="happy" season="scholar" variant="peek" />
@@ -513,7 +510,7 @@ function Done({ session, onClose }: { session: OpenSession; onClose: () => void 
           <InkBurst burst={1} size={1.2} />
         </div>
         <h2>
-          {session.right} of {session.answered} right <small>{session.answered} 题对了 {session.right} 题</small>
+          <Both en={`${session.right} of ${session.answered} right`} zh={`${session.answered} 题对了 ${session.right} 题`} />
         </h2>
         <p>
           {session.plan.newIds.length > 0 ? `${session.plan.newIds.length} new words. ` : ""}
@@ -529,8 +526,7 @@ function Done({ session, onClose }: { session: OpenSession; onClose: () => void 
           </ul>
         ) : null}
         <button type="button" className="act primary" id="hsk-finish" onClick={onClose}>
-          <b>Done</b>
-          <small>好的</small>
+          <Two en="Done" zh="好的" />
         </button>
       </section>
     </Stage>

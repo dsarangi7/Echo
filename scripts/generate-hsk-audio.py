@@ -24,15 +24,15 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public" / "audio" / "hsk"
 
 
-def finished(text: str, py: str) -> tuple[str, str]:
-    """A lone word needs a full stop, or the voice trails off before its last sound (电影 came out as 便用)."""
-    # The reader takes "一。" for one long word, so 一 stays bare.
-    return (text, py) if text[-1] in "。？！" or text == "一" else (f"{text}。", f"{py}.")
+def finished(row: dict) -> tuple[str, str]:
+    """A phrase such as 三只狗 needs a full stop, or the voice trails off. Lone words get a lead-in in echo_voices.py."""
+    text, py = row["text"], row["py"]
+    return (text, py) if row["role"] == "word" or text[-1] in "。？！" else (f"{text}。", f"{py}.")
 
 
 def main() -> None:
     rows = json.loads(subprocess.run(["node", str(ROOT / "scripts" / "hsk-clips.mjs")], cwd=ROOT, check=True, capture_output=True).stdout)
-    want = [Clip("zh", *finished(row["text"], row["py"]), row["role"], OUT / f"{row['id']}.mp3") for row in rows]
+    want = [Clip("zh", *finished(row), row["role"], OUT / f"{row['id']}.mp3") for row in rows]
     files = {clip.mp3 for clip in want}
     if len(files) != len(want):
         raise SystemExit("Two lines share a clip id. Change one line.")

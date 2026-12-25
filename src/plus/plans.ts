@@ -75,10 +75,11 @@ export function ownedProduct(purchases: readonly StorePurchase[]): string | null
 
 /** What stays free and what Plus adds. Shown on the Plus page. */
 export const PLUS_TABLE: readonly { en: string; zh: string; free: string; plus: string }[] = [
-  { en: "Practice, Translate, HSK 1, daily puzzle, coach warm-up", zh: "练习、翻译、HSK 1、每日一题、教练热身", free: "✓", plus: "✓" },
+  { en: "Lessons, HSK 1, Watch, Translate, daily games, friends", zh: "课文、HSK 1、看戏、翻译、每日游戏、好友", free: "✓", plus: "✓" },
   { en: "Rated puzzles a day", zh: "每天的积分题", free: "10", plus: "∞" },
   { en: "Incense runs a day", zh: "每天的一炷香", free: "1", plus: "∞" },
-  { en: "Role-plays, each language", zh: "情景对话（每种语言）", free: "3", plus: "all 8" },
+  { en: "Extra word games a day", zh: "每天加玩的单词游戏", free: "3", plus: "∞" },
+  { en: "Role-plays, each language", zh: "情景对话（每种语言）", free: "5", plus: "all 10" },
   { en: "Study courses, each language", zh: "学习课程（每种语言）", free: "3 lines of each", plus: "all 50 lines" },
   { en: "Cat wardrobe", zh: "课猫衣柜", free: "—", plus: "✓" },
 ];

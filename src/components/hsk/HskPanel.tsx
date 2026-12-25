@@ -13,6 +13,7 @@ import { TAG_NAME } from "./bits";
 import { HskLibrary, type LibraryPage } from "./HskLibrary";
 import { HskMock } from "./HskMock";
 import { HskSession, RecallRound, type Frame } from "./HskSession";
+import { Two, Both } from "../../ui/first";
 import "../../hsk.css";
 
 const issues = curriculumIssues();
@@ -34,7 +35,7 @@ export default function HskPanel() {
     return (
       <div className="play" id="hsk-panel">
         <p className="notice-line" role="alert">
-          The HSK 1 word list did not load whole, so lessons are off. {issues[0]} <small>HSK 1 词表不完整，暂时不能上课。</small>
+          <Both en={`The HSK 1 word list did not load whole, so lessons are off. ${issues[0]}`} zh="HSK 1 词表不完整，暂时不能上课。" />
         </p>
       </div>
     );
@@ -51,21 +52,19 @@ export default function HskPanel() {
           <div className="coach-say">
             <p className="bubble">
               HSK 1 in 15 minutes a day: recall, eight new words, listening, reading.
-              <small>每天 15 分钟学 HSK 1：复习、八个新词、听力、阅读。</small>
+             <Both en="" zh="每天 15 分钟学 HSK 1：复习、八个新词、听力、阅读。" />
             </p>
           </div>
         </motion.section>
         <motion.div className="hsk-start" {...pop(1)}>
           <button type="button" className="act primary" id="hsk-start-lessons" onClick={() => start("lessons")}>
-            <b>Start from lesson 1</b>
-            <small>从第一课开始</small>
+            <Two en="Start from lesson 1" zh="从第一课开始" />
           </button>
           <button type="button" className="act ghost" id="hsk-start-review" onClick={() => start("review")}>
-            <b>I have studied these {curriculum.words.length} words</b>
-            <small>这些词我学过，直接复习</small>
+            <Two en={`I have studied these ${curriculum.words.length} words`} zh="这些词我学过，直接复习" />
           </button>
           <p className="play-note">
-            Either way, no word counts as known until you remember it here. <small>不管选哪个，都要在这里答对才算会。</small>
+            <Both en="Either way, no word counts as known until you remember it here." zh="不管选哪个，都要在这里答对才算会。" />
           </p>
         </motion.div>
       </div>
@@ -110,22 +109,21 @@ export default function HskPanel() {
           <p className="bubble" id="hsk-today">
             {doneToday ? (
               <>
-                Today's lesson is done. See you tomorrow! <small>今天的课完成了，明天见！</small>
+                <Both en="Today's lesson is done. See you tomorrow!" zh="今天的课完成了，明天见！" />
               </>
             ) : band ? (
               <>
-                {band.label}: {fresh.length} new words. <small>今天学 {fresh.length} 个新词。</small>
+                <Both en={`${band.label}: ${fresh.length} new words.`} zh={`今天学 ${fresh.length} 个新词。`} />
               </>
             ) : (
               <>
-                Review day: no new words, more practice. <small>今天复习，没有新词。</small>
+                <Both en="Review day: no new words, more practice." zh="今天复习，没有新词。" />
               </>
             )}
             {chips.length > 0 ? <span className="hsk-chips" lang="zh-CN">{chips.join(" · ")}</span> : null}
           </p>
           <button type="button" className={doneToday && !going ? "act ghost" : "act primary"} id="open-hsk" onClick={openSession}>
-            <b>{going ? "Continue" : doneToday ? "One more round" : "Start today's 15 minutes"}</b>
-            <small>{going ? "继续" : doneToday ? "再练一轮" : "开始今天的 15 分钟"}</small>
+            <Two en={going ? "Continue" : doneToday ? "One more round" : "Start today's 15 minutes"} zh={going ? "继续" : doneToday ? "再练一轮" : "开始今天的 15 分钟"} />
           </button>
         </div>
       </motion.section>
@@ -134,19 +132,19 @@ export default function HskPanel() {
         <li>
           <b id="hsk-met">{met}</b>
           <span>
-            of {curriculum.words.length} words met <small>学过的词</small>
+            <Both en={`of ${curriculum.words.length} words met`} zh="学过的词" />
           </span>
         </li>
         <li>
           <b>{known}</b>
           <span>
-            known <small>会了</small>
+            <Both en="known" zh="会了" />
           </span>
         </li>
         <li>
           <b>{chain}</b>
           <span>
-            {chain === 1 ? "day" : "days"} in a row <small>连续天数</small>
+            <Both en={`${chain === 1 ? "day" : "days"} in a row`} zh="连续天数" />
           </span>
         </li>
       </motion.ul>
@@ -154,10 +152,9 @@ export default function HskPanel() {
       {due > 0 ? (
         <motion.button type="button" className="run-card hsk-link" id="open-review" onClick={() => setScreen("review")} {...pop(2)}>
           <span className="run-copy">
-            <b>Review words</b>
-            <small>复习单词</small>
+            <Two en="Review words" zh="复习单词" />
             <span>
-              {due} due today. {Math.min(due, ROUND)} at a time. <small>今天该复习 {due} 个，每次 {Math.min(due, ROUND)} 个。</small>
+              <Both en={`${due} due today. ${Math.min(due, ROUND)} at a time.`} zh={`今天该复习 ${due} 个，每次 ${Math.min(due, ROUND)} 个。`} />
             </span>
           </span>
         </motion.button>
@@ -165,10 +162,9 @@ export default function HskPanel() {
 
       <motion.button type="button" className="run-card hsk-link" id="open-mock" onClick={openMock} {...pop(3)}>
         <span className="run-copy">
-          <b>{state.mock ? "Mock test is running" : "Mock test"}</b>
-          <small>{state.mock ? "模拟考试进行中" : "模拟考试"}</small>
+          <Two en={state.mock ? "Mock test is running" : "Mock test"} zh={state.mock ? "模拟考试进行中" : "模拟考试"} />
           <span>
-            {curriculum.exam.totalItems} questions, {curriculum.exam.durationMin} minutes, {PASS} of {curriculum.exam.maxScore} to pass. All {curriculum.words.length} words. <small>{curriculum.exam.totalItems} 题，{curriculum.exam.durationMin} 分钟，{PASS} 分及格。</small>
+            <Both en={`${curriculum.exam.totalItems} questions, ${curriculum.exam.durationMin} minutes, ${PASS} of ${curriculum.exam.maxScore} to pass. All ${curriculum.words.length} words.`} zh={`${curriculum.exam.totalItems} 题，${curriculum.exam.durationMin} 分钟，${PASS} 分及格。`} />
           </span>
           <span className="run-best">{state.mocks.length === 0 ? "Not taken yet 还没考过" : `Best ${best}, last ${state.mocks.at(-1)!.score} 最高 ${best}，上次 ${state.mocks.at(-1)!.score}`}</span>
         </span>
@@ -189,8 +185,7 @@ export default function HskPanel() {
           ] as const
         ).map(([id, en, zh, count]) => (
           <button key={id} type="button" className="scene-card" id={`open-${id}`} onClick={() => setScreen(id)}>
-            <b>{en}</b>
-            <small>{zh}</small>
+            <Two en={en} zh={zh} />
             <span>{count}</span>
           </button>
         ))}
@@ -220,7 +215,7 @@ function WordReview({ onClose }: { onClose: () => void }) {
   const [done, setDone] = useState(false);
   const frame = useMemo<Frame>(
     () => (body, foot, count) => (
-      <Stage id="hsk-review" label="Review words. 复习单词" onClose={onClose} top={<p className="play-name"><b>Review words</b> <small>复习单词</small></p>} side={count ? <span className="left-chip">{count}</span> : null} foot={foot}>
+      <Stage id="hsk-review" label="Review words. 复习单词" onClose={onClose} top={<p className="play-name"><Two en="Review words" zh="复习单词" gap /></p>} side={count ? <span className="left-chip">{count}</span> : null} foot={foot}>
         {body}
       </Stage>
     ),
@@ -233,11 +228,10 @@ function WordReview({ onClose }: { onClose: () => void }) {
           <CatFigure mood="happy" season="scholar" variant="peek" />
         </div>
         <h2>
-          {right} of {items.length} remembered <small>{items.length} 个记住了 {right} 个</small>
+          <Both en={`${right} of ${items.length} remembered`} zh={`${items.length} 个记住了 ${right} 个`} />
         </h2>
         <button type="button" className="act primary" onClick={onClose}>
-          <b>Done</b>
-          <small>好的</small>
+          <Two en="Done" zh="好的" />
         </button>
       </section>,
       null,

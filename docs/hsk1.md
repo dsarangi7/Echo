@@ -1,6 +1,6 @@
 # HSK 1
 
-The HSK 1 tab (中文 practice only) teaches 214 words of the HSK 3.0 Level 1 list in 15 minutes a day and has a timed mock test. It is free.
+HSK 1 is a card on the Learn tab, for people learning Chinese. It teaches 214 words of the HSK 3.0 Level 1 list in 15 minutes a day and has a timed mock test. It is free.
 
 ## Where things are
 
@@ -8,7 +8,7 @@ The HSK 1 tab (中文 practice only) teaches 214 words of the HSK 3.0 Level 1 li
 | --- | --- |
 | Curriculum: 214 words, 14 support words, 52 patterns, 24 traps, 26 bands, 37 lesson days | `src/data/hsk1.json` (written by `scripts/import-hsk.mjs`) |
 | Echo's own sentences: examples, picture lines, questions and replies, gaps, ★ stories | `src/data/hsk1-bank.json` |
-| Import check, runs when the tab opens and in the tests | `curriculumIssues` in `src/hsk/curriculum.ts` |
+| Import check, runs when it opens and in the tests | `curriculumIssues` in `src/hsk/curriculum.ts` |
 | Words → characters, pinyin, word ids | `src/hsk/lexicon.ts` |
 | The six item makers L1, L2, R1, R2, R3, R4 | `src/hsk/items.ts` |
 | Recall questions | `src/hsk/recall.ts` |

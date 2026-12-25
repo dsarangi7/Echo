@@ -49,6 +49,58 @@ customPinyin({
   晚点: "wǎn diǎn",
   退吗: "tuì ma",
   吃几次: "chī jǐ cì",
+  // 1.3.0: everyday lines, new role-plays, and the word bank.
+  朋友: "péng you",
+  东西: "dōng xi",
+  喜欢: "xǐ huan",
+  漂亮: "piào liang",
+  客气: "kè qi",
+  豆腐: "dòu fu",
+  葡萄: "pú tao",
+  萝卜: "luó bo",
+  胡萝卜: "hú luó bo",
+  眼睛: "yǎn jing",
+  耳朵: "ěr duo",
+  鼻子: "bí zi",
+  月亮: "yuè liang",
+  石头: "shí tou",
+  星星: "xīng xing",
+  大夫: "dài fu",
+  护士: "hù shi",
+  先生: "xiān sheng",
+  故事: "gù shi",
+  告诉: "gào su",
+  聪明: "cōng ming",
+  钥匙: "yào shi",
+  灯笼: "dēng long",
+  行李箱: "xíng li xiāng",
+  叔叔: "shū shu",
+  奶奶: "nǎi nai",
+  妈妈: "mā ma",
+  爸爸: "bà ba",
+  姐姐: "jiě jie",
+  弟弟: "dì di",
+  哪里哪里: "nǎ li nǎ li",
+  鸭子: "yā zi",
+  芝麻: "zhī ma",
+  暖和: "nuǎn huo",
+  上来: "shàng lái",
+  只: "zhī",
+  橙子: "chéng zi",
+  桃子: "táo zi",
+  妻子: "qī zi",
+  裤子: "kù zi",
+  鞋子: "xié zi",
+  帽子: "mào zi",
+  勺子: "sháo zi",
+  饺子: "jiǎo zi",
+  笛子: "dí zi",
+  袋子: "dài zi",
+  早上: "zǎo shang",
+  晚上: "wǎn shang",
+  对不起: "duì bu qǐ",
+  没关系: "méi guān xi",
+  加个: "jiā ge",
 });
 
 const PUNCT = {
@@ -165,3 +217,37 @@ patch("twin-sounds", (twins) => {
     }
   }
 });
+
+/*
+ * The word bank for the word games: [English, 汉字, pinyin].
+ * `also` lists words from the rest of the bank that would fit the topic too, so a puzzle
+ * never has two right answers. For tones, shared characters and shared parts it is worked
+ * out here. For the other topics it is written by hand.
+ */
+{
+  const path = new URL("../src/data/word-topics.json", import.meta.url);
+  const topics = JSON.parse(readFileSync(path, "utf8"));
+  const tone = (py) => {
+    const mark = /[\u0300\u0301\u0304\u030c]/.exec(py.normalize("NFD"))?.[0];
+    return { "\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4 }[mark] ?? 0;
+  };
+  const bank = new Map();
+  for (const topic of topics) {
+    topic.words = topic.words.map(([en, zh]) => [en, zh, tonePinyin(zh).toLocaleLowerCase("en")]);
+    for (const [, zh, py] of topic.words) bank.set(zh, py);
+  }
+  for (const topic of topics) {
+    const fits = topic.tone
+      ? (zh, py) => zh.length === 1 && tone(py) === topic.tone
+      : topic.starts
+        ? (zh) => zh.startsWith(topic.starts)
+        : topic.part
+          ? (zh) => Array.from(zh).some((ch) => topic.part.includes(ch))
+          : null;
+    if (!fits) continue;
+    const mine = new Set(topic.words.map(([, zh]) => zh));
+    for (const [, zh, py] of topic.words) if (!fits(zh, py)) throw new Error(`${zh} does not fit ${topic.id}`);
+    topic.also = [...bank].filter(([zh, py]) => !mine.has(zh) && fits(zh, py)).map(([zh]) => zh).sort();
+  }
+  writeFileSync(path, `[\n${topics.map((topic) => JSON.stringify(topic)).join(",\n")}\n]\n`);
+}

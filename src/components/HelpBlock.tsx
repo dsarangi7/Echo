@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { detectInAppBrowser, inAppBannerCopy, pageHttpsUrl } from "../ui/inAppBrowser";
+import { Two } from "../ui/first";
 
 type Props = {
   ua?: string;
@@ -28,8 +29,7 @@ export function HelpBlock({ ua, href }: Props) {
   return (
     <section className="help-block" id="help" aria-labelledby="help-title">
       <p className="theme-label" id="help-title">
-        <b>Help</b>
-        <small>帮助</small>
+        <Two en="Help" zh="帮助" />
       </p>
       <aside className="browser-banner" id="wechat-banner" role="note">
         <p className="zh">{banner.zh}</p>
@@ -40,29 +40,25 @@ export function HelpBlock({ ua, href }: Props) {
               {httpsUrl}
             </p>
             <button type="button" className="act ghost" id="copy-https" onClick={() => void copyUrl()}>
-              <b>{copied ? "Copied" : "Copy link"}</b>
-              <small>{copied ? "已复制" : "复制链接"}</small>
+              <Two en={copied ? "Copied" : "Copy link"} zh={copied ? "已复制" : "复制链接"} />
             </button>
           </div>
         ) : null}
       </aside>
       <p className="help-mail" id="help-feedback">
-        <b>Feedback</b>
-        <small>建议</small>
+        <Two en="Feedback" zh="建议" />
         <a id="help-email" href="mailto:dsarangi7@gmail.com">
           dsarangi7@gmail.com
         </a>
       </p>
       <p className="help-mail" id="help-privacy">
-        <b>Privacy</b>
-        <small>隐私</small>
+        <Two en="Privacy" zh="隐私" />
         <a id="privacy-policy" href={`${import.meta.env.BASE_URL}privacy/`}>
           Privacy policy
         </a>
       </p>
       <p className="help-mail" id="help-delete-data">
-        <b>Delete data</b>
-        <small>删除数据</small>
+        <Two en="Delete data" zh="删除数据" />
         <a id="delete-data" href={`${import.meta.env.BASE_URL}delete-data/`}>
           Delete your data
         </a>

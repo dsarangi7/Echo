@@ -86,8 +86,10 @@ describe("voice model choice", () => {
 
 describe("prefs", () => {
   it("defaults on and survives junk", () => {
-    expect(parsePrefs(null)).toEqual({ toneColors: true, feedback: true });
-    expect(parsePrefs("{oops")).toEqual({ toneColors: true, feedback: true });
-    expect(parsePrefs('{"toneColors":false}')).toEqual({ toneColors: false, feedback: true });
+    const usual = { toneColors: true, feedback: true, characters: true, appLanguage: "auto" };
+    expect(parsePrefs(null)).toEqual(usual);
+    expect(parsePrefs("{oops")).toEqual(usual);
+    expect(parsePrefs('{"toneColors":false,"appLanguage":"fr"}')).toEqual({ ...usual, toneColors: false });
+    expect(parsePrefs('{"characters":false,"appLanguage":"zh"}')).toEqual({ ...usual, characters: false, appLanguage: "zh" });
   });
 });

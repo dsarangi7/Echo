@@ -2,6 +2,7 @@ import type { VoiceTurn } from "../../coach/useVoiceTurn";
 import { GAP, hskClipUrl, syllables } from "../../hsk/lexicon";
 import type { ErrorTag, Line } from "../../hsk/types";
 import { syllableTone } from "../../practice/pinyin";
+import { Two } from "../../ui/first";
 
 /** Pinyin with a color for each tone, when Settings → tone colors is on. */
 export function Pinyin({ text }: { text: string }) {
@@ -85,8 +86,7 @@ export function HearButton({ voice, zh, id, label = "Hear it", zhLabel = "听一
   const busy = voice.phase === "listening" || voice.phase === "thinking";
   return (
     <button type="button" className={primary ? "act primary" : "act ghost"} id={id} disabled={busy} onClick={() => hearHsk(voice, zh)}>
-      <b>{label}</b>
-      <small>{zhLabel}</small>
+      <Two en={label} zh={zhLabel} />
     </button>
   );
 }

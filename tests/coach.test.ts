@@ -22,11 +22,11 @@ describe("coach content", () => {
     for (const lang of ["en", "zh"] as const) for (const text of Object.values(COACH_SAY[lang])) expect(existsSync(clip(lang, text)), text).toBe(true);
   });
 
-  it("gives each language 8 role-plays (3 free) and 5 courses, with turns that alternate", () => {
+  it("gives each language 10 role-plays (5 free) and 5 courses, with turns that alternate", () => {
     for (const lang of ["en", "zh"] as const) {
       const mine = scenes.filter((s) => s.lang === lang);
-      expect(mine).toHaveLength(8);
-      expect(mine.filter((s) => !s.plus)).toHaveLength(3);
+      expect(mine).toHaveLength(10);
+      expect(mine.filter((s) => !s.plus)).toHaveLength(5);
       expect(courses.filter((c) => c.lang === lang)).toHaveLength(5);
     }
     for (const scene of scenes) scene.turns.forEach((turn, i) => expect(turn.who, scene.id).toBe(i % 2 === 0 ? "them" : "you"));

@@ -1,15 +1,18 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ModeNav } from "../src/components/ModeNav";
 import { PracticePanel } from "../src/components/PracticePanel";
 import { WordCard } from "../src/components/WordCard";
 import { PackPicker } from "../src/components/PackPicker";
 import { emptySession } from "../src/practice/session";
 import { shanghaiDateKey } from "../src/practice/shanghai";
 import type { Sentence } from "../src/practice/types";
+import { setLearning } from "../src/ui/first";
 import { TIAN_DECK_ID, TIAN_DECK_NAME, TIAN_DECK_ZH } from "../src/practice/families";
 import { DAILY_WORD_COUNT, WORD_PACK_NAME, WORD_PACK_ZH, WORD_STORAGE_KEY, meaningChoices, officeWords, practicePacks, wordDecksFor } from "../src/practice/words";
+
+// Someone learning English reads the app in Chinese first.
+setLearning("en");
 
 const line: Sentence = {
   set: "Office",
@@ -137,45 +140,10 @@ describe("office word card", () => {
     expect(html).not.toContain(line.en);
   });
 
-  it("lists Office words in English and the 天 family when practicing 中文", () => {
-    const open = renderToStaticMarkup(
-      createElement(ModeNav, {
-        mode: "words",
-        decks: wordDecksFor("en"),
-        deckId: "office",
-        onChange: () => undefined,
-        onPickDeck: () => undefined,
-      }),
-    );
-    expect(open.indexOf('id="mode-practice"')).toBeLessThan(open.indexOf('id="mode-translate"'));
-    expect(open.indexOf('id="mode-translate"')).toBeLessThan(open.indexOf('id="mode-words"'));
-    expect(open).toContain(">Word decks<");
-    expect(open).toContain(">单词卡<");
-    expect(open).toContain('aria-haspopup="menu"');
-    expect(open).toContain('id="word-deck-office"');
-    expect(open).toContain(WORD_PACK_NAME);
-    expect(open).toContain(WORD_PACK_ZH);
-    expect(open).not.toContain(TIAN_DECK_NAME);
-    expect(open).toContain('aria-checked="true"');
-    expect(open).toContain('hidden=""');
-
-    const chinese = renderToStaticMarkup(
-      createElement(ModeNav, {
-        mode: "words",
-        decks: wordDecksFor("zh"),
-        deckId: TIAN_DECK_ID,
-        onChange: () => undefined,
-        onPickDeck: () => undefined,
-      }),
-    );
-    expect(chinese.indexOf('id="mode-practice"')).toBeLessThan(chinese.indexOf('id="mode-translate"'));
-    expect(chinese.indexOf('id="mode-translate"')).toBeLessThan(chinese.indexOf('id="mode-words"'));
-    expect(chinese).toContain('id="mode-words"');
-    expect(chinese).toContain(`id="word-deck-${TIAN_DECK_ID}"`);
-    expect(chinese).toContain(TIAN_DECK_NAME);
-    expect(chinese).toContain(TIAN_DECK_ZH);
-    expect(chinese).not.toContain(WORD_PACK_NAME);
-    expect(chinese).toContain('aria-checked="true"');
+  it("offers Office words in English and the 天 family when practicing 中文", () => {
+    expect(wordDecksFor("en").map((deck) => deck.name)).toEqual([WORD_PACK_NAME]);
+    expect(wordDecksFor("zh").map((deck) => deck.id)).toEqual([TIAN_DECK_ID]);
+    expect(wordDecksFor("zh")[0]).toMatchObject({ name: TIAN_DECK_NAME });
   });
 });
 
@@ -210,7 +178,7 @@ describe("daily word practice", () => {
     const html = panel();
     expect(html).toContain(">printer</span>");
     expect(html).toContain('id="pack-toggle"');
-    expect(html).toContain("Packs");
+    expect(html).toContain("换一组");
     expect(html).not.toContain('id="word-quiz"');
     expect(html).not.toContain(WORD_PACK_NAME);
     expect(html).not.toContain(WORD_PACK_ZH);

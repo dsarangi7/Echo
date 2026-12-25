@@ -9,6 +9,7 @@ import {
   reminderWaitingCopy,
   type ReminderNote,
 } from "../ui/streakCopy";
+import { Two } from "../ui/first";
 
 type Props = {
   enabled: boolean;
@@ -53,8 +54,7 @@ export function ReminderControl({ enabled, time, note, onChange }: Props) {
         <span aria-hidden="true" />
       </button>
       <p className="reminder-label" id="reminder-label">
-        <b>{REMINDER_LABEL.en}</b>
-        <small>{REMINDER_LABEL.zh}</small>
+        <Two en={REMINDER_LABEL.en} zh={REMINDER_LABEL.zh} />
       </p>
       <input
         id="reminder-time"
@@ -74,12 +74,10 @@ export function ReminderControl({ enabled, time, note, onChange }: Props) {
       <p className="reminder-note" id="reminder-note" role="status">
         {status ? (
           <>
-            <span className="saved">{status.en}</span>
-            <small>{status.zh}</small>
+            <Two as="span" en={status.en} zh={status.zh} />
           </>
         ) : null}
-        <span className="hint">{REMINDER_HONESTY.en}</span>
-        <small>{REMINDER_HONESTY.zh}</small>
+        <Two as="span" en={REMINDER_HONESTY.en} zh={REMINDER_HONESTY.zh} />
       </p>
     </div>
   );

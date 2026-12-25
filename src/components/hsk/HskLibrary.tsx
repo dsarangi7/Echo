@@ -12,6 +12,7 @@ import { todayKey } from "../../puzzles/store";
 import { Stage } from "../play/Stage";
 import { Pinyin, TAG_NAME, TagChip, WordLine, hearHsk } from "./bits";
 import { PatternExample } from "./HskSession";
+import { Two, Both } from "../../ui/first";
 import { AnswerLines } from "./QuizCard";
 
 export type LibraryPage = "words" | "patterns" | "mistakes";
@@ -36,7 +37,7 @@ function Words({ onClose }: { onClose: () => void }) {
   const voice = useVoiceTurn();
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <Stage id="hsk-library" label="Word bands. 单词" onClose={onClose} top={<p className="play-name"><b>26 word bands</b> <small>单词</small></p>}>
+    <Stage id="hsk-library" label="Word bands. 单词" onClose={onClose} top={<p className="play-name"><Two en="26 word bands" zh="单词" gap /></p>}>
       <div className="hsk-bands" id="hsk-words">
         {curriculum.bands.map((band, i) => {
           const met = band.wordIds.filter((id) => words[id]).length;
@@ -92,7 +93,7 @@ function Words({ onClose }: { onClose: () => void }) {
 function Patterns({ onClose }: { onClose: () => void }) {
   const voice = useVoiceTurn();
   return (
-    <Stage id="hsk-library" label="Sentence patterns. 句型" onClose={onClose} top={<p className="play-name"><b>52 patterns</b> <small>句型</small></p>}>
+    <Stage id="hsk-library" label="Sentence patterns. 句型" onClose={onClose} top={<p className="play-name"><Two en="52 patterns" zh="句型" gap /></p>}>
       <ul className="hsk-patterns" id="hsk-patterns">
         {curriculum.patterns.map((pattern) => (
           <li key={pattern.id}>
@@ -121,10 +122,10 @@ function Mistakes({ onClose }: { onClose: () => void }) {
   const top = dominantTag(log, today);
   const items = [...new Set(log.filter((miss) => miss.from !== "recall").map((miss) => miss.item).reverse())].slice(0, 20).flatMap((id) => remake(id) ?? []);
   return (
-    <Stage id="hsk-library" label="Mistakes. 错题" onClose={onClose} top={<p className="play-name"><b>Mistakes</b> <small>错题</small></p>}>
+    <Stage id="hsk-library" label="Mistakes. 错题" onClose={onClose} top={<p className="play-name"><Two en="Mistakes" zh="错题" gap /></p>}>
       <section className="end-card" id="hsk-mistakes">
         <h2>
-          {recent.length === 0 ? "No mistakes yet" : `${recent.length} in the last ${REPAIR_DAYS} days`} <small>{recent.length === 0 ? "还没有错题" : `最近 ${REPAIR_DAYS} 天错了 ${recent.length} 题`}</small>
+          <Both en={recent.length === 0 ? "No mistakes yet" : `${recent.length} in the last ${REPAIR_DAYS} days`} zh={recent.length === 0 ? "还没有错题" : `最近 ${REPAIR_DAYS} 天错了 ${recent.length} 题`} />
         </h2>
         {recent.length > 0 ? (
           <ul className="tag-bars">
@@ -141,7 +142,7 @@ function Mistakes({ onClose }: { onClose: () => void }) {
         ) : null}
         <p>
           {top ? `Your next lesson has a repair drill for ${top}: ${TAG_NAME[top].en}.` : "Two mistakes of one kind start a repair drill in the next lesson."}{" "}
-          <small>{top ? `下次课会加练 ${top}：${TAG_NAME[top].zh}。` : "同一类错两次，下次课就会加练。"}</small>
+         <Both en="" zh={top ? `下次课会加练 ${top}：${TAG_NAME[top].zh}。` : "同一类错两次，下次课就会加练。"} />
         </p>
       </section>
       {items.length > 0 ? (
@@ -167,7 +168,7 @@ function Mistakes({ onClose }: { onClose: () => void }) {
           onClose();
         }}
       >
-        {sure ? "Tap again to erase all HSK 1 progress" : "Start HSK 1 over"} <small>{sure ? "再点一次，清空 HSK 1 的全部进度" : "重新开始 HSK 1"}</small>
+        <Both en={sure ? "Tap again to erase all HSK 1 progress" : "Start HSK 1 over"} zh={sure ? "再点一次，清空 HSK 1 的全部进度" : "重新开始 HSK 1"} />
       </button>
     </Stage>
   );

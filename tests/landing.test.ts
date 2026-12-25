@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-  APP_MODE_KEY,
+  APP_TAB_KEY,
   LANDING_DISMISSED_KEY,
   clearLandingDismissed,
-  readAppMode,
+  readAppTab,
   readLandingDismissed,
-  writeAppMode,
+  writeAppTab,
   writeLandingDismissed,
 } from "../src/ui/landing";
 
@@ -39,18 +39,14 @@ describe("echo landing", () => {
     expect(readLandingDismissed(store)).toBe(false);
   });
 
-  it("remembers practice, translate, and word decks", () => {
+  it("remembers the open tab", () => {
     const store = memory();
-    expect(readAppMode(store)).toBe("practice");
-    expect(readAppMode(null)).toBe("practice");
-    writeAppMode(store, "translate");
-    expect(store.getItem(APP_MODE_KEY)).toBe("translate");
-    expect(readAppMode(store)).toBe("translate");
-    writeAppMode(store, "words");
-    expect(readAppMode(store)).toBe("words");
-    writeAppMode(store, "practice");
-    expect(readAppMode(store)).toBe("practice");
-    store.setItem(APP_MODE_KEY, "nope");
-    expect(readAppMode(store)).toBe("practice");
+    expect(readAppTab(store)).toBe("home");
+    expect(readAppTab(null)).toBe("home");
+    writeAppTab(store, "learn");
+    expect(store.getItem(APP_TAB_KEY)).toBe("learn");
+    expect(readAppTab(store)).toBe("learn");
+    store.setItem(APP_TAB_KEY, "nope");
+    expect(readAppTab(store)).toBe("home");
   });
 });

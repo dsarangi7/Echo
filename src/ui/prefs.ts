@@ -6,10 +6,14 @@ export type Prefs = {
   toneColors: boolean;
   /** Stamp thud, paper flip, and vibration. */
   feedback: boolean;
+  /** Which language the interface leads with. `auto`: the one the learner already speaks. */
+  appLanguage: "auto" | "en" | "zh";
+  /** 汉字 under the pinyin on practice cards. */
+  characters: boolean;
 };
 
 export const PREFS_STORAGE_KEY = "echo-prefs";
-const DEFAULTS: Prefs = { toneColors: true, feedback: true };
+const DEFAULTS: Prefs = { toneColors: true, feedback: true, appLanguage: "auto", characters: true };
 
 function storage(): Storage | null {
   try {
@@ -26,6 +30,8 @@ export function parsePrefs(raw: string | null): Prefs {
     return {
       toneColors: typeof value.toneColors === "boolean" ? value.toneColors : DEFAULTS.toneColors,
       feedback: typeof value.feedback === "boolean" ? value.feedback : DEFAULTS.feedback,
+      appLanguage: value.appLanguage === "en" || value.appLanguage === "zh" ? value.appLanguage : "auto",
+      characters: typeof value.characters === "boolean" ? value.characters : DEFAULTS.characters,
     };
   } catch {
     return DEFAULTS;
@@ -62,12 +68,16 @@ export function setPrefs(patch: Partial<Prefs>): void {
   listeners.forEach((fn) => fn());
 }
 
+export function subscribePrefs(fn: () => void): () => void {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+}
+
 export function usePrefs(): Prefs {
   return useSyncExternalStore(
-    (fn) => {
-      listeners.add(fn);
-      return () => listeners.delete(fn);
-    },
+    subscribePrefs,
     () => current,
     () => DEFAULTS,
   );

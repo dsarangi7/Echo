@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record the clips for the coach (role-plays, study courses) and twin sounds.
+"""Record the clips for the coach (role-plays, study courses), twin sounds and the word bank.
 
 Voices, licences and setup are in scripts/echo_voices.py.
 
@@ -60,6 +60,12 @@ def clips() -> list[Clip]:
     for pair in load("twin-sounds"):
         for side in (pair["a"], pair["b"]):
             add(pair["lang"], side["text"], side.get("py"), "word")
+    # The word bank. A topic marked `only` is played in that language alone.
+    for topic in load("word-topics"):
+        for en, zh, py in topic["words"]:
+            for lang, text, reading in (("en", en, None), ("zh", zh, py)):
+                if topic.get("only", lang) == lang and (lang, text) not in want:
+                    add(lang, text, reading, "word")
     for lang, lines in COACH_LINES.items():
         for text, py in lines:
             add(lang, text, py, "you")

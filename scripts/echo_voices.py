@@ -81,10 +81,23 @@ class English:
         name = SPEAKER[("en", clip.role)]
         if name not in self.loaded:
             self.loaded[name] = PiperVoice.load(folder() / f"{name}.onnx")
+        voice = self.loaded[name]
+        config = SynthesisConfig(length_scale=LENGTH[clip.role])
+        if clip.role == "word" and not re.search(r"[.!?]", clip.text):
+            # Each take is a little different. Stop at the first with a clear pause, or keep the clearest.
+            best: tuple[float, Optional[np.ndarray]] = (0.0, None)
+            for take in range(30):
+                lead, spoken = (("The next word is,", 0.8), ("Ready?", 0.35), ("Listen;", 0.45))[take % 3]
+                sounds = [sound for part in voice.phonemize(f"{lead} {clip.text}.") for sound in part]
+                pause, word = after_pause(voice.phoneme_ids_to_audio(voice.phonemes_to_ids(sounds), config), self.rate, spoken)
+                best = max(best, (pause, word), key=lambda pair: pair[0])
+                if pause >= PAUSE:
+                    break
+            if best[1] is not None:
+                return best[1]
         # Piper garbles a one-word sentence such as "Yes." at the start. Read it on into the next one.
         text = re.sub(r"^(\w+)[.!] (?=\w)", r"\1, ", clip.text)
-        chunks = self.loaded[name].synthesize(text, SynthesisConfig(length_scale=LENGTH[clip.role]))
-        return np.concatenate([chunk.audio_float_array for chunk in chunks])
+        return np.concatenate([chunk.audio_float_array for chunk in voice.synthesize(text, config)])
 
 
 class Mandarin:
@@ -153,13 +166,53 @@ class Mandarin:
             raise SystemExit(f"No pinyin for {clip.text}")
         if self.session is None:
             self.load()
-        tokens = [self.tokens[sound] for sound in self.sounds(clip.text, clip.py)]
+        if clip.role == "word" and not re.search(r"[。？！]", clip.text):
+            lead = self.sounds("请听下一个词。", "Qǐng tīng xià yí gè cí.")
+            # The reader takes "一。" for one long word and wants a second reading.
+            ending = self.sounds("一", clip.py) + "." if clip.text == "一" else self.sounds(f"{clip.text}。", f"{clip.py}.")
+            takes = [after_pause(self.speak(lead + join + ending, clip.role), self.rate, 1.4) for join in (". ", " … ")]
+            pause, word = max(takes, key=lambda pair: pair[0])
+            if word is not None:
+                return word
+        return self.speak(self.sounds(clip.text, clip.py), clip.role)
+
+    def speak(self, sounds: str, role: str) -> np.ndarray:
+        tokens = [self.tokens[sound] for sound in sounds]
         audio = self.session.run(None, {
             "tokens": np.array([[0, *tokens, 0]], np.int64),
-            "style": self.styles[self.ids[SPEAKER[("zh", clip.role)]]][len(tokens)],
-            "speed": np.array([SPEED[clip.role]], np.float32),
+            "style": self.styles[self.ids[SPEAKER[("zh", role)]]][len(tokens)],
+            "speed": np.array([SPEED[role]], np.float32),
         })
         return audio[0]
+
+
+PAUSE = 0.13
+
+
+def after_pause(audio: np.ndarray, rate: int, lead: float) -> tuple[float, Optional[np.ndarray]]:
+    """The longest pause that starts later than `lead` seconds, and the part after it.
+
+    Both voices mumble a word that stands alone. Said after a short lead-in it is clear, so a
+    word is recorded with a lead-in, and the lead-in is cut off here.
+    """
+    size = rate // 100
+    frames = audio[: len(audio) // size * size].reshape(-1, size)
+    level = np.sqrt((frames**2).mean(axis=1))
+    quiet = level < 0.03 * level.max()
+    loud = np.flatnonzero(~quiet)
+    length, end, start = 0, 0, None
+    for at in range(max(loud[0], round(lead * 100)), loud[-1] + 1):
+        if quiet[at]:
+            start = at if start is None else start
+        elif start is not None:
+            # "Truck" has a short silence of its own, before the k. The whole word must follow.
+            if at - start > length and int((~quiet[at:]).sum()) >= 20:
+                length, end = at - start, at
+            start = None
+    if length < 4:
+        return 0.0, None
+    # Keep a little of the quiet, where a soft p or t begins.
+    return length / 100, audio[(end - 4) * size :]
 
 
 def trim(audio: np.ndarray, rate: int, lead: float = 0.15, tail: float = 0.35) -> np.ndarray:

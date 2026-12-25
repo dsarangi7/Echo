@@ -1,5 +1,8 @@
 import { REMINDER_SYNC_TAG, commitDelivery, markNoticeShown, planBackgroundDelivery } from "./reminder";
+import { followDeviceCalendar } from "./shanghai";
 import { readSnapshot, writeSnapshot } from "./sync-idb";
+
+followDeviceCalendar();
 
 /**
  * Classic script bundled to /echo-sync.js and loaded by the Workbox service worker

@@ -172,7 +172,7 @@
     "zhSet": "装箱和出货",
     "en": "Tell me when the bill of lading number is out.",
     "zh": "提单号出来了告诉我。",
-    "py": "Tí dān hào chū lái le gào sù wǒ."
+    "py": "Tí dān hào chū lái le gào su wǒ."
   },
   {
     "set": "Packing & shipping",
@@ -978,5 +978,355 @@
     "en": "Where do you go to buy fruit?",
     "zh": "你去哪里买水果？",
     "py": "Nǐ qù nǎ lǐ mǎi shuǐ guǒ?"
+  },
+  {
+    "set": "First words",
+    "zhSet": "第一句话",
+    "en": "Hi, nice to meet you.",
+    "zh": "你好，很高兴认识你。",
+    "py": "Nǐ hǎo, hěn gāo xìng rèn shi nǐ."
+  },
+  {
+    "set": "First words",
+    "zhSet": "第一句话",
+    "en": "I'm American.",
+    "zh": "我是美国人。",
+    "py": "Wǒ shì měi guó rén."
+  },
+  {
+    "set": "First words",
+    "zhSet": "第一句话",
+    "en": "I'm learning Chinese.",
+    "zh": "我在学中文。",
+    "py": "Wǒ zài xué zhōng wén."
+  },
+  {
+    "set": "First words",
+    "zhSet": "第一句话",
+    "en": "My Chinese isn't very good.",
+    "zh": "我的中文不太好。",
+    "py": "Wǒ de zhōng wén bú tài hǎo."
+  },
+  {
+    "set": "First words",
+    "zhSet": "第一句话",
+    "en": "Please speak a little slower.",
+    "zh": "请说慢一点。",
+    "py": "Qǐng shuō màn yì diǎn."
+  },
+  {
+    "set": "First words",
+    "zhSet": "第一句话",
+    "en": "Please say it again.",
+    "zh": "请再说一遍。",
+    "py": "Qǐng zài shuō yí biàn."
+  },
+  {
+    "set": "First words",
+    "zhSet": "第一句话",
+    "en": "How do you say this in Chinese?",
+    "zh": "这个用中文怎么说？",
+    "py": "Zhè ge yòng zhōng wén zěn me shuō?"
+  },
+  {
+    "set": "First words",
+    "zhSet": "第一句话",
+    "en": "I don't understand.",
+    "zh": "我听不懂。",
+    "py": "Wǒ tīng bù dǒng."
+  },
+  {
+    "set": "First words",
+    "zhSet": "第一句话",
+    "en": "Do you speak English?",
+    "zh": "你会说英语吗？",
+    "py": "Nǐ huì shuō yīng yǔ ma?"
+  },
+  {
+    "set": "First words",
+    "zhSet": "第一句话",
+    "en": "Thank you. Goodbye.",
+    "zh": "谢谢你，再见。",
+    "py": "Xiè xiè nǐ, zài jiàn."
+  },
+  {
+    "set": "Eating out",
+    "zhSet": "下馆子",
+    "en": "Two people. Do you have a table?",
+    "zh": "两位，有位子吗？",
+    "py": "Liǎng wèi, yǒu wèi zi ma?"
+  },
+  {
+    "set": "Eating out",
+    "zhSet": "下馆子",
+    "en": "What's the house special here?",
+    "zh": "这里的招牌菜是什么？",
+    "py": "Zhè lǐ de zhāo pái cài shì shén me?"
+  },
+  {
+    "set": "Eating out",
+    "zhSet": "下馆子",
+    "en": "I'll have this one, and this one.",
+    "zh": "我要这个，还有这个。",
+    "py": "Wǒ yào zhè ge, hái yǒu zhè ge."
+  },
+  {
+    "set": "Eating out",
+    "zhSet": "下馆子",
+    "en": "I don't eat pork.",
+    "zh": "我不吃猪肉。",
+    "py": "Wǒ bù chī zhū ròu."
+  },
+  {
+    "set": "Eating out",
+    "zhSet": "下馆子",
+    "en": "I'm allergic to peanuts.",
+    "zh": "我对花生过敏。",
+    "py": "Wǒ duì huā shēng guò mǐn."
+  },
+  {
+    "set": "Eating out",
+    "zhSet": "下馆子",
+    "en": "Can you leave out the cilantro?",
+    "zh": "可以不要香菜吗？",
+    "py": "Kě yǐ bú yào xiāng cài ma?"
+  },
+  {
+    "set": "Eating out",
+    "zhSet": "下馆子",
+    "en": "Go easy on the chili, please.",
+    "zh": "请少放点辣椒。",
+    "py": "Qǐng shǎo fàng diǎn là jiāo."
+  },
+  {
+    "set": "Eating out",
+    "zhSet": "下馆子",
+    "en": "Two bowls of rice, please.",
+    "zh": "来两碗米饭。",
+    "py": "Lái liǎng wǎn mǐ fàn."
+  },
+  {
+    "set": "Eating out",
+    "zhSet": "下馆子",
+    "en": "This is delicious!",
+    "zh": "太好吃了！",
+    "py": "Tài hǎo chī le!"
+  },
+  {
+    "set": "Eating out",
+    "zhSet": "下馆子",
+    "en": "We'll pay separately.",
+    "zh": "我们分开付。",
+    "py": "Wǒ men fēn kāi fù."
+  },
+  {
+    "set": "Family dinner",
+    "zhSet": "去家里做客",
+    "en": "Hello! (to your friend's parents)",
+    "zh": "叔叔阿姨好！",
+    "py": "Shū shu ā yí hǎo!"
+  },
+  {
+    "set": "Family dinner",
+    "zhSet": "去家里做客",
+    "en": "I brought some fruit.",
+    "zh": "这是我带的水果。",
+    "py": "Zhè shì wǒ dài de shuǐ guǒ."
+  },
+  {
+    "set": "Family dinner",
+    "zhSet": "去家里做客",
+    "en": "You're too kind.",
+    "zh": "您太客气了。",
+    "py": "Nín tài kè qi le."
+  },
+  {
+    "set": "Family dinner",
+    "zhSet": "去家里做客",
+    "en": "Your cooking smells wonderful.",
+    "zh": "您做的菜真香。",
+    "py": "Nín zuò de cài zhēn xiāng."
+  },
+  {
+    "set": "Family dinner",
+    "zhSet": "去家里做客",
+    "en": "I'll help myself, thank you.",
+    "zh": "我自己来，谢谢。",
+    "py": "Wǒ zì jǐ lái, xiè xiè."
+  },
+  {
+    "set": "Family dinner",
+    "zhSet": "去家里做客",
+    "en": "I'm really full.",
+    "zh": "我真的吃饱了。",
+    "py": "Wǒ zhēn de chī bǎo le."
+  },
+  {
+    "set": "Family dinner",
+    "zhSet": "去家里做客",
+    "en": "Happy New Year! May you be prosperous!",
+    "zh": "新年快乐，恭喜发财！",
+    "py": "Xīn nián kuài lè, gōng xǐ fā cái!"
+  },
+  {
+    "set": "Family dinner",
+    "zhSet": "去家里做客",
+    "en": "I wish you good health.",
+    "zh": "祝您身体健康。",
+    "py": "Zhù nín shēn tǐ jiàn kāng."
+  },
+  {
+    "set": "Family dinner",
+    "zhSet": "去家里做客",
+    "en": "Your home is beautiful.",
+    "zh": "您家真漂亮。",
+    "py": "Nín jiā zhēn piào liang."
+  },
+  {
+    "set": "Family dinner",
+    "zhSet": "去家里做客",
+    "en": "Next time, come eat at my place.",
+    "zh": "下次来我家吃饭吧。",
+    "py": "Xià cì lái wǒ jiā chī fàn ba."
+  },
+  {
+    "set": "Making friends",
+    "zhSet": "交朋友",
+    "en": "Where are you from?",
+    "zh": "你是哪里人？",
+    "py": "Nǐ shì nǎ lǐ rén?"
+  },
+  {
+    "set": "Making friends",
+    "zhSet": "交朋友",
+    "en": "What do you do for work?",
+    "zh": "你做什么工作？",
+    "py": "Nǐ zuò shén me gōng zuò?"
+  },
+  {
+    "set": "Making friends",
+    "zhSet": "交朋友",
+    "en": "What do you like to do on weekends?",
+    "zh": "周末你喜欢做什么？",
+    "py": "Zhōu mò nǐ xǐ huan zuò shén me?"
+  },
+  {
+    "set": "Making friends",
+    "zhSet": "交朋友",
+    "en": "Let's add each other on WeChat.",
+    "zh": "我们加个微信吧。",
+    "py": "Wǒ men jiā ge wēi xìn ba."
+  },
+  {
+    "set": "Making friends",
+    "zhSet": "交朋友",
+    "en": "Have you eaten? (a friendly hello)",
+    "zh": "你吃饭了吗？",
+    "py": "Nǐ chī fàn le ma?"
+  },
+  {
+    "set": "Making friends",
+    "zhSet": "交朋友",
+    "en": "Let's go get a coffee.",
+    "zh": "一起去喝杯咖啡吧。",
+    "py": "Yì qǐ qù hē bēi kā fēi ba."
+  },
+  {
+    "set": "Making friends",
+    "zhSet": "交朋友",
+    "en": "What music do you like?",
+    "zh": "你喜欢听什么音乐？",
+    "py": "Nǐ xǐ huan tīng shén me yīn yuè?"
+  },
+  {
+    "set": "Making friends",
+    "zhSet": "交朋友",
+    "en": "It's my treat today.",
+    "zh": "今天我请客。",
+    "py": "Jīn tiān wǒ qǐng kè."
+  },
+  {
+    "set": "Making friends",
+    "zhSet": "交朋友",
+    "en": "Get home safe.",
+    "zh": "路上小心。",
+    "py": "Lù shang xiǎo xīn."
+  },
+  {
+    "set": "Making friends",
+    "zhSet": "交朋友",
+    "en": "See you tomorrow!",
+    "zh": "明天见！",
+    "py": "Míng tiān jiàn!"
+  },
+  {
+    "set": "Getting around",
+    "zhSet": "出门问路",
+    "en": "Excuse me, where is the subway station?",
+    "zh": "请问，地铁站在哪里？",
+    "py": "Qǐng wèn, dì tiě zhàn zài nǎ lǐ?"
+  },
+  {
+    "set": "Getting around",
+    "zhSet": "出门问路",
+    "en": "Is it far from here?",
+    "zh": "离这儿远吗？",
+    "py": "Lí zhèr yuǎn ma?"
+  },
+  {
+    "set": "Getting around",
+    "zhSet": "出门问路",
+    "en": "How long is the walk?",
+    "zh": "走路要多久？",
+    "py": "Zǒu lù yào duō jiǔ?"
+  },
+  {
+    "set": "Getting around",
+    "zhSet": "出门问路",
+    "en": "I'm lost.",
+    "zh": "我迷路了。",
+    "py": "Wǒ mí lù le."
+  },
+  {
+    "set": "Getting around",
+    "zhSet": "出门问路",
+    "en": "Please take me to this address.",
+    "zh": "请带我去这个地址。",
+    "py": "Qǐng dài wǒ qù zhè ge dì zhǐ."
+  },
+  {
+    "set": "Getting around",
+    "zhSet": "出门问路",
+    "en": "Where is the restroom?",
+    "zh": "洗手间在哪里？",
+    "py": "Xǐ shǒu jiān zài nǎ lǐ?"
+  },
+  {
+    "set": "Getting around",
+    "zhSet": "出门问路",
+    "en": "How much is this?",
+    "zh": "这个多少钱？",
+    "py": "Zhè ge duō shǎo qián?"
+  },
+  {
+    "set": "Getting around",
+    "zhSet": "出门问路",
+    "en": "That's too much. Can you go lower?",
+    "zh": "太贵了，便宜点吧。",
+    "py": "Tài guì le, pián yi diǎn ba."
+  },
+  {
+    "set": "Getting around",
+    "zhSet": "出门问路",
+    "en": "Can I pay by card?",
+    "zh": "可以刷卡吗？",
+    "py": "Kě yǐ shuā kǎ ma?"
+  },
+  {
+    "set": "Getting around",
+    "zhSet": "出门问路",
+    "en": "Could you take a photo for me?",
+    "zh": "可以帮我拍张照吗？",
+    "py": "Kě yǐ bāng wǒ pāi zhāng zhào ma?"
   }
 ]

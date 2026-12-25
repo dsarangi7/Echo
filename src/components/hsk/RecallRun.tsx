@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import type { VoiceTurn } from "../../coach/useVoiceTurn";
 import { wordOf } from "../../hsk/curriculum";
 import { builtRight, exampleOf, type RecallItem } from "../../hsk/recall";
+import { Two, Both } from "../../ui/first";
 import { HearButton, Pinyin, WordLine } from "./bits";
 
 const ASK = {
@@ -21,7 +22,7 @@ export function RecallCard({ item, answer, onAnswer }: { item: RecallItem; answe
   return (
     <motion.section className="hsk-item" data-recall={item.kind} data-word={item.wordId} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 340, damping: 30 }}>
       <p className="puzzle-ask">
-        {ask.en} <small>{ask.zh}</small>
+        <Both en={ask.en} zh={ask.zh} />
       </p>
       {item.kind === "meaning" || item.kind === "tone" ? <p className="hsk-big" lang="zh-CN">{word.hanzi}</p> : null}
       {item.kind === "reverse" ? <p className="hsk-prompt">{word.meaning}</p> : null}
@@ -30,7 +31,7 @@ export function RecallCard({ item, answer, onAnswer }: { item: RecallItem; answe
       {item.kind === "build" ? (
         <>
           <div className="tray" aria-label="Your sentence. 你的句子">
-            {used.length === 0 ? <span className="play-note">Tap the words in order. One does not belong. <small>按顺序点词，有一个是多余的。</small></span> : null}
+            {used.length === 0 ? <span className="play-note"><Both en="Tap the words in order. One does not belong." zh="按顺序点词，有一个是多余的。" /></span> : null}
             {used.map((tile, i) => (
               <button key={tile} type="button" className={`tile${answer ? (answer.right ? " ok" : " bad") : ""}`} disabled={answer !== null} onClick={() => setUsed((now) => now.filter((_, n) => n !== i))}>
                 <b lang="zh-CN">{tiles[tile]}</b>
@@ -48,8 +49,7 @@ export function RecallCard({ item, answer, onAnswer }: { item: RecallItem; answe
           </div>
           {answer ? null : (
             <button type="button" className="act primary puzzle-check" id="recall-check" disabled={used.length < 2} onClick={() => onAnswer(builtRight(item.line!, used.map((i) => tiles[i]!)), -1)}>
-              <b>Check</b>
-              <small>核对</small>
+              <Two en="Check" zh="核对" />
             </button>
           )}
         </>
@@ -86,7 +86,7 @@ export function RecallVerdict({ item, right, voice, again, onNext }: { item: Rec
   return (
     <motion.div className={right ? "verdict is-right" : "verdict is-wrong"} id="verdict" role="status" initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 420, damping: 34 }}>
       <p className="verdict-head">
-        <b>{right ? "Right" : "Look again"}</b> <small>{right ? "对了" : "再看一遍"}</small>
+        <Two en={right ? "Right" : "Look again"} zh={right ? "对了" : "再看一遍"} />
         {!right && again ? <span className="verdict-change is-small">Back in a moment, and tomorrow</span> : null}
       </p>
       <div className="verdict-line">
@@ -96,8 +96,7 @@ export function RecallVerdict({ item, right, voice, again, onNext }: { item: Rec
       <div className="play-acts">
         <HearButton voice={voice} zh={item.line?.zh ?? wordOf(item.wordId).hanzi} id="verdict-hear" />
         <button type="button" className="act primary" id="verdict-next" onClick={onNext}>
-          <b>Next</b>
-          <small>下一个</small>
+          <Two en="Next" zh="下一个" />
         </button>
       </div>
     </motion.div>

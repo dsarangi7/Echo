@@ -25,8 +25,8 @@ function setsOf(pack: Row[]) {
 describe("English pack", () => {
   const pack = load("src/data/pack-en.json");
 
-  it("stays a 100-line office pack", () => {
-    expect(pack).toHaveLength(100);
+  it("keeps its 100 office lines and adds 50 for life outside work", () => {
+    expect(pack).toHaveLength(150);
     expect(setsOf(pack)).toEqual([
       ["Office", "办公室", 10],
       ["Meetings", "开会", 10],
@@ -38,8 +38,14 @@ describe("English pack", () => {
       ["Instructions", "说明指示", 10],
       ["Fixes & problems", "问题处理", 10],
       ["Orders & documents", "订单单据", 10],
+      ["Everyday chat", "日常聊天", 10],
+      ["Coffee & restaurants", "咖啡馆和餐厅", 10],
+      ["Traveling abroad", "出国旅行", 10],
+      ["School & exams", "校园和考试", 10],
+      ["Talking about China", "用英语聊中国", 10],
     ]);
-    const text = pack.map((row) => row.en).join("\n");
+    // A saved place is an index, so new lines go at the end.
+    const text = pack.slice(0, 100).map((row) => row.en).join("\n");
     expect(text).toContain("Please send the purchase order today.");
     expect(text).not.toMatch(/milk aisle|cilantro|to go/i);
     expect(pack.every((row) => !("py" in row))).toBe(true);
@@ -49,8 +55,8 @@ describe("English pack", () => {
 describe("Chinese pack", () => {
   const pack = load("src/data/pack-zh.json");
 
-  it("is AYK office work, Meituan, Didi, and four class sets", () => {
-    expect(pack).toHaveLength(140);
+  it("is office work, Meituan, Didi, four class sets, and five for people new to Chinese", () => {
+    expect(pack).toHaveLength(190);
     expect(setsOf(pack)).toEqual([
       ["POs & quotes", "订单和报价", 10],
       ["Finance & invoices", "财务和发票", 10],
@@ -65,6 +71,11 @@ describe("Chinese pack", () => {
       ["Online shopping", "线上购物", 10],
       ["In-store shopping", "线下购物", 10],
       ["Supermarket", "逛超市", 10],
+      ["First words", "第一句话", 10],
+      ["Eating out", "下馆子", 10],
+      ["Family dinner", "去家里做客", 10],
+      ["Making friends", "交朋友", 10],
+      ["Getting around", "出门问路", 10],
     ]);
     const toRider = pack.filter((row) => row.set === "Delivery / Meituan").map((row) => row.zh).join("\n");
     for (const phrase of ["放门口", "我在家", "给我打电话", "门前面", "不用上来", "地址写错了", "请等我一下"]) {
@@ -79,7 +90,7 @@ describe("Chinese pack", () => {
       expect(taxi).toContain(phrase);
     }
     const classSets = new Set(["Tea house / ordering", "Online shopping", "In-store shopping", "Supermarket"]);
-    const beforeClass = pack.filter((row) => !classSets.has(row.set));
+    const beforeClass = pack.slice(0, 140).filter((row) => !classSets.has(row.set));
     expect(beforeClass.map((row) => row.zh).join("\n")).not.toMatch(/西红柿|香菜|菜单|怎么卖/);
     expect(pack.filter((row) => row.set === "Tea house / ordering").map((row) => row.zh)).toEqual([
       "我们去喝早茶。",

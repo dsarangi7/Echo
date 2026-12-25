@@ -12,9 +12,11 @@ import { onAndroid } from "../../plus/store";
 import { todayKey } from "../../puzzles/store";
 import { buzz, flipSound, stampSound } from "../../ui/feedback";
 import { CatFigure, type CatMood } from "../CatFigure";
+import { Gem } from "../Icons";
 import { SealStamp } from "../SealStamp";
 import { SayLine, type Hint } from "./SayLine";
 import { Stage } from "./Stage";
+import { Both, One, Two } from "../../ui/first";
 
 type Props = { run: Run; plus: boolean; onClose: () => void; onPlus: () => void };
 
@@ -189,7 +191,7 @@ export function CoachRun({ run, plus, onClose, onPlus }: Props) {
           </ol>
         ) : (
           <p className="play-name">
-            <b>{run.title}</b> <small>{run.zhTitle}</small>
+            <Two en={run.title} zh={run.zhTitle} gap />
           </p>
         )
       }
@@ -198,24 +200,21 @@ export function CoachRun({ run, plus, onClose, onPlus }: Props) {
           <div className="coach-dock">
             <div className="play-acts">
               <button type="button" className="act ghost" id="coach-hear" disabled={busy} onClick={() => hear({ lang: run.lang, text: step.text, clip: step.clip }, { rate: said && !clear ? 0.75 : 1 })}>
-                <b>{said && !clear ? "Hear it slowly" : "Hear it"}</b>
-                <small>{said && !clear ? "慢慢听" : "听一听"}</small>
+                <Two en={said && !clear ? "Hear it slowly" : "Hear it"} zh={said && !clear ? "慢慢听" : "听一听"} />
               </button>
               {enough ? (
                 <button type="button" className="act primary" id="coach-next" onClick={() => { window.clearTimeout(follow.current); go(at + 1); }}>
-                  <b>Next</b>
-                  <small>下一句</small>
+                  <Two en="Next" zh="下一句" />
                 </button>
               ) : null}
               {!clear ? (
                 <button type="button" className={`act ${enough ? "ghost" : "primary"}${voice.phase === "listening" ? " live" : ""}`} id="coach-say" disabled={voice.phase === "thinking"} onClick={say}>
-                  <b>{voice.phase === "listening" ? "Listening…" : voice.phase === "thinking" ? "Checking…" : said ? "Say it again" : "Say it"}</b>
-                  <small>{voice.phase === "listening" ? "在听" : voice.phase === "thinking" ? "在核对" : said ? "再说一次" : "说一说"}</small>
+                  <Two en={voice.phase === "listening" ? "Listening…" : voice.phase === "thinking" ? "Checking…" : said ? "Say it again" : "Say it"} zh={voice.phase === "listening" ? "在听" : voice.phase === "thinking" ? "在核对" : said ? "再说一次" : "说一说"} />
                 </button>
               ) : null}
             </div>
             <button type="button" className="quiet-link" id="coach-skip" onClick={skip} disabled={busy}>
-              Can't talk now. Skip this line. <small>现在不方便说，跳过</small>
+              <Both en="Can't talk now. Skip this line." zh="现在不方便说，跳过" />
             </button>
           </div>
         ) : null
@@ -228,20 +227,18 @@ export function CoachRun({ run, plus, onClose, onPlus }: Props) {
             <CatFigure mood={voice.phase === "speaking" ? "talk" : "idle"} level={voice.level} season="scholar" variant="peek" />
           </div>
           <h2>
-            {run.title} <small>{run.zhTitle}</small>
+            <Both en={run.title} zh={run.zhTitle} />
           </h2>
           <p>
-            {scene ? scene.goal : run.course ? run.course.about : `${run.steps.length} lines. Listen first, then say it.`}{" "}
-            <small>{scene ? scene.zhGoal : run.course ? run.course.zhAbout : `${run.steps.length} 句。先听，再说。`}</small>
+            <Both en={scene ? scene.goal : run.course ? run.course.about : `${run.steps.length} lines. Listen first, then say it.`} zh={scene ? scene.zhGoal : run.course ? run.course.zhAbout : `${run.steps.length} 句。先听，再说。`} />
           </p>
           {run.course && !plus ? (
             <p className="left-note">
-              First {COURSE_PREVIEW_LINES} of {run.course.lines.length} lines are free. <small>前 {COURSE_PREVIEW_LINES} 句免费，共 {run.course.lines.length} 句。</small>
+              <Both en={<>First {COURSE_PREVIEW_LINES} of {run.course.lines.length} lines are free.</>} zh={<>前 {COURSE_PREVIEW_LINES} 句免费，共 {run.course.lines.length} 句。</>} />
             </p>
           ) : null}
           <button type="button" className="act primary" id="coach-begin" onClick={begin}>
-            <b>Begin</b>
-            <small>开始</small>
+            <Two en="Begin" zh="开始" />
           </button>
         </motion.section>
       ) : null}
@@ -264,7 +261,7 @@ export function CoachRun({ run, plus, onClose, onPlus }: Props) {
           {step.who === "them" ? (
             <motion.div key={step.id} className="bubble them is-now" initial={{ opacity: 0, scale: 0.9, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }}>
               <p className="who">
-                {scene?.partner} <small>{scene?.zhPartner}</small>
+                <Both en={scene?.partner} zh={scene?.zhPartner} />
                 <span className="waves" aria-hidden="true">
                   {[0, 1, 2].map((i) => (
                     <motion.i key={i} animate={{ scaleY: voice.phase === "speaking" ? 0.3 + voice.level * (1.1 - i * 0.2) : 0.25 }} transition={{ duration: 0.09 }} />
@@ -278,8 +275,8 @@ export function CoachRun({ run, plus, onClose, onPlus }: Props) {
             <motion.section key={step.id} className={clear ? "your-line is-clear" : "your-line"} id="your-line" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 340, damping: 28 }}>
               <div className="your-top">
                 <p className="who">
-                  Your turn <small>轮到你了</small>
-                  {step.why === "again" ? <em>Bring back 复习</em> : step.why === "new" ? <em>New 新句</em> : null}
+                  <Both en="Your turn" zh="轮到你了" />
+                  {step.why === "again" ? <em><One en="Bring back" zh="复习" /></em> : step.why === "new" ? <em><One en="New" zh="新句" /></em> : null}
                 </p>
                 <div className="your-cat">
                   <CatFigure mood={mood} level={voice.level} season="scholar" variant="peek" />
@@ -292,14 +289,14 @@ export function CoachRun({ run, plus, onClose, onPlus }: Props) {
                 <div className="hint-switch" role="group" aria-label="How much to show. 显示多少">
                   {HINTS.map((h) => (
                     <button key={h.id} type="button" data-hint={h.id} className={hint === h.id ? "on" : undefined} aria-pressed={hint === h.id} onClick={() => setHint(h.id)}>
-                      {h.en} <small>{h.zh}</small>
+                      <Both en={h.en} zh={h.zh} />
                     </button>
                   ))}
                 </div>
               ) : null}
               {said?.outcome === "recognition_fail" ? (
                 <p className="play-note" role="status">
-                  The microphone may have misheard. Try once more. <small>可能没听清，再说一次。</small>
+                  <Both en="The microphone may have misheard. Try once more." zh="可能没听清，再说一次。" />
                 </p>
               ) : null}
               {tips.length > 0 ? (
@@ -308,7 +305,7 @@ export function CoachRun({ run, plus, onClose, onPlus }: Props) {
                     <li key={tip.word}>
                       <b>{tip.word}</b>
                       <span>
-                        {tip.en} <small>{tip.zh}</small>
+                        <Both en={tip.en} zh={tip.zh} />
                       </span>
                     </li>
                   ))}
@@ -338,7 +335,7 @@ function Review({ run, verdicts, plus, talking, level, onAgain, onClose, onPlus,
         <InkBurst burst={burst} size={1.2} />
       </div>
       <h2>
-        {cleared} of {rows.length} clear <small>{rows.length} 句说对 {cleared} 句</small>
+        <Both en={<>{cleared} of {rows.length} clear</>} zh={<>{rows.length} 句说对 {cleared} 句</>} />
       </h2>
       <ul className="review-list">
         {rows.map((s, i) => {
@@ -358,25 +355,20 @@ function Review({ run, verdicts, plus, talking, level, onAgain, onClose, onPlus,
       </ul>
       {more > 0 ? (
         <button type="button" className="plus-banner" id="review-plus" onClick={onPlus}>
-          <span className="plus-seal" aria-hidden="true">
-            全
-          </span>
+          <Gem size={44} />
           <span>
-            <b>{more} more lines in this course</b>
-            <small>With Echo Plus. 这门课还有 {more} 句，开通 Echo Plus 后可学。</small>
+            <Two en={<>{more} more lines in this course</>} zh={<>With Echo Plus. 这门课还有 {more} 句，开通 Echo Plus 后可学。</>} />
           </span>
         </button>
       ) : null}
       <div className="play-acts">
         {cleared < rows.length ? (
           <button type="button" className="act ghost" id="coach-again" onClick={onAgain}>
-            <b>Fix the rest</b>
-            <small>补上没说对的</small>
+            <Two en="Fix the rest" zh="补上没说对的" />
           </button>
         ) : null}
         <button type="button" className="act primary" id="coach-done" onClick={onClose}>
-          <b>Done</b>
-          <small>好的</small>
+          <Two en="Done" zh="好的" />
         </button>
       </div>
     </section>

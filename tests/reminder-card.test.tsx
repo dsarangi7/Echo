@@ -53,9 +53,8 @@ describe("settings reminder", () => {
     const panel = readFileSync(new URL("../src/components/PracticePanel.tsx", import.meta.url), "utf8");
     expect(app).toContain("<SettingsSheet");
     expect(app).not.toContain("ReminderCard");
-    expect(app.match(/id="open-settings"/g)).toHaveLength(1);
-    expect(app).toContain('className="settings-gear"');
-    expect(app).toContain('aria-label="Settings. 设置"');
+    const more = readFileSync(new URL("../src/components/MorePanel.tsx", import.meta.url), "utf8");
+    expect(more.match(/onClick=\{go\.settings\}/g)).toHaveLength(1);
     expect(app).not.toContain(">Settings<");
     expect(app).not.toContain("Remind me daily");
     expect(app).not.toContain('id="theme-dark"');

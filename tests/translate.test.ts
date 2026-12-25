@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ModeNav } from "../src/components/ModeNav";
 import { TranslatePanel } from "../src/components/TranslatePanel";
 import {
   COPY_FAIL_NOTE,
@@ -215,22 +214,13 @@ describe("Translate screen", () => {
     expect(html).toContain('disabled=""');
   });
 
-  it("puts Practice before Translate and leaves Settings as the gear", () => {
-    const nav = renderToStaticMarkup(createElement(ModeNav, { mode: "practice", onChange: () => undefined }));
-    expect(nav.indexOf('id="mode-practice"')).toBeLessThan(nav.indexOf('id="mode-translate"'));
-    expect(nav).not.toContain('id="mode-words"');
-    expect(nav).toContain(">Practice<");
-    expect(nav).toContain(">练习<");
-    expect(nav).toContain(">Translate<");
-    expect(nav).toContain(">翻译<");
-    expect(nav).toContain('aria-pressed="true"');
+  it("opens from More, on its own page", () => {
+    expect(readFileSync("src/components/MorePanel.tsx", "utf8")).toContain("go.translate");
 
     const app = readFileSync("src/App.tsx", "utf8");
-    expect(app).toContain("<ModeNav");
     expect(app).toContain("<TranslatePanel");
     expect(app).toContain("<PracticePanel");
     expect(app).not.toContain("<BrowserBanner");
-    expect(app.match(/id="open-settings"/g)).toHaveLength(1);
     expect(app).not.toContain("Remind me daily");
 
     const hook = readFileSync("src/translate/useTranslate.ts", "utf8");
@@ -252,9 +242,9 @@ describe("Translate screen", () => {
   });
 });
 
-describe("top tabs", () => {
-  it("hides Word decks in the app for now", () => {
+describe("word decks", () => {
+  it("are not offered in the app: the word games took their place", () => {
     const app = readFileSync("src/App.tsx", "utf8");
-    expect(app).toContain("const SHOW_WORD_DECKS = false;");
+    expect(app).not.toContain("wordDeck");
   });
 });

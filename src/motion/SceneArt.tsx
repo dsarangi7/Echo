@@ -32,14 +32,15 @@ const steam = (x: number, y: number, move: Move) =>
   [0, 1].map((i) => (
     <motion.path key={i} d={`M${x + i * 13} ${y} q-6 -8 0 -15 t0 -14`} fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" opacity="0.45" {...move({ y: [4, -5, 4], opacity: [0.15, 0.55, 0.15] }, 2.6, i * 0.5)} />
   ));
+/** People carry the class `who`. Watch hides them, because its own actors stand there. */
 const head = (x: number, y: number, hair: string, r = 13) => (
-  <g>
+  <g className="who">
     <circle cx={x} cy={y} r={r} fill="#F3CDA8" {...line} />
     <path d={`M${x - r} ${y - 2} Q${x} ${y - r * 1.9} ${x + r} ${y - 2} Q${x} ${y - r * 0.8} ${x - r} ${y - 2} Z`} fill={hair} />
     <path d={`M${x - 4} ${y + 6} q4 3.5 8 0`} fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
   </g>
 );
-const body = (x: number, y: number, color: string, w = 34) => <path d={`M${x - w / 2} ${y + 40} V${y + 14} Q${x} ${y - 6} ${x + w / 2} ${y + 14} V${y + 40} Z`} fill={color} {...line} />;
+const body = (x: number, y: number, color: string, w = 34) => <path className="who" d={`M${x - w / 2} ${y + 40} V${y + 14} Q${x} ${y - 6} ${x + w / 2} ${y + 14} V${y + 40} Z`} fill={color} {...line} />;
 
 const ART: Record<SceneArtId, { sky: string; draw: (move: Move) => ReactNode }> = {
   rider: {
@@ -142,7 +143,7 @@ const ART: Record<SceneArtId, { sky: string; draw: (move: Move) => ReactNode }> 
         {floor("#A9C4B8")}
         {body(160, 68, PAPER)}
         {head(160, 58, INK)}
-        <path d="M154 78 V92 M166 78 V86 a5 5 0 1 0 1 0" fill="none" stroke={JADE} strokeWidth="2.6" />
+        <path className="who" d="M154 78 V92 M166 78 V86 a5 5 0 1 0 1 0" fill="none" stroke={JADE} strokeWidth="2.6" />
         <rect x="206" y="42" width="90" height="46" rx="6" fill={INK} />
         <motion.path d="M212 66 H230 L236 54 L244 80 L251 60 L256 66 H290" fill="none" stroke="#7DE0AE" strokeWidth="3" strokeLinejoin="round" {...move({ pathLength: [0, 1], opacity: [1, 1, 0.2] }, 1.8, 0, true)} />
         <path d="M251 88 V108" {...line} />
@@ -356,7 +357,7 @@ const ART: Record<SceneArtId, { sky: string; draw: (move: Move) => ReactNode }> 
         {floor(CLAY)}
         {body(62, 66, NIGHT, 38)}
         {head(62, 54, "#4A3226")}
-        <motion.path d="M80 84 L122 56" {...line} strokeWidth="5" style={{ transformOrigin: "80px 84px" }} {...move({ rotate: [0, -8, 4, 0] }, 3.2)} />
+        <motion.path className="who" d="M80 84 L122 56" {...line} strokeWidth="5" style={{ transformOrigin: "80px 84px" }} {...move({ rotate: [0, -8, 4, 0] }, 3.2)} />
       </>
     ),
   },
@@ -378,12 +379,117 @@ const ART: Record<SceneArtId, { sky: string; draw: (move: Move) => ReactNode }> 
       </>
     ),
   },
+  friend: {
+    sky: "#DCE6C8",
+    draw: (move) => (
+      <>
+        {hills("#A9C38C")}
+        <circle cx="270" cy="30" r="16" fill={GOLD} opacity="0.9" />
+        {floor("#8FAE74")}
+        {body(104, 70, JADE, 44)}
+        {head(104, 56, "#8A5A34", 15)}
+        {body(216, 70, RED, 44)}
+        {head(216, 56, INK, 15)}
+        <path className="who" d="M124 88 L144 82" {...line} strokeWidth="7" />
+        <path className="who" d="M196 88 L176 82" {...line} strokeWidth="7" />
+        <motion.g className="who" {...move({ rotate: [-3, 3, -3] }, 1.8)} style={{ transformOrigin: "146px 78px" }}>
+          <rect x="136" y="62" width="19" height="32" rx="4" fill={INK} />
+          <rect x="139" y="66" width="13" height="22" rx="1.5" fill="#CDE7E3" />
+        </motion.g>
+        <motion.g className="who" {...move({ rotate: [3, -3, 3] }, 1.8)} style={{ transformOrigin: "174px 78px" }}>
+          <rect x="165" y="62" width="19" height="32" rx="4" fill={INK} />
+          <rect x="168" y="66" width="13" height="22" rx="1.5" fill={PAPER} />
+          <path d="M170 69 h4 v4 h-4 z M176 69 h3 v3 h-3 z M170 77 h3 v3 h-3 z M175 76 h4 v5 h-4 z M171 83 h8" fill={INK} stroke="none" />
+        </motion.g>
+        <motion.path d="M160 34 q-9 -11 -15 -2 q-3 8 15 18 q18 -10 15 -18 q-6 -9 -15 2 Z" fill={RED} {...line} strokeWidth="2.6" {...move({ scale: [0.85, 1.1, 0.85], y: [2, -3, 2] }, 1.4)} style={{ transformOrigin: "160px 36px" }} />
+      </>
+    ),
+  },
+  family: {
+    sky: "#F6D9BC",
+    draw: (move) => (
+      <>
+        <rect x="136" y="6" width="48" height="48" rx="3" fill={RED} transform="rotate(45 160 30)" {...line} />
+        {word(160, 41, 30, "福", "#F6D58A")}
+        {[34, 286].map((x, i) => (
+          <motion.g key={x} style={{ transformOrigin: `${x}px 0px` }} {...move({ rotate: [-4, 4, -4] }, 3 + i * 0.3)}>
+            <path d={`M${x} 0 V12`} {...line} strokeWidth="2" />
+            <ellipse cx={x} cy="28" rx="17" ry="16" fill={RED} {...line} strokeWidth="2.6" />
+            <path d={`M${x} 44 v11`} stroke={GOLD} strokeWidth="3" />
+          </motion.g>
+        ))}
+        {body(74, 72, NIGHT, 42)}
+        {head(74, 60, "#C9C2B4", 14)}
+        {body(246, 72, JADE, 42)}
+        {head(246, 60, INK, 14)}
+        <ellipse cx="160" cy="112" rx="142" ry="22" fill="#9A5B39" {...line} />
+        <ellipse cx="160" cy="105" rx="142" ry="20" fill="#B9724A" {...line} />
+        <ellipse cx="160" cy="98" rx="29" ry="9" fill={PAPER} {...line} strokeWidth="2.6" />
+        <path d="M138 97 Q150 82 164 90 Q180 84 182 97 Z" fill="#E1874A" {...line} strokeWidth="2.2" />
+        <ellipse cx="96" cy="106" rx="19" ry="6.5" fill={PAPER} {...line} strokeWidth="2.4" />
+        <path d="M82 105 q14 -13 28 0 Z" fill={JADE} />
+        <ellipse cx="226" cy="106" rx="19" ry="6.5" fill={PAPER} {...line} strokeWidth="2.4" />
+        <path d="M212 105 q14 -13 28 0 Z" fill={GOLD} />
+        {steam(153, 82, move)}
+      </>
+    ),
+  },
+  cafe: {
+    sky: "#E7D3BE",
+    draw: (move) => (
+      <>
+        <g fill="#8F6242" opacity="0.4">
+          <path d="M18 16 H112 V24 H18 Z M18 48 H112 V56 H18 Z" />
+          <path d="M28 0 h10 v16 h-10 z M52 4 h14 v12 h-14 z M82 0 h9 v16 h-9 z M34 34 h14 v14 h-14 z M70 30 h10 v18 h-10 z" />
+        </g>
+        <rect x="210" y="10" width="88" height="42" rx="4" fill={INK} />
+        <path d="M222 22 H262 M222 32 H276 M222 42 H252" stroke={PAPER} strokeWidth="2.8" strokeLinecap="round" />
+        {body(158, 64, JADE, 42)}
+        {head(158, 52, "#5A3A28", 15)}
+        <path className="who" d="M144 72 H172 V100 H144 Z" fill={PAPER} {...line} strokeWidth="2.4" />
+        <path d="M0 92 H320 V132 H0 Z" fill="#6B452E" />
+        <path d="M0 92 H320" {...line} />
+        <path d="M46 92 V60 Q46 54 52 54 H96 Q102 54 102 60 V92 Z" fill="#C4CBC8" {...line} />
+        <path d="M58 66 H90 M66 74 V80 M82 74 V80" {...line} strokeWidth="2.6" />
+        <motion.path d="M66 80 V90" stroke="#5A2E1C" strokeWidth="3" strokeLinecap="round" {...move({ opacity: [0, 1, 1, 0], scaleY: [0.2, 1, 1, 0.2] }, 1.6)} style={{ transformOrigin: "66px 80px" }} />
+        <path d="M206 72 H236 L232 94 H210 Z" fill={PAPER} {...line} />
+        <path d="M208 80 H234 L233 87 H209 Z" fill={RED} />
+        {steam(214, 66, move)}
+      </>
+    ),
+  },
+  airport: {
+    sky: SKY,
+    draw: (move) => (
+      <>
+        <rect x="0" y="0" width="150" height="82" fill="#DCEEF1" {...line} />
+        <path d="M50 0 V82 M100 0 V82" {...line} strokeWidth="2.4" />
+        <motion.g {...move({ x: [-60, 180], y: [26, -22] }, 7, 0, true)}>
+          <path d="M2 50 L40 44 L56 48 Q60 52 52 54 L10 58 Z M22 48 L14 32 L22 32 L36 46 Z M24 54 L18 66 L26 66 L38 53 Z" fill={PAPER} {...line} strokeWidth="2.2" />
+        </motion.g>
+        <rect x="150" y="0" width="170" height="132" fill="#C9D6CF" />
+        {body(222, 62, NIGHT, 46)}
+        {head(222, 50, INK, 15)}
+        <path className="who" d="M205 42 Q222 26 239 42 L242 46 H202 Z" fill={NIGHT} {...line} strokeWidth="2.6" />
+        <circle className="who" cx="222" cy="37" r="3" fill={GOLD} />
+        <path d="M164 84 H286 V132 H164 Z" fill="#7E8580" {...line} />
+        <path d="M158 80 H292 V88 H158 Z" fill={PAPER} {...line} />
+        <motion.g className="who" {...move({ y: [0, -5, 0], rotate: [0, -4, 0] }, 2)} style={{ transformOrigin: "262px 70px" }}>
+          <rect x="250" y="56" width="22" height="28" rx="3" fill={RED} {...line} strokeWidth="2.6" />
+          <circle cx="261" cy="67" r="5" fill="none" stroke={GOLD} strokeWidth="2.4" />
+          <path d="M255 77 H267" stroke={GOLD} strokeWidth="2.4" />
+        </motion.g>
+        {floor("#8C8F88")}
+      </>
+    ),
+  },
 };
 
 /** Middle of the main figure, for a near-square crop. */
 const FOCUS: Record<SceneArtId, number> = {
   rider: 148, taxi: 156, tea: 148, hospital: 160, home: 116, bank: 92, train: 224, parcel: 226,
   office: 178, truck: 172, inspect: 196, interview: 160, hotel: 160, call: 160, present: 192, deal: 160,
+  friend: 160, family: 160, cafe: 150, airport: 214,
 };
 
 export function SceneArt({ art, still = false, crop = false, className }: { art: SceneArtId; still?: boolean; crop?: boolean; className?: string }) {

@@ -54,7 +54,7 @@
     <header>
       <p class="kicker">课猫 Echo · com.ayk.echo</p>
       <h1>Delete your data</h1>
-      <p class="kicker">删除数据 · Last updated 22 December 2026</p>
+      <p class="kicker">删除数据 · Last updated 24 December 2026</p>
       <nav>
         <a href="#en">English</a>
         <a href="#zh">中文</a>
@@ -74,22 +74,33 @@
           (<a href="https://dsarangi7.github.io/Echo/privacy/">dsarangi7.github.io/Echo/privacy</a>).
         </p>
 
-        <h2>There is no account to delete</h2>
+        <h2 id="account">Delete your friends account</h2>
         <p>
-          There is no sign-in and no developer-run server that stores your practice. The developer does not
-          keep a copy of your streak, reminder time, word-deck progress, theme, or microphone audio.
-          This page does not send a deletion request to a server. You delete the on-device data yourself,
-          using the steps below. Email is only a way to ask for help.
+          An account exists only if you joined Friends. To delete it, open the app or the website and go to
+          <b>Friends → My account → Delete account</b>, then type your password. The name, face, password,
+          ratings, streak, friends, requests, blocks and scores are erased from the server at once.
+          Nothing is kept for later.
+        </p>
+        <p>
+          <b>If you cannot get in</b>, or you no longer have the app, email
+          <a href="mailto:dsarangi7@gmail.com?subject=Delete%20my%20Echo%20account">dsarangi7@gmail.com</a> with the account
+          name and your recovery code. Without the code we cannot tell that the account is yours, so we may
+          ask a question about it first. We delete it within 30 days.
+        </p>
+        <p>
+          If you never joined, there is no server copy. Your streak, reminder, scores and settings are on
+          the device only, and you delete them with the steps below.
         </p>
 
         <h2>Delete data on this device</h2>
         <p>These records stay in the browser or the Android WebView on the device:</p>
         <ul>
           <li>Language, open card, and Hear it pace (<code>echo-practice-lang</code>, <code>echo-practice-index</code>, <code>echo-hear-pace</code>).</li>
-          <li>Streak and Shanghai practice days (<code>echo-practice-streak</code>).</li>
+          <li>Streak and practice days (<code>echo-practice-streak</code>).</li>
           <li>Reminder on/off and clock time (<code>echo-practice-reminder</code>), and whether the test notification already fired (<code>echo-reminder-test-fired</code>).</li>
           <li>Office words progress (<code>echo-office-words</code>).</li>
-          <li>Theme, landing, mode, tips (<code>echo-color-theme</code>, <code>echo-landing-dismissed</code>, <code>echo-app-mode</code>, <code>echo-match-tip</code>, <code>echo-whisper-interstitial</code>).</li>
+          <li>Open tab, goal, shows seen, word-game scores and challenges, your name and face, and the key that keeps you signed in (<code>echo-app-tab</code>, <code>echo-goal</code>, <code>echo-watched</code>, <code>echo-games</code>, <code>echo-duels</code>, <code>echo-profile</code>, <code>echo-account</code>).</li>
+          <li>Theme, landing, mode, tips (<code>echo-color-theme</code>, <code>echo-landing-dismissed</code>, <code>echo-match-tip</code>, <code>echo-whisper-interstitial</code>).</li>
           <li>Sound, tone-color and voice-model settings, and the cat’s outfit (<code>echo-prefs</code>, <code>echo-voice-model</code>, <code>echo-slow-hint-seen</code>, <code>echo-outfit</code>).</li>
           <li>Puzzle rating and days, lines due again, finished role-plays, courses and warm-ups, seals (<code>echo-puzzles</code>, <code>echo-line-memory</code>, <code>echo-coach</code>, <code>echo-seals-seen</code>).</li>
           <li>Android only: which Echo Plus product Google Play last said you own (<code>echo-plus</code>). Deleting it does not cancel a subscription. Cancel in Google Play → Payments &amp; subscriptions → Subscriptions.</li>
@@ -98,7 +109,7 @@
           <li>The on-device speech model in the Cache API (<code>transformers-cache</code>), and, on the website, the service-worker cache of the app shell and audio.</li>
         </ul>
         <p><b>Website.</b> In the browser settings for this site, clear site data (cookies and site data, or “clear storage”). That removes the keys above. Closing the tab only removes <code>echo-session-tally</code>.</p>
-        <p><b>Android app.</b> Uninstall 课猫 Echo, or open the phone’s Settings → Apps → 课猫 Echo → Storage → Clear storage (wording varies by phone). There is no in-app account screen that deletes a server copy, because there is no server copy.</p>
+        <p><b>Android app.</b> Uninstall 课猫 Echo, or open the phone’s Settings → Apps → 课猫 Echo → Storage → Clear storage (wording varies by phone). This does not delete a friends account. Delete that first, as above.</p>
 
         <h2>Android backup</h2>
         <p>
@@ -128,8 +139,7 @@
         <p>
           If you want help following these steps, email
           <a href="mailto:dsarangi7@gmail.com">dsarangi7@gmail.com</a>.
-          That message goes to Dibya Jyoti Sarangi. It is a contact method. It is not a deletion form, and
-          the developer still has no account or practice record to erase on a server.
+          That message goes to Dibya Jyoti Sarangi. The developer can delete a friends account for you. Practice records are only on your device.
         </p>
       </article>
 
@@ -144,20 +154,29 @@
           （<a href="https://dsarangi7.github.io/Echo/privacy/">dsarangi7.github.io/Echo/privacy</a>）。
         </p>
 
-        <h2>没有可删除的账号</h2>
+        <h2>删除好友账号</h2>
         <p>
-          没有登录，也没有开发者运营的服务器在保存你的练习。开发者不留一份你的连续天数、提醒时间、单词卡进度、外观或麦克风录音。
-          本页不会向服务器发送删除请求。请按下面的步骤自行删除设备上的数据。电子邮件只是求助方式。
+          只有加入了「好友」才会有账号。要删除它，请在应用或网站里打开
+          <b>好友 → 我的账号 → 删除账号</b>，再输入密码。名字、头像、密码、等级分、连续天数、好友、申请、屏蔽名单和成绩会立刻从服务器清除，不会另外保留。
+        </p>
+        <p>
+          <b>如果登录不了</b>，或者已经没有这个应用，请写信到
+          <a href="mailto:dsarangi7@gmail.com?subject=Delete%20my%20Echo%20account">dsarangi7@gmail.com</a>，写上账号名字和找回码。
+          没有找回码，我们无法确认账号是你的，可能会先问一个问题。我们会在 30 天内删除。
+        </p>
+        <p>
+          如果从没加入过，服务器上就没有你的数据。连续天数、提醒、成绩和设置只在这台设备上，请按下面的步骤删除。
         </p>
 
         <h2>删除这台设备上的数据</h2>
         <p>这些记录留在这台设备的浏览器或 Android WebView 里：</p>
         <ul>
           <li>语言、当前卡片和「听一听」语速（<code>echo-practice-lang</code>、<code>echo-practice-index</code>、<code>echo-hear-pace</code>）。</li>
-          <li>连续天数和上海日历中的练习日（<code>echo-practice-streak</code>）。</li>
+          <li>连续天数和练习日（<code>echo-practice-streak</code>）。</li>
           <li>提醒开关和时钟时间（<code>echo-practice-reminder</code>），以及测试通知是否已响过（<code>echo-reminder-test-fired</code>）。</li>
           <li>办公词汇进度（<code>echo-office-words</code>）。</li>
-          <li>外观、开场、模式和提示（<code>echo-color-theme</code>、<code>echo-landing-dismissed</code>、<code>echo-app-mode</code>、<code>echo-match-tip</code>、<code>echo-whisper-interstitial</code>）。</li>
+          <li>打开的标签页、学习目标、看过的剧目、单词游戏成绩和挑战、名字和头像、保持登录的密钥（<code>echo-app-tab</code>、<code>echo-goal</code>、<code>echo-watched</code>、<code>echo-games</code>、<code>echo-duels</code>、<code>echo-profile</code>、<code>echo-account</code>）。</li>
+          <li>外观、开场、模式和提示（<code>echo-color-theme</code>、<code>echo-landing-dismissed</code>、<code>echo-match-tip</code>、<code>echo-whisper-interstitial</code>）。</li>
           <li>声音、声调颜色、语音模型的设置和课猫的装扮（<code>echo-prefs</code>、<code>echo-voice-model</code>、<code>echo-slow-hint-seen</code>、<code>echo-outfit</code>）。</li>
           <li>解题等级分和日期、该复习的句子、完成的情景对话、课程和热身、印章（<code>echo-puzzles</code>、<code>echo-line-memory</code>、<code>echo-coach</code>、<code>echo-seals-seen</code>）。</li>
           <li>仅 Android：Google Play 上次告诉应用你拥有哪个 Echo Plus 产品（<code>echo-plus</code>）。删掉它不会取消订阅。请在 Google Play → 付款和订阅 → 订阅 里取消。</li>
@@ -166,7 +185,7 @@
           <li>Cache API 里的本地语音模型（<code>transformers-cache</code>）。网站上还有 Service Worker 缓存的应用外壳和音频。</li>
         </ul>
         <p><b>网站。</b> 在浏览器里打开本站的设置，清除网站数据（Cookie 和网站数据，或「清除存储」）。上面的键会被删掉。只关闭页面，只会去掉 <code>echo-session-tally</code>。</p>
-        <p><b>Android 应用。</b> 卸载课猫 Echo，或在手机的设置 → 应用 → 课猫 Echo → 存储 → 清除存储（不同手机的用词可能不一样）。应用里没有账号页面可以删除服务器上的副本，因为没有那份副本。</p>
+        <p><b>Android 应用。</b> 卸载课猫 Echo，或在手机的设置 → 应用 → 课猫 Echo → 存储 → 清除存储（不同手机的用词可能不一样）。这样不会删除好友账号，请先按上面的步骤删除账号。</p>
 
         <h2>Android 备份</h2>
         <p>
@@ -193,7 +212,7 @@
         <p>
           如果需要帮助来完成这些步骤，请发邮件到
           <a href="mailto:dsarangi7@gmail.com">dsarangi7@gmail.com</a>。
-          邮件会到 Dibya Jyoti Sarangi。这是联系方式，不是删除表单。开发者在服务器上仍然没有账号或练习记录可以擦除。
+          邮件会到 Dibya Jyoti Sarangi。开发者可以帮你删除好友账号。练习记录只在你的设备上。
         </p>
       </article>
     </main>

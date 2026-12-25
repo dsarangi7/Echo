@@ -4,6 +4,7 @@ import type { VoiceTurn } from "../../coach/useVoiceTurn";
 import { isListening } from "../../hsk/bank";
 import type { QuizItem } from "../../hsk/types";
 import { HearButton, Pinyin, TAG_NAME, TagChip, WordLine, hearHsk } from "./bits";
+import { Two, Both } from "../../ui/first";
 import { Picture, describe } from "./Picture";
 
 const LETTER = ["A", "B", "C"];
@@ -63,7 +64,7 @@ export function QuizCard({ item, voice, chosen, onChoose, mock, chip }: Props) {
   return (
     <motion.section key={item.id} className="hsk-item" data-tag={item.tag} data-item={item.id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 340, damping: 30 }}>
       <p className="hsk-kind">
-        <TagChip tag={item.tag} /> <b>{TAG_NAME[item.tag].en}</b> <small>{TAG_NAME[item.tag].zh}</small>
+        <TagChip tag={item.tag} /> <Two en={TAG_NAME[item.tag].en} zh={TAG_NAME[item.tag].zh} />
         {chip ? <em>{chip}</em> : null}
       </p>
 
@@ -78,18 +79,18 @@ export function QuizCard({ item, voice, chosen, onChoose, mock, chip }: Props) {
           <p className="play-note">
             {mock ? (
               <>
-                Played {Math.min(mock.plays, mock.limit)} of {mock.limit} <small>已播放 {Math.min(mock.plays, mock.limit)}/{mock.limit} 遍</small>
+                <Both en={`Played ${Math.min(mock.plays, mock.limit)} of ${mock.limit}`} zh={`已播放 ${Math.min(mock.plays, mock.limit)}/${mock.limit} 遍`} />
               </>
             ) : (
               <>
-                Tap to hear it again <small>点一下再听</small>
+                <Both en="Tap to hear it again" zh="点一下再听" />
               </>
             )}
           </p>
           {silent && !shown ? (
             <p className="hsk-script" id="hsk-script">
               <Pinyin text={item.audioPinyin!} />
-              <small>No sound here, so read the line instead. 这里没有声音，请看拼音。</small>
+             <Both en="" zh="No sound here, so read the line instead. 这里没有声音，请看拼音。" />
             </p>
           ) : null}
         </div>
@@ -119,7 +120,7 @@ export function QuizCard({ item, voice, chosen, onChoose, mock, chip }: Props) {
 
       {!mock && !shown && !(listening && picture) ? (
         <button type="button" className="quiet-link" id="hsk-pinyin" aria-pressed={py} onClick={() => setPy((on) => !on)}>
-          {py ? "Hide pinyin" : "Show pinyin"} <small>{py ? "隐藏拼音" : "显示拼音"}（the exam has none）</small>
+          <Both en={py ? "Hide pinyin" : "Show pinyin"} zh={`${py ? "隐藏拼音" : "显示拼音"}（the exam has none）`} />
         </button>
       ) : null}
     </motion.section>
@@ -133,7 +134,7 @@ export function QuizVerdict({ item, right, voice, onNext, next = "Next", nextZh 
   return (
     <motion.div className={right ? "verdict is-right" : "verdict is-wrong"} id="verdict" role="status" initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 420, damping: 34 }}>
       <p className="verdict-head">
-        <b>{right ? "Right" : "Not this time"}</b> <small>{right ? "对了" : "再接再厉"}</small>
+        <Two en={right ? "Right" : "Not this time"} zh={right ? "对了" : "再接再厉"} />
         {right ? null : <TagChip tag={item.tag} />}
       </p>
       <div className="verdict-line">
@@ -143,8 +144,7 @@ export function QuizVerdict({ item, right, voice, onNext, next = "Next", nextZh 
       <div className="play-acts">
         {canHear ? <HearButton voice={voice} zh={item.line.zh} id="verdict-hear" /> : null}
         <button type="button" className="act primary" id="verdict-next" onClick={onNext}>
-          <b>{next}</b>
-          <small>{nextZh}</small>
+          <Two en={next} zh={nextZh} />
         </button>
       </div>
     </motion.div>

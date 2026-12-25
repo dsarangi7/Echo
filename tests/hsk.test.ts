@@ -1,8 +1,9 @@
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { LearnPanel } from "../src/components/LearnPanel";
 import { Picture, describe as describePicture } from "../src/components/hsk/Picture";
-import packZh from "../src/data/pack-zh.json";
 import { bank } from "../src/hsk/bank";
 import { EXCLUDED, curriculum, curriculumIssues, wordOf } from "../src/hsk/curriculum";
 import { MAKERS, allLines, baseOf, fits, makeMany, read, remake, spokenLines } from "../src/hsk/items";
@@ -391,6 +392,14 @@ describe("the mock test", () => {
   });
 });
 
+describe("where the course is found", () => {
+  const learn = (lang: "en" | "zh") => renderToStaticMarkup(createElement(LearnPanel, { lang, index: 0, plus: false, onLang: () => undefined }));
+  it("is a card on Learn, only for people learning Chinese", () => {
+    expect(learn("zh")).toContain('id="open-hsk-course"');
+    expect(learn("en")).not.toContain("open-hsk-course");
+  });
+});
+
 describe("a finished lesson and the day streak", () => {
   it("counts the day without claiming that anything was said", () => {
     const map = new Map<string, string>();
@@ -418,8 +427,7 @@ describe("what is stored", () => {
     expect(lessonChain(days, addShanghaiDays(DAY, 1))).toBe(2);
     expect(lessonChain(days, addShanghaiDays(DAY, 2))).toBe(0);
   });
-  it("does not touch the practice pack", () => {
-    expect(packZh).toHaveLength(140);
+  it("gives every listening line something to hear", () => {
     for (const { line } of spokenLines()) expect(charsOf(line.zh).length).toBeGreaterThan(0);
   });
 });

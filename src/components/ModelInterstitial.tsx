@@ -12,6 +12,7 @@ import {
   loadInterstitialDismissed,
   shouldShowDownloadInterstitial,
 } from "../ui/modelInterstitial";
+import { Both, Two } from "../ui/first";
 
 type CardProps = {
   mode: "download" | "success" | "error";
@@ -26,20 +27,17 @@ export function ModelInterstitialCard({ mode, meter, pct, onContinue, onHearFirs
   return (
     <section className="model-interstitial" id="model-interstitial" aria-label={INTERSTITIAL_TITLE}>
       <h2>
-        {INTERSTITIAL_TITLE}
-        <small>{INTERSTITIAL_TITLE_ZH}</small>
+        <Both en={INTERSTITIAL_TITLE} zh={INTERSTITIAL_TITLE_ZH} />
       </h2>
       {mode === "success" ? (
         <p className="model-copy">
-          <b>{INTERSTITIAL_SUCCESS}</b>
-          <small>{INTERSTITIAL_SUCCESS_ZH}</small>
+          <Two en={INTERSTITIAL_SUCCESS} zh={INTERSTITIAL_SUCCESS_ZH} />
         </p>
       ) : mode === "error" ? (
         <p className="model-copy">{MODEL_LOAD_ERROR}</p>
       ) : (
         <p className="model-copy">
-          <b>{INTERSTITIAL_BODY}</b>
-          <small>{INTERSTITIAL_BODY_ZH}</small>
+          <Two en={INTERSTITIAL_BODY} zh={INTERSTITIAL_BODY_ZH} />
         </p>
       )}
       {mode === "download" ? (
@@ -62,19 +60,16 @@ export function ModelInterstitialCard({ mode, meter, pct, onContinue, onHearFirs
       <div className="actions model-actions">
         {mode !== "success" ? (
           <button type="button" className="act primary" id="model-continue" onClick={onContinue}>
-            <b>Continue download</b>
-            <small>继续下载</small>
+            <Two en="Continue download" zh="继续下载" />
           </button>
         ) : null}
         {mode !== "success" ? (
           <button type="button" className="act ghost" id="model-hear-first" onClick={onHearFirst}>
-            <b>Hear it first</b>
-            <small>先听一听</small>
+            <Two en="Hear it first" zh="先听一听" />
           </button>
         ) : (
           <button type="button" className="act ghost" id="model-dismiss" onClick={onDismiss}>
-            <b>Don't show again after success</b>
-            <small>成功后不再显示</small>
+            <Two en="Don't show again after success" zh="成功后不再显示" />
           </button>
         )}
       </div>

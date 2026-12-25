@@ -4,6 +4,7 @@ import { COURSE_PREVIEW_LINES, courses, coursesFor, scenesFor } from "../src/coa
 import { courseRun } from "../src/coach/plan";
 import { PLUS_LIFETIME, PLUS_SUBSCRIPTION, PLUS_TABLE, ownedProduct, toOffers, type StoreProduct } from "../src/plus/plans";
 import { OFFLINE_DAYS, parseOwned, stillOwned } from "../src/plus/store";
+import { FREE_GAMES_PER_DAY } from "../src/games/store";
 import { FREE_RATED_PER_DAY, FREE_RUNS_PER_DAY } from "../src/puzzles/store";
 
 const DAY = 86_400_000;
@@ -72,6 +73,7 @@ describe("what the Plus page promises", () => {
   const row = (en: string) => PLUS_TABLE.find((r) => r.en.startsWith(en))!;
   it("matches the limits the app applies", () => {
     expect(row("Rated puzzles").free).toBe(String(FREE_RATED_PER_DAY));
+    expect(row("Extra word games").free).toBe(String(FREE_GAMES_PER_DAY));
     expect(row("Incense runs").free).toBe(String(FREE_RUNS_PER_DAY));
     for (const lang of ["en", "zh"] as const) {
       expect(row("Role-plays").free).toBe(String(scenesFor(lang).filter((s) => !s.plus).length));
