@@ -26,6 +26,15 @@ export const PLAN_COPY: Record<PlanId, { en: string; zh: string; per: string; pe
   lifetime: { en: "Once, forever", zh: "一次买断", per: "one payment, no renewal", perZh: "只付一次，不续订" },
 };
 
+export type TrialUnit = "day" | "week" | "month" | "year";
+/** A free start that the store itself reports, for people who can still have it. */
+export type Trial = {
+  count: number;
+  unit: TrialUnit;
+  /** Zero in the shopper's own currency, such as "₹0.00". */
+  zero: string;
+};
+
 export type Offer = {
   plan: PlanId;
   productId: string;
@@ -33,6 +42,7 @@ export type Offer = {
   price: string;
   offerToken?: string;
   basePlanId?: string;
+  trial?: Trial;
 };
 
 /** The parts of a Play product this app reads. */
@@ -42,6 +52,10 @@ export type StoreProduct = {
   priceString: string;
   offerToken?: string;
   offerId?: string | null;
+  currencyCode?: string;
+  introductoryPrice?: { price: number; priceString: string; currencyCode?: string; numberOfPeriods: number; subscriptionPeriod: { numberOfUnits: number; unit: number } } | null;
+  /** iPhone only. 2 means Apple would give this person the free start. */
+  introEligibility?: number;
 };
 
 export type StorePurchase = {
@@ -55,20 +69,47 @@ export type StorePurchase = {
   subscriptionState?: string;
 };
 
+/**
+ * The only price Echo ever writes itself, and only when the store says the first days cost
+ * nothing: zero, in the store's currency for this person. Google's own text for it is "Free".
+ */
+export function zeroPrice(currency: string | undefined, fallback: string, locale?: string): string {
+  if (!currency) return fallback;
+  try {
+    return new Intl.NumberFormat(locale, { style: "currency", currency }).format(0);
+  } catch {
+    return fallback;
+  }
+}
+
+const UNITS: readonly TrialUnit[] = ["day", "week", "month", "year"];
+
+/** The free start of a product, or undefined when its first period costs something. */
+export function trialIn(product: StoreProduct): Trial | undefined {
+  const intro = product.introductoryPrice;
+  const unit = intro ? UNITS[intro.subscriptionPeriod?.unit] : undefined;
+  const count = intro ? intro.numberOfPeriods * intro.subscriptionPeriod?.numberOfUnits : 0;
+  if (!intro || intro.price !== 0 || !unit || !Number.isInteger(count) || count < 1) return undefined;
+  return { count, unit, zero: zeroPrice(intro.currencyCode || product.currencyCode, intro.priceString) };
+}
+
 /** Subscriptions come back as identifier = base plan, planIdentifier = product. */
 export function toOffers(subs: readonly StoreProduct[], once: readonly StoreProduct[]): Offer[] {
   const out: Offer[] = [];
   for (const product of subs) {
     const plan = product.identifier as PlanId;
     if (product.planIdentifier !== PLUS_SUBSCRIPTION || (plan !== "monthly" && plan !== "yearly")) continue;
-    // One line per base plan. Promotional offers stay in Play Console until this screen can explain them.
+    // One line per base plan. A free trial is a second entry with a token of its own. Other
+    // promotions stay out until this screen can explain them.
     if (product.offerId || out.some((offer) => offer.plan === plan)) continue;
+    const free = subs.find((p) => p.offerId && p.planIdentifier === PLUS_SUBSCRIPTION && p.identifier === plan && p.offerToken && trialIn(p));
     out.push({
       plan,
       productId: PLUS_SUBSCRIPTION,
       price: product.priceString,
-      offerToken: product.offerToken,
+      offerToken: free?.offerToken ?? product.offerToken,
       basePlanId: product.identifier,
+      ...(free ? { trial: trialIn(free) } : {}),
     });
   }
   const forever = once.find((product) => product.identifier === PLUS_LIFETIME);
@@ -86,7 +127,10 @@ export function ownedProduct(purchases: readonly StorePurchase[]): string | null
 export function toAppleOffers(products: readonly StoreProduct[]): Offer[] {
   return PLAN_ORDER.flatMap((plan) => {
     const product = products.find((p) => p.identifier === APPLE_PRODUCTS[plan]);
-    return product ? [{ plan, productId: product.identifier, price: product.priceString }] : [];
+    if (!product) return [];
+    // Apple adds the free start by itself, but only for people who never had it.
+    const trial = product.introEligibility === 2 ? trialIn(product) : undefined;
+    return [{ plan, productId: product.identifier, price: product.priceString, ...(trial ? { trial } : {}) }];
   });
 }
 

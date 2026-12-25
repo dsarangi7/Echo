@@ -51,6 +51,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 | Practice state / Say it flow | `src/practice/usePractice.ts` |
 | Scoring | `src/practice/score.ts`, `src/practice/zhSound.ts`, `src/data/t2s.json` |
 | Puzzles | `src/puzzles/` (`puzzles.ts` makes the six kinds, `store.ts` rating + daily limits, `daily.ts` daily puzzle), `src/components/PuzzlePanel.tsx`, `src/components/play/PuzzleCard.tsx`, `PuzzlePlay.tsx` |
+| Puzzle trail | `src/puzzles/trail.ts` (4 right answers = 1 step, 12 steps = 1 region, nothing extra saved), `src/components/play/TrailPlay.tsx`, `src/motion/TrailArt.tsx`; trial offer after a step: `src/plus/trial.ts`, `terms.ts`, `src/components/TrialOffer.tsx` |
 | Coach | `src/coach/` (`plan.ts` builds a run, `memory.ts` when a line is due, `tips.ts`, `useVoiceTurn.ts` hear/say for any line), `src/components/CoachPanel.tsx`, `src/components/play/CoachRun.tsx` |
 | Echo Plus | `src/plus/plans.ts` (product ids, what is free), `src/plus/store.ts` (Google Play), `src/components/PlusSheet.tsx`, `docs/echo-plus.md` |
 | Seals, wardrobe, Back button | `src/ui/seals.ts`, `src/ui/wardrobe.ts`, `src/ui/back.ts` |
@@ -100,7 +101,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 **Rules for this part**
 - Everything that was free in 1.1.0 stays free. `PLUS_TABLE` must match the real limits (`tests/plus.test.ts`).
-- Never write a price in the app, and never unlock Plus on anything but Google Play's answer. `VITE_ECHO_PLUS_PREVIEW=1` is for the owner's private look only.
+- Never write a price in the app (the one exception is zero, in the store's currency, when the store reports a free trial: `zeroPrice` in `src/plus/plans.ts`), and never unlock Plus on anything but Google Play's answer. `VITE_ECHO_PLUS_PREVIEW=1` is for the owner's private look only.
 - Puzzles and coach are our own design. Do not use another product's name, art or look.
 - Voices, all in `scripts/echo_voices.py`: English is Piper `en_US-kristin` (learner) and `en_US-norman` (other person), both public domain. Mandarin is Kokoro v1.1-zh `zf_003` (learner) and `zm_063` (other person), Apache 2.0. Check the licence of any new voice before using it.
 - Voices we dropped, do not bring back: Piper `en_US-lessac` (research licence), `zh_CN-huayan` (licence unknown), `zh_CN-chaowen` (clean licence, but it says 了 like 呢 and 牌 like 台).
@@ -162,6 +163,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 - Never use `USE_EXACT_ALARM` (Play rejects it for this kind of app); the reminder uses `SCHEDULE_EXACT_ALARM`.
 - Signing keystore and passwords are **not** in the repo; release builds happen on the owner's machine.
 - After editing role-plays or courses, run `scripts/generate-coach-audio.py` too. `tests/coach.test.ts` fails if a clip is missing.
+- An effect must not return what a browser call returns: write `useEffect(() => { node.scrollIntoView(); }, [])` with braces. Newer Chrome returns a promise there, and React crashes when it tries to call it.
 - Every screen that opens over the tabs must call `useBack` (`src/ui/back.ts`), or Android Back will skip it.
 - Commit/branch: work on a feature branch; `main` deploys GitHub Pages.
 

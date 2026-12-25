@@ -115,6 +115,8 @@ export async function run(): Promise<void> {
     ["6-plus", ["#tab-home", "#open-plus"]],
     ["7-settings", ["#plus-close", "#tab-more", "#more-settings"]],
     ["8-families", ["#settings-close", "#tab-home", "#home-families", "#game-begin"]],
+    ["9-trail", ["#game-play-close", "#home-solve"]],
+    ["9-trail-puzzle", ["#trail-play"]],
   ];
   for (const [name, taps] of screens) {
     await check(name, async () => {

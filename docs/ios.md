@@ -74,7 +74,8 @@ Google Play and Apple are separate shops. A purchase in one does not open Plus i
 
 1. App Store Connect → Business → sign the **Paid Apps** agreement, and fill in bank and tax.
 2. The app → Subscriptions → a group `Echo Plus` with `echo_plus_monthly` (1 month) and `echo_plus_yearly` (1 year). Then In-App Purchases → non-consumable `echo_plus_lifetime`.
-3. Submit the products **together with** the first version. Until Apple returns them, the Plus page says "not on sale yet", and a reviewer can turn the app away for that.
+3. For the free trial, add an *Introductory Offer* → Free, 1 week, to the yearly subscription ([echo-plus.md](echo-plus.md)).
+4. Submit the products **together with** the first version. Until Apple returns them, the Plus page says "not on sale yet", and a reviewer can turn the app away for that.
 
 ### 6. The listing
 
