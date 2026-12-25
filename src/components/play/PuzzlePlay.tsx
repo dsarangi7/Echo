@@ -24,6 +24,10 @@ import {
   updatePuzzles,
   usePuzzles,
 } from "../../puzzles/store";
+import { STEP_PUZZLES, placeOf } from "../../puzzles/trail";
+import { usePlus } from "../../plus/store";
+import { buyLabel } from "../../plus/terms";
+import { trialOffer } from "../../plus/trial";
 import { playVictory } from "../../speech/victory";
 import { buzz, flipSound, stampSound } from "../../ui/feedback";
 import { readPrefs } from "../../ui/prefs";
@@ -33,6 +37,7 @@ import { SealStamp } from "../SealStamp";
 import { PuzzleCard } from "./PuzzleCard";
 import { SayLine } from "./SayLine";
 import { Stage } from "./Stage";
+import { StepDots, TrailPlay } from "./TrailPlay";
 import { Both, One, Two } from "../../ui/first";
 
 export type PuzzleMode = "rated" | "run" | "daily" | "tones";
@@ -49,7 +54,7 @@ export function PuzzlePlay(props: Props) {
   if (props.mode === "run") return <IncenseRun {...props} />;
   if (props.mode === "daily") return <DailyPlay {...props} />;
   if (props.mode === "tones") return <TonesPlay {...props} />;
-  return <RatedPlay {...props} />;
+  return <TrailPlay {...props} />;
 }
 
 /** What the answer was, under the puzzle. */
@@ -87,8 +92,11 @@ function Verdict({ puzzle, right, change, voice, onNext, next }: { puzzle: Puzzl
 
 /* ---------- Rated puzzles ---------- */
 
-function RatedPlay({ lang, plus, onClose, onPlus }: Props) {
+type RatedProps = Props & { /** Four right answers: a step of the trail is cleared. */ onStep: (step: number) => void; onTrial: () => void };
+
+export function RatedPlay({ lang, plus, onClose, onPlus, onStep, onTrial }: RatedProps) {
   const record = usePuzzles(lang);
+  const trial = trialOffer(usePlus().offers);
   const voice = useVoiceTurn();
   const [puzzle, setPuzzle] = useState<Puzzle>(() => nextPuzzle(lang, record.rating, Math.random, record.recent, plus));
   const [result, setResult] = useState<boolean | null>(null);
@@ -111,6 +119,11 @@ function RatedPlay({ lang, plus, onClose, onPlus }: Props) {
     voice.quiet();
     flipSound();
     const now = readPuzzles()[lang];
+    const place = placeOf(now);
+    if (result === true && place.done === 0) {
+      onStep(place.step - 1);
+      return;
+    }
     if (ratedLeft(now, todayKey(), plus) <= 0) {
       setOut(true);
       return;
@@ -118,6 +131,10 @@ function RatedPlay({ lang, plus, onClose, onPlus }: Props) {
     setResult(null);
     setPuzzle(nextPuzzle(lang, now.rating, Math.random, now.recent, plus));
   };
+
+  // The answer that clears a step still belongs to it.
+  const place = placeOf(record);
+  const full = result === true && place.done === 0;
 
   return (
     <Stage
@@ -130,6 +147,7 @@ function RatedPlay({ lang, plus, onClose, onPlus }: Props) {
           <small>
             <One en="rating" zh="等级分" />
           </small>
+          {out ? null : <StepDots done={full ? STEP_PUZZLES : place.done} />}
         </p>
       }
       side={plus || out ? null : <span className="left-chip" id="rated-left"><One en={`${left} left`} zh={`剩 ${left} 题`} /></span>}
@@ -141,9 +159,15 @@ function RatedPlay({ lang, plus, onClose, onPlus }: Props) {
             <Both en={<>{FREE_RATED_PER_DAY} new ones come tomorrow. The daily puzzle, the warm-up, and every practice line stay open.</>} zh={<>明天再来 {FREE_RATED_PER_DAY} 题。每日一题、教练热身和全部练习句随时可用。</>} />
           </p>
           <div className="play-acts">
-            <button type="button" className="act ghost" onClick={onPlus}>
-              <Two en="Echo Plus" zh="不限题数" />
-            </button>
+            {trial ? (
+              <button type="button" className="press is-red" id="out-trial" onClick={onTrial}>
+                <One en={buyLabel(trial).en} zh={buyLabel(trial).zh} />
+              </button>
+            ) : (
+              <button type="button" className="act ghost" onClick={onPlus}>
+                <Two en="Echo Plus" zh="不限题数" />
+              </button>
+            )}
             <button type="button" className="act primary" onClick={onClose}>
               <Two en="Done" zh="好的" />
             </button>

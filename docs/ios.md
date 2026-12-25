@@ -1,14 +1,40 @@
 # Echo on the iPhone
 
-Version 1.3.0 (10), bundle id `com.ayk.echo`, iPhone only. The same web app as on Android, inside a Capacitor shell in `ios/`.
+Version 1.4.0 (11), bundle id `com.ayk.echo`, iPhone only. The same web app as on Android, inside a Capacitor shell in `ios/`.
 
 ## What works today without the App Store
 
 Open https://dsarangi7.github.io/Echo/ in **Safari** → Share → **Add to Home Screen**. It gets an icon and opens full screen. Limits compared with the app: the voice model downloads on first use (about 44 MB), reminders cannot ring while Echo is closed, and Echo Plus cannot be bought there.
 
+## On your own iPhone, with your own Mac
+
+This works with a free Apple Account, before the paid program is approved. The app then runs for 7 days and can be installed again.
+
+1. Install **Xcode 26** or newer from the Mac App Store and open it once. Install Node 22 from https://nodejs.org.
+2. In Terminal:
+
+```bash
+git clone https://github.com/dsarangi7/Echo.git && cd Echo && npm ci
+```
+
+```bash
+CAPACITOR=ios npm run build && npx cap sync ios && npx cap open ios
+```
+
+3. In Xcode: click **App** on the left → **Signing & Capabilities** → **Team** → your name. If Xcode says the bundle id is not available, do not change it in the code that goes to GitHub. Change it on this Mac only.
+4. Connect the iPhone with a cable, choose it at the top, press ▶. The iPhone asks you to turn on Developer Mode, and to trust the developer in Settings → General → VPN & Device Management.
+
+Try Hear it, Say it, a reminder two minutes ahead, and the silent switch.
+
+## Who does what
+
+- **The owner:** legal name, identity check, 2FA codes, payment, agreements, bank and tax, prices, and the final "submit".
+- **The store agent (Juan):** the websites developer.apple.com and appstoreconnect.apple.com, forms, texts, screenshots, tester lists. No code, no merging.
+- **The coding agent (Claude):** everything in this repository, builds, tests, texts and screenshots in `docs/`, and fixing what Apple's reviewers ask for.
+
 ## Getting it into the App Store
 
-You do not need a Mac. GitHub's Macs build, sign and upload it.
+GitHub's Macs can build, sign and upload it. With your own Mac you can also do it in Xcode: Product → Archive → Distribute App.
 
 ### 1. Join the Apple Developer Program (only you can do this)
 
@@ -48,7 +74,8 @@ Google Play and Apple are separate shops. A purchase in one does not open Plus i
 
 1. App Store Connect → Business → sign the **Paid Apps** agreement, and fill in bank and tax.
 2. The app → Subscriptions → a group `Echo Plus` with `echo_plus_monthly` (1 month) and `echo_plus_yearly` (1 year). Then In-App Purchases → non-consumable `echo_plus_lifetime`.
-3. Submit the products **together with** the first version. Until Apple returns them, the Plus page says "not on sale yet", and a reviewer can turn the app away for that.
+3. For the free trial, add an *Introductory Offer* → Free, 1 week, to the yearly subscription ([echo-plus.md](echo-plus.md)).
+4. Submit the products **together with** the first version. Until Apple returns them, the Plus page says "not on sale yet", and a reviewer can turn the app away for that.
 
 ### 6. The listing
 
@@ -79,7 +106,7 @@ Friends (top right) is optional: a name and a password, no email. There is no ch
 Echo Plus: tap the diamond.
 ```
 
-Screenshots: 6.9-inch iPhone (1320×2868 or 1290×2796). The `iPhone app` workflow keeps the simulator's pictures under *Artifacts*.
+Screenshots: `docs/app-store/iphone-6.9/`, eight pictures of 1320×2868, in the order of their numbers. Apple scales them for smaller iPhones. For the Simplified Chinese page put `08-home-cn.png` first.
 
 ### Mainland China
 

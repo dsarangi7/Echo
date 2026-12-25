@@ -1,3 +1,4 @@
+import { IcpLine } from "./IcpLine";
 import { useState, type ReactNode } from "react";
 import { useCommunity, waitingCount } from "../friends/account";
 import { SITE } from "../friends/code";
@@ -59,6 +60,7 @@ export function MorePanel({ lang, plus, onLang, onIntro }: { lang: Lang; plus: b
           <One en="Delete my data" zh="删除数据" />
         </a>
       </p>
+      <IcpLine />
     </div>
   );
 }

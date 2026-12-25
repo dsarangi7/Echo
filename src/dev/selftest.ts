@@ -41,7 +41,8 @@ async function tap(selector: string): Promise<void> {
 async function shot(name: string): Promise<void> {
   await wait(500);
   say(`ECHO_SHOT ${name}`);
-  await wait(3500);
+  // The runner looks once a second, and a picture can take a few more.
+  await wait(7000);
 }
 
 async function heard(lang: Lang, index: number): Promise<string> {
@@ -114,6 +115,8 @@ export async function run(): Promise<void> {
     ["6-plus", ["#tab-home", "#open-plus"]],
     ["7-settings", ["#plus-close", "#tab-more", "#more-settings"]],
     ["8-families", ["#settings-close", "#tab-home", "#home-families", "#game-begin"]],
+    ["9-trail", ["#game-play-close", "#home-solve"]],
+    ["9-trail-puzzle", ["#trail-play"]],
   ];
   for (const [name, taps] of screens) {
     await check(name, async () => {
@@ -121,6 +124,7 @@ export async function run(): Promise<void> {
       // Apple turns an app away for naming another phone or store.
       const other = /Google|Android|安卓/.exec(document.body.innerText);
       if (other) throw new Error(`says "${other[0]}"`);
+      if (/downloading|正在下载/.test(document.body.innerText) || document.querySelector("#model-interstitial")) throw new Error("talks about a download");
       return "opens";
     });
     await shot(name);

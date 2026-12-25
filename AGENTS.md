@@ -7,7 +7,7 @@ Handover notes for any coding agent working on this repo. Read this first, then 
 课猫 Echo is a free speaking-practice app for **English and Chinese**, built for two groups: people in China learning English (the main market), and English speakers, many in the USA, learning Chinese. One sentence card at a time: **Hear it** plays a recorded clip, **Say it** records the learner and marks matched words (English) or pinyin syllables (Chinese). Scoring is a count of matches, never an accent percentage. 1.3.0 has five tabs at the bottom: **Home, Puzzles, Learn, Watch, More**. Around the lessons there are puzzles, word games, a coach, role-plays, study courses, animated shows, friends and challenges, the HSK 1 course (Learn tab, Chinese learners only), and Translate. **Echo Plus** is an optional Google Play purchase.
 
 - Owner's goal: a polished **Google Play** app (closed testing first), and later Chinese Android stores.
-- Package `com.ayk.echo`. Current version **1.3.0 / versionCode 10**.
+- Package `com.ayk.echo`. Current version **1.4.0 / versionCode 11** (iPhone: 1.4.0, build 11).
 - Live web: GitHub Pages `https://dsarangi7.github.io/Echo/` (base `/Echo/`, deploys from `main` only) and Vercel `https://echo-psi-ashen.vercel.app` (base `/`; previews per branch).
 
 ## Stack
@@ -52,6 +52,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 | Practice state / Say it flow | `src/practice/usePractice.ts` |
 | Scoring | `src/practice/score.ts`, `src/practice/zhSound.ts`, `src/data/t2s.json` |
 | Puzzles | `src/puzzles/` (`puzzles.ts` makes the six kinds, `store.ts` rating + daily limits, `daily.ts` daily puzzle), `src/components/PuzzlePanel.tsx`, `src/components/play/PuzzleCard.tsx`, `PuzzlePlay.tsx` |
+| Puzzle trail | `src/puzzles/trail.ts` (4 right answers = 1 step, 12 steps = 1 region, nothing extra saved), `src/components/play/TrailPlay.tsx`, `src/motion/TrailArt.tsx`; trial offer after a step: `src/plus/trial.ts`, `terms.ts`, `src/components/TrialOffer.tsx` |
 | Coach | `src/coach/` (`plan.ts` builds a run, `memory.ts` when a line is due, `tips.ts`, `useVoiceTurn.ts` hear/say for any line), `src/components/CoachPanel.tsx`, `src/components/play/CoachRun.tsx` |
 | HSK 1 | `src/hsk/` (engine), `src/components/hsk/` (screens, loaded when opened), `src/hsk.css`, `docs/hsk1.md` |
 | Echo Plus | `src/plus/plans.ts` (product ids, what is free), `src/plus/store.ts` (Google Play), `src/components/PlusSheet.tsx`, `docs/echo-plus.md` |
@@ -65,9 +66,15 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 | Sentence data | `src/data/pack-en.json`, `pack-zh.json` (`zh`, `py`, `en`, `set`, `zhSet`), `intro.json`, `coach-scenes.json`, `coach-courses.json`, `twin-sounds.json`, `zh-words.json` (word tiles, generated), `word-topics.json` (word bank), `en-guess.json` (words Ink word accepts) |
 | Android | `android/`, `capacitor.config.ts`, `docs/android.md` |
 | iPhone | `ios/`, `src/native/platform.ts`, `docs/ios.md`, `scripts/ios-selftest.sh` + `src/dev/selftest.ts` (runs in the simulator), `.github/workflows/ios.yml`, `ios-release.yml` (TestFlight, needs the owner's Apple key) |
-| Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.3.0.md`, `docs/echo-plus.md`, `docs/play-store/` |
+| Play Store | `docs/play-store-listing.md`, `docs/closed-testing-1.4.0.md`, `docs/echo-plus.md`, `docs/play-store/` |
 
-## HSK 1 course (after 1.3.0, version not bumped)
+## 1.4.0 — puzzle trail, free-trial offer, iPhone project
+
+- The trail is our own: the cat, a stone path, Chinese scenery, red seals. The owner showed another app's puzzle map as the idea. Do not copy its art.
+- The trial offer shows only what the store reports for that person, at most once a day, never on the website. The terms under the button are required by both stores.
+- The free limit is still 10 rated puzzles a day.
+
+## HSK 1 course (after 1.4.0, version not bumped)
 
 - Read `docs/hsk1.md` first: files, rules, and how to change the content.
 - The curriculum came from the owner's coach export. Its files were named "EXHO", a typo for Echo. Never use that name.
@@ -110,7 +117,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 
 **Rules for this part**
 - Everything that was free in 1.1.0 stays free. `PLUS_TABLE` must match the real limits (`tests/plus.test.ts`).
-- Never write a price in the app, and never unlock Plus on anything but Google Play's answer. `VITE_ECHO_PLUS_PREVIEW=1` is for the owner's private look only.
+- Never write a price in the app (the one exception is zero, in the store's currency, when the store reports a free trial: `zeroPrice` in `src/plus/plans.ts`), and never unlock Plus on anything but Google Play's answer. `VITE_ECHO_PLUS_PREVIEW=1` is for the owner's private look only.
 - Puzzles and coach are our own design. Do not use another product's name, art or look.
 - Voices, all in `scripts/echo_voices.py`: English is Piper `en_US-kristin` (learner) and `en_US-norman` (other person), both public domain. Mandarin is Kokoro v1.1-zh `zf_003` (learner) and `zm_063` (other person), Apache 2.0. Check the licence of any new voice before using it.
 - Voices we dropped, do not bring back: Piper `en_US-lessac` (research licence), `zh_CN-huayan` (licence unknown), `zh_CN-chaowen` (clean licence, but it says 了 like 呢 and 牌 like 台).
@@ -145,7 +152,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 **Android / Play**
 - New adaptive launcher icon (cat in red seal) incl. monochrome (themed icons), round icon, splash (paper), Android 12 splash attributes, notification color → seal red.
 - Web icons, favicon, Play hi-res icon, feature graphic, phone screenshots (1080×2160) regenerated.
-- versionCode 8 / versionName 1.1.0. `docs/closed-testing-1.3.0.md` (was 1.1.0): build steps, release notes (EN/中文), tester checklist. New personal Play accounts need **12 testers opted in for 14 consecutive days** before production.
+- versionCode 8 / versionName 1.1.0. `docs/closed-testing-1.4.0.md` (was 1.1.0): build steps, release notes (EN/中文), tester checklist. New personal Play accounts need **12 testers opted in for 14 consecutive days** before production.
 
 ### Commit 2 — "Hide Word decks" (`fa59ea2`)
 - Practice first, Translate second, word decks hidden. (Replaced by the tabs of 1.3.0.)
@@ -160,6 +167,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 ## Rules and gotchas
 
 - **Two stores.** Text that an iPhone shows must not say Google, Play or Android, and the Play app must not say App Store. Use `storeName()` and `platform()`. The iPhone self-test and `tests/ios.test.ts` look for it.
+- **ICP number** (粤ICP备2025451734号-1): `src/ui/icp.ts`. It shows only on the domain it was filed for (`ICP_HOSTS`, empty until the owner names it), never on github.io, vercel.app or in the store apps.
 - The version is in `package.json`, `android/app/build.gradle` and the Xcode project. Raise all three together.
 - **Keep `npm test` green.** Many tests read source files as strings (e.g. element ids like `#cat-intro`, `#say`, `#hear`, `#landing-start`, attribute order in rendered HTML). Don't rename ids casually.
 - **No cloud speech or remote model hosts.** Tests forbid `SpeechRecognition` and `huggingface.co` in `src/speech`. `allowRemoteModels` stays false.
@@ -172,12 +180,13 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 - Signing keystore and passwords are **not** in the repo; release builds happen on the owner's machine.
 - After editing `hsk1-bank.json`, run `scripts/generate-hsk-audio.py`. `tests/hsk.test.ts` fails if a clip is missing.
 - After editing role-plays or courses, run `scripts/generate-coach-audio.py` too. `tests/coach.test.ts` fails if a clip is missing.
+- An effect must not return what a browser call returns: write `useEffect(() => { node.scrollIntoView(); }, [])` with braces. Newer Chrome returns a promise there, and React crashes when it tries to call it.
 - Every screen that opens over the tabs must call `useBack` (`src/ui/back.ts`), or Android Back will skip it.
 - Commit/branch: work on a feature branch; `main` deploys GitHub Pages.
 
 ## Open items / next ideas
 
-1. Build the signed AAB from `main`, start the Play closed test (`docs/closed-testing-1.3.0.md`), create the Echo Plus products (`docs/echo-plus.md`), and connect a database to open friends accounts (`docs/friends-server.md`). In mainland China `*.vercel.app` is often blocked, so accounts there need another address.
+1. Build the signed AAB from `main`, start the Play closed test (`docs/closed-testing-1.4.0.md`), create the Echo Plus products (`docs/echo-plus.md`), and connect a database to open friends accounts (`docs/friends-server.md`). In mainland China `*.vercel.app` is often blocked, so accounts there need another address.
 2. Measure Say it speed on real (older) phones; if Whisper base is often >8 s, make Fast the default.
 3. Real-voice accuracy check (benchmarks used the app's own TTS clips).
 4. Content: more role-plays and courses. Hospital, renting, bank, trains, parcels and home repairs exist since 1.2.0.

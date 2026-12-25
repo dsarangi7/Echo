@@ -58,11 +58,18 @@ export const VENDORED_WHISPER_FILES = [
   "onnx/decoder_model_merged_quantized.onnx",
 ] as const;
 
-export const DOWNLOAD_LABEL = "Wait a moment — downloading the voice model… 请稍等，正在下载语音模型…";
+/** Read from the global, because the speech worker loads this file too and has no Capacitor. */
+const bundled = (globalThis as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() === true;
+
+/** The website downloads the model once. The store apps have it inside, so they only start it. */
+export const DOWNLOAD_LABEL = bundled
+  ? "Wait a moment — getting the voice model ready… 请稍等，正在准备语音模型…"
+  : "Wait a moment — downloading the voice model… 请稍等，正在下载语音模型…";
 export const READY_LABEL =
   "Hear it is ready. Say it voice model is on this device. 听一听可以直接用。说一说的语音模型已经在这台设备上。";
-export const MODEL_LOAD_ERROR =
-  "Could not load the Say it voice model from this site. Hear it still plays. Refresh and try Say it again. 说一说的语音模型没从本站载入。听一听还能用。刷新后再试说一说。";
+export const MODEL_LOAD_ERROR = bundled
+  ? "Could not start the Say it voice model. Hear it still plays. Close Echo, open it again and try Say it. 说一说的语音模型没有启动。听一听还能用。关掉课猫再打开，然后再试说一说。"
+  : "Could not load the Say it voice model from this site. Hear it still plays. Refresh and try Say it again. 说一说的语音模型没从本站载入。听一听还能用。刷新后再试说一说。";
 export const MODEL_UNSUPPORTED =
   "This browser cannot run the on-device voice model. Hear it still plays. 这个浏览器跑不了本地语音模型。听一听还能用。";
 

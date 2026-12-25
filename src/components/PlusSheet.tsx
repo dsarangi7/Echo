@@ -1,11 +1,13 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { PLAN_COPY, PLUS_LIFETIME, PLUS_TABLE, type PlanId } from "../plus/plans";
-import { platform } from "../native/platform";
 import { buyPlus, managePlus, refreshPlus, restorePlus, storeName, usePlus, type PlusState } from "../plus/store";
+import { buyLabel, terms } from "../plus/terms";
+import { trialLength } from "../plus/trial";
 import { useBack } from "../ui/back";
 import { CatFigure } from "./CatFigure";
 import { Gem } from "./Icons";
+import { PlusLegal } from "./TrialOffer";
 import { Both, One, Two } from "../ui/first";
 
 const note = (store: string): Record<Exclude<PlusState["note"], "">, { en: string; zh: string }> => ({
@@ -21,7 +23,6 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
   const calm = Boolean(useReducedMotion());
   const plus = usePlus();
   const store = storeName();
-  const apple = platform() === "ios";
   const [pick, setPick] = useState<PlanId | null>(null);
   const panel = useRef<HTMLElement>(null);
   useBack(true, onClose);
@@ -115,6 +116,11 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
                         <Both en={PLAN_COPY[o.plan].en} zh={PLAN_COPY[o.plan].zh} />
                       </b>
                       <strong>{o.price}</strong>
+                      {o.trial ? (
+                        <em>
+                          <One en={`${trialLength(o.trial).en} free first`} zh={`先免费 ${trialLength(o.trial).zh}`} />
+                        </em>
+                      ) : null}
                       <span>
                         <Both en={PLAN_COPY[o.plan].per} zh={PLAN_COPY[o.plan].perZh} />
                       </span>
@@ -122,10 +128,10 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
                   ))}
                 </div>
                 <button type="button" className="act primary plus-buy" id="plus-buy" disabled={plus.busy} onClick={() => void buyPlus(offer)}>
-                  <Two en={<>{plus.busy ? `Opening ${store}…` : `Get Plus for ${offer.price}`}</>} zh={<>{plus.busy ? `正在打开 ${store}` : `用 ${store} 付款 · ${PLAN_COPY[offer.plan].zh}`}</>} />
+                  <Two en={plus.busy ? `Opening ${store}…` : buyLabel(offer).en} zh={plus.busy ? `正在打开 ${store}` : buyLabel(offer).zh} />
                 </button>
-                <p className="fine">
-                  <Both en={<>{apple ? "Your Apple Account is charged." : "Google Play takes the payment."} {offer.plan === "lifetime" ? "You pay once." : apple ? "It renews until you cancel, at least 24 hours before the period ends, in Settings → Apple Account → Subscriptions." : "It renews until you cancel in Google Play → Subscriptions."}</>} zh={<>{apple ? "由你的 Apple 账户付款。" : "由 Google Play 收款。"}{offer.plan === "lifetime" ? "只付一次。" : apple ? "会自动续订，可在到期前至少 24 小时，到 设置 → Apple 账户 → 订阅 中取消。" : "会自动续订，可在 Google Play → 订阅 中取消。"}</>} />
+                <p className="fine" id="plus-terms">
+                  <Both en={terms(offer).en} zh={terms(offer).zh} />
                 </p>
               </>
             ) : (
@@ -151,16 +157,7 @@ export function PlusSheet({ onClose }: { onClose: () => void }) {
             )}
 
             {plus.status !== "web" ? (
-              <p className="fine plus-legal" id="plus-legal">
-                <a href="https://dsarangi7.github.io/Echo/privacy/" target="_blank" rel="noreferrer">
-                  <One en="Privacy" zh="隐私政策" />
-                </a>
-                {apple ? (
-                  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer">
-                    <One en="Terms of use" zh="使用条款" />
-                  </a>
-                ) : null}
-              </p>
+              <PlusLegal />
             ) : null}
             {plus.status !== "web" && !bought && !plus.preview ? (
               <button type="button" className="quiet-link" id="plus-restore" disabled={plus.busy} onClick={() => void restorePlus()}>

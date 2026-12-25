@@ -1,3 +1,4 @@
+import { IcpLine } from "../IcpLine";
 import { InstallTip } from "./InstallTip";
 import { motion, useReducedMotion } from "framer-motion";
 import { useMemo, useState, type ReactNode } from "react";
@@ -98,6 +99,8 @@ export function HomePanel({ lang, set }: Props) {
       <motion.section {...rise(3)}>
         <FriendsRow people={community.data?.friends ?? []} codes={codeFriends(duels)} />
       </motion.section>
+
+      <IcpLine />
 
       <div className="home-cta">
         <button type="button" className="press is-red play-button" id="home-play" onClick={() => go.play()}>

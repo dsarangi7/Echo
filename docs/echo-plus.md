@@ -22,7 +22,7 @@ Nothing that was free in 1.1.0 became paid. The limits live in `src/puzzles/stor
 ## Set it up in Play Console
 
 1. **Payments profile (merchant).** Play Console → Settings → Payments profile. You need this before you can charge. Google's list of supported countries is at https://support.google.com/googleplay/android-developer/answer/9306917 . Mainland China and India were both on it when this was written. Check there whether your account type (personal or organization) qualifies.
-2. **Upload 1.3.0 (or 1.2.0) to a testing track first.** Play only lets you create products after it has seen a build with the billing permission.
+2. **Upload a build with billing to a testing track first** (1.2.0 or newer). Play only lets you create products after it has seen the billing permission. The free trial needs 1.4.0 or newer in the app; older versions ignore it and sell at the normal price.
 3. **Subscription.** Monetize → Products → Subscriptions → Create. The ids must match exactly:
    - Product id `echo_plus`
    - Base plan `monthly`, auto-renewing, every month
@@ -34,7 +34,16 @@ Nothing that was free in 1.1.0 became paid. The limits live in `src/puzzles/stor
 
 You can offer fewer plans. The Plus page lists only what Google Play returns.
 
-Free trials and other promotional offers are ignored for now, because the Plus page does not explain trial terms yet. Do not advertise a trial.
+### The free trial ("Try for ₹0.00")
+
+The app offers a trial **only if you create one in the store**. It never makes one up. Without it, no pop-up appears.
+
+- **Google Play:** Monetize → Products → Subscriptions → `echo_plus` → base plan `yearly` (or `monthly`) → **Add offer**. Eligibility: *New customer acquisition*, never had this subscription. One phase: **Free trial**, for example 7 days. Then activate the offer. One trial is enough: with two, the app shows the yearly one.
+- **App Store:** the subscription → Subscription Prices → **Introductory Offer** → *Free*, 1 week, all countries.
+
+What a learner sees: after the first cleared step of the day (4 right puzzles) and when the day's free puzzles are used up, a page with "Try for ₹0.00", or ¥0.00, $0.00, in the currency the store reports for that person. Below it stand the length, the price afterwards, and how to cancel. Google and Apple both require that, so do not shorten it (`src/plus/terms.ts`). It appears by itself at most once a day, never on the website, and never for someone who has Plus or already used the trial.
+
+Other promotions, such as a reduced first month, are ignored because the page does not explain them yet.
 
 ## Test before you sell
 
@@ -44,6 +53,8 @@ With a licence tester account, on a build installed **from Play** (a sideloaded 
 | --- | --- |
 | Settings → Echo Plus | The plans, at your prices |
 | Buy monthly | Locks disappear at once |
+| Clear one step of the puzzle trail | "Try for …0.00" in your own currency, once that day |
+| Start the trial, then open Google Play → Subscriptions | Echo Plus, free until the date the app promised |
 | Close and reopen the app | Still unlocked |
 | Cancel the payment sheet | Nothing changes, no error |
 | Pay with "slow test card, approves after a few minutes" | "Still taking the payment", then unlocked later |

@@ -5,9 +5,11 @@ import type { Lang } from "../practice/types";
 import { FREE_GAMES_PER_DAY, dailyMark, extraLeft, gameChain, useGames } from "../games/store";
 import { GAMES } from "../games/types";
 import { FREE_RATED_PER_DAY, dailyChain, dailyDone, nextRank, rankFor, ratedLeft, runsLeft, todayKey, useAllPuzzles } from "../puzzles/store";
+import { placeOf, regionOf } from "../puzzles/trail";
 import { Both, One, Two } from "../ui/first";
 import { useGo } from "../ui/go";
 import { GameArt } from "./Icons";
+import { StepDots } from "./play/TrailPlay";
 import { SealAlbum } from "./SealAlbum";
 
 type Props = { lang: Lang; plus: boolean };
@@ -20,6 +22,7 @@ export function PuzzlePanel({ lang, plus }: Props) {
   const record = all[lang];
   const today = todayKey();
   const [, month, date] = today.split("-").map(Number);
+  const place = placeOf(record);
   const rank = rankFor(record.rating);
   const next = nextRank(record.rating);
   const share = next ? (record.rating - rank.from) / (next.from - rank.from) : 1;
@@ -85,6 +88,10 @@ export function PuzzlePanel({ lang, plus }: Props) {
           </p>
         </div>
         <div className="rank-act">
+          <p className="trail-line" id="home-step">
+            <StepDots done={place.done} />
+            <One en={`Step ${place.step} · ${regionOf(place.step).en}`} zh={`第 ${place.step} 步 · ${regionOf(place.step).zh}`} />
+          </p>
           <button type="button" className="act primary" id="open-rated" onClick={() => go.puzzles("rated")}>
             <Two en="Solve puzzles" zh="开始解题" />
           </button>

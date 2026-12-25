@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 concurrency:
   group: ios-${{ github.ref }}
@@ -54,6 +55,22 @@ jobs:
           { echo '```'; cat shots/result.txt 2>/dev/null || echo "no result"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ -f shots/result.txt ]; then echo "::notice title=self-test::$(python3 -c 'import sys;print(open("shots/result.txt").read().replace("%","%25").replace("\n","%0A"))')"; fi
           if [ -f shots/console.txt ] && ! grep -q ECHO_DONE shots/console.txt; then echo "::warning title=console::$(tail -40 shots/console.txt | cut -c1-300 | python3 -c 'import sys;print(sys.stdin.read().replace("%","%25").replace("\r","").replace("\n","%0A"))')"; fi
+      # Small copies of the screens on the commit's check list, where an agent without a browser can read them.
+      - name: Show the screens
+        if: always() && matrix.mac == 'macos-latest'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for png in shots/*.png; do
+            sips -s format jpeg -s formatOptions 45 -Z 760 "$png" --out "$png.jpg" > /dev/null
+            python3 - "$png.jpg" > body.json <<'PY'
+          import base64, json, os, sys
+          name = os.path.basename(sys.argv[1]).split(".")[0]
+          text = base64.b64encode(open(sys.argv[1], "rb").read()).decode()
+          print(json.dumps({"name": f"screen {name}", "head_sha": os.environ["GITHUB_SHA"], "status": "completed", "conclusion": "neutral", "output": {"title": name, "summary": f"{len(text)} characters, JPEG as base64", "text": text[:65000]}}))
+          PY
+            gh api "repos/$GITHUB_REPOSITORY/check-runs" --input body.json --jq .id || true
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
