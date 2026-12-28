@@ -89,9 +89,20 @@ const car = (color: string, sign?: string) => (
   </>
 );
 
+const HAND = "M62 112 V82 Q46 72 38 56 Q36 48 44 49 Q52 54 58 62 L54 22 Q55 14 63 20 L69 50 L71 12 Q75 6 81 13 L82 50 L90 16 Q96 12 100 20 L94 54 L107 32 Q114 30 114 38 Q106 62 100 80 V112 Z";
+const FOOT = "M50 8 V60 Q46 88 54 100 H128 Q142 98 138 86 Q132 78 110 74 Q88 68 86 54 V8 Z";
+/** A 160 × 120 drawing in a 48 × 48 box. */
+const small = (d: string, x: number) => (
+  <g transform={`translate(${x} 0) scale(0.41)`}>
+    <path d={d} fill={SKIN} {...ink} strokeWidth="4.6" />
+  </g>
+);
+
 const RICE_BOWL = <path d="M7 23 H41 Q40 40 29 41 H19 Q8 40 7 23 Z" fill={BLUE} {...ink} />;
 
 const THING: Record<string, ReactNode> = {
+  hand: small(HAND, -7),
+  foot: small(FOOT, -14),
   tea: mug("#B7C46A", <path d="M24 18 V28 M20 28 h8 v7 h-8 Z" fill={JADE} stroke={INK} strokeWidth="1.6" />),
   coffee: mug("#5B3A22", <path d="M18 9 q-3 -3 0 -6 M25 9 q-3 -3 0 -6" {...thin} />),
   water: (
@@ -717,7 +728,7 @@ function body(part: string): ReactNode {
     return (
       <>
         {wall("#F6E8CC")}
-        <path d="M62 112 V82 Q46 72 38 56 Q36 48 44 49 Q52 54 58 62 L54 22 Q55 14 63 20 L69 50 L71 12 Q75 6 81 13 L82 50 L90 16 Q96 12 100 20 L94 54 L107 32 Q114 30 114 38 Q106 62 100 80 V112 Z" fill={SKIN} {...ink} strokeWidth="3" />
+        <path d={HAND} fill={SKIN} {...ink} strokeWidth="3" />
       </>
     );
   }
@@ -725,7 +736,7 @@ function body(part: string): ReactNode {
     return (
       <>
         {wall("#E3EAE4")}
-        <path d="M50 8 V60 Q46 88 54 100 H128 Q142 98 138 86 Q132 78 110 74 Q88 68 86 54 V8 Z" fill={SKIN} {...ink} strokeWidth="3" />
+        <path d={FOOT} fill={SKIN} {...ink} strokeWidth="3" />
         <path d="M138 87 q-8 -2 -8 4 M128 80 q-7 -1 -7 5 M117 77 q-6 0 -6 5" {...thin} strokeWidth="2" />
         <circle cx="64" cy="68" r="4" {...thin} />
       </>
@@ -751,6 +762,30 @@ function body(part: string): ReactNode {
       <path d="M80 58 Q73 72 74 76 Q80 80 86 76" fill={part === "nose" ? "#F0A77C" : "none"} {...line("nose")} />
       <path d="M66 88 Q80 82 94 88 Q80 100 66 88 Z" fill={on("mouth", RED)} {...line("mouth")} />
       <path d={arrow[part] ?? ""} stroke={RED} strokeWidth="4" strokeLinecap="round" />
+    </>
+  );
+}
+
+/** A face with one part much bigger than the rest. */
+function face(big: string): ReactNode {
+  const eye = big === "eyes" ? 15 : 5;
+  const ear = big === "ears" ? 25 : 8;
+  return (
+    <>
+      {wall("#E3EAE4")}
+      {[-1, 1].map((side) => (
+        <ellipse key={side} cx={80 + side * (big === "ears" ? 50 : 38)} cy={big === "ears" ? 54 : 64} rx={ear * 0.72} ry={ear} fill={SKIN} {...ink} strokeWidth="3" />
+      ))}
+      <ellipse cx="80" cy="64" rx="37" ry="45" fill={SKIN} {...ink} strokeWidth="3" />
+      <path d="M43 56 Q42 16 80 16 Q118 16 117 56 Q104 34 80 36 Q56 34 43 56 Z" fill={INK} />
+      {[64, 96].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="56" r={eye} fill="#FFFFFF" {...ink} />
+          <circle cx={x} cy="56" r={eye * 0.52} fill={INK} />
+        </g>
+      ))}
+      {big === "nose" ? <path d="M80 54 Q58 82 64 86 Q80 94 96 86 Q102 82 80 54 Z" fill="#E9A57C" {...ink} strokeWidth="3" /> : <path d="M80 66 q-5 8 -1 9 h4" {...thin} strokeWidth="2.2" />}
+      {big === "mouth" ? <path d="M50 84 Q80 74 110 84 Q100 108 80 108 Q60 108 50 84 Z" fill={RED} {...ink} strokeWidth="3" /> : <path d="M71 94 q9 6 18 0" {...thin} strokeWidth="2.6" />}
     </>
   );
 }
@@ -938,6 +973,8 @@ function draw(key: string): ReactNode {
       );
     case "body":
       return body(a);
+    case "face":
+      return face(a);
     case "on":
       return position(a, b, c);
     default:
@@ -989,6 +1026,7 @@ export function describe(key: string): string {
     case "sky": return { hot: "a sweating man, 38 degrees", cold: "a man in the snow, minus 9 degrees", fine: "a sunny park, 22 degrees" }[a] ?? a;
     case "wear": return `${b} ${a}`;
     case "body": return `a picture of ${a === "eyes" ? "eyes" : a === "hair" ? "hair" : `${a === "ear" ? "an" : "a"} ${a}`}`;
+    case "face": return `a man with ${a === "nose" || a === "mouth" ? `a big ${a}` : `big ${a}`}`;
     case "on": return `${name(a)} ${b === "top" ? "on" : "under"} a ${c}`;
     default: return "a picture";
   }

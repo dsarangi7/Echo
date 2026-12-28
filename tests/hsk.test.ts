@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { LearnPanel } from "../src/components/LearnPanel";
 import { Picture, describe as describePicture } from "../src/components/hsk/Picture";
 import { bank } from "../src/hsk/bank";
+import { bandFor, coachLesson, coachText, lessonOn } from "../src/hsk/coach";
 import { EXCLUDED, curriculum, curriculumIssues, wordOf } from "../src/hsk/curriculum";
 import { MAKERS, allLines, baseOf, fits, makeMany, read, remake, spokenLines } from "../src/hsk/items";
 import { hskClips, patternSpeech } from "../src/hsk/clips";
@@ -38,9 +39,11 @@ function wellFormed(item: QuizItem) {
 }
 
 describe("HSK 1 curriculum import", () => {
-  it("is whole: 214 words, 14 support words, 52 patterns, 24 traps, 26 bands, 37 sessions", () => {
+  it("is whole: 214 words, 14 support words, 52 patterns, 24 traps, 26 bands, and every lesson day", () => {
     expect(curriculumIssues()).toEqual([]);
     expect(curriculumIssues({ ...curriculum, words: curriculum.words.slice(1) })).toContain("words: 213, expected 214");
+    expect(curriculum.sessions.length).toBeGreaterThanOrEqual(39);
+    expect(curriculumIssues({ ...curriculum, sessions: curriculum.sessions.slice(0, 5) })).toContain("sessions: 5, expected 39 or more");
   });
   it("puts a tone mark on every syllable that has a tone", () => {
     const neutral = "ma ba ne de le zi me ge ge jie di mei xie sheng qi bu xi hou shang yi fa jing duo liang fu shao you shi guan".split(" ");
@@ -353,6 +356,55 @@ describe("pictures", () => {
       const { options } = MAKERS.L1(null, `d${i}`)!;
       expect(new Set(options.map(describePicture)).size, options.join()).toBe(3);
     }
+  });
+});
+
+describe("the coach in chat", () => {
+  const text = (date: string, key = false, more = {}) => coachText({ date, key, repeat: [], repair: null, mock: null, ...more });
+  it("goes on from lesson 39, on weekdays only", () => {
+    expect(["2026-12-28", "2026-12-29", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04"].map(lessonOn)).toEqual([39, 40, 43, 43, 43, 44]);
+  });
+  it("starts with the fourteen bands the resets never reached, and comes round to all of them", () => {
+    expect(bandFor(40).id).toBe("band-111-118");
+    expect(bandFor(53).id).toBe("band-001-017");
+    expect(bandFor(54).id).toBe("band-207-214");
+    expect(new Set(Array.from({ length: 26 }, (_, i) => bandFor(40 + i).id)).size).toBe(26);
+  });
+  it("makes a whole lesson for every band", () => {
+    for (let i = 0; i < 26; i += 1) {
+      // One day in each of 26 lessons.
+      const day = addShanghaiDays("2026-12-29", i + 2 * Math.floor((i + 1) / 5));
+      const lesson = coachLesson(day);
+      expect(lesson.lesson).toBe(40 + i);
+      const band = new Set(lesson.band.wordIds);
+      expect(lesson.recall, day).toHaveLength(5);
+      expect(lesson.recall.every((item) => band.has(item.wordId)), day).toBe(true);
+      expect(lesson.patterns, day).toHaveLength(2);
+      expect([...lesson.listening, ...lesson.reading].map((item) => item.tag), day).toEqual(["L1", "L2", "L2", "R1", "R2", "R3", "R4"]);
+      [...lesson.listening, ...lesson.reading].forEach(wellFormed);
+      expect(text(day)).not.toMatch(/undefined|[{}]/);
+    }
+  });
+  it("is the same lesson however often it is asked for", () => {
+    expect(text("2026-12-29")).toBe(text("2026-12-29"));
+  });
+  it("shows no answers and no characters of a listening line before the key", () => {
+    const { listening } = coachLesson("2026-12-29");
+    for (const item of listening) {
+      expect(text("2026-12-29")).not.toContain(item.prompt);
+      expect(text("2026-12-29", true)).toContain(item.prompt.replace("？", ""));
+    }
+    expect(text("2026-12-29")).not.toContain("why:");
+  });
+  it("brings missed words back first, and adds a repair drill", () => {
+    const lesson = coachLesson("2026-12-30", [87, 13, 114], "R4");
+    expect(lesson.recall.slice(0, 2).map((item) => item.wordId)).toEqual([87, 114]);
+    expect(lesson.extra.map((item) => item.tag)).toEqual(["R4", "R4", "R4"]);
+    expect(coachLesson("2026-12-30", [], "nonsense").extra).toEqual([]);
+  });
+  it("can print a mock test and its key", () => {
+    expect(text(DAY, false, { mock: "1" }).match(/^\d+\. \[/gm)).toHaveLength(40);
+    expect(text(DAY, true, { mock: "1" })).toContain("ANSWERS");
   });
 });
 

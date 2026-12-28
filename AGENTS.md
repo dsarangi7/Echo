@@ -80,6 +80,7 @@ node scripts/make-brand-art.cjs   # regenerate icons, splash, Play graphics (use
 - The curriculum came from the owner's coach export. Its files were named "EXHO", a typo for Echo. Never use that name.
 - The original export has the owner's study diary and PC paths. Do not commit it: this repo is public. `scripts/import-hsk.mjs` takes what the app needs.
 - The export had no example sentences. All of `hsk1-bank.json` was written for Echo. Have a native speaker look at it when you can.
+- A daily lesson in chat goes on from lesson 40: `docs/hsk-daily-coach.md`. Results are private and never go into this repo.
 - `lifetimeCompletions` in `streak.ts` now keeps a stored count as it is. A day can count (finished HSK lesson) with no clear lines.
 
 ## 1.3.0 — new Home, word games, friends, Watch, two editions (merged to `main` 2026-12-25)

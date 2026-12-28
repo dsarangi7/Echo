@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2026-12-24",
+  "version": "2026-12-28",
   "exam": "HSK 3.0 Level 1",
   "wordsLogged": 214,
   "syllabusTarget": 300
@@ -3753,6 +3753,16 @@
   },
   {
    "date": "2026-12-24",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-25",
+   "newWords": 0,
+   "bandId": null
+  },
+  {
+   "date": "2026-12-28",
    "newWords": 0,
    "bandId": null
   }

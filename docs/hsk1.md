@@ -6,7 +6,7 @@ HSK 1 is a card on the Learn tab, for people learning Chinese. It teaches 214 wo
 
 | What | File |
 | --- | --- |
-| Curriculum: 214 words, 14 support words, 52 patterns, 24 traps, 26 bands, 37 lesson days | `src/data/hsk1.json` (written by `scripts/import-hsk.mjs`) |
+| Curriculum: 214 words, 14 support words, 52 patterns, 24 traps, 26 bands, 39 lesson days | `src/data/hsk1.json` (written by `scripts/import-hsk.mjs`) |
 | Echo's own sentences: examples, picture lines, questions and replies, gaps, ★ stories | `src/data/hsk1-bank.json` |
 | Import check, runs when it opens and in the tests | `curriculumIssues` in `src/hsk/curriculum.ts` |
 | Words → characters, pinyin, word ids | `src/hsk/lexicon.ts` |
@@ -17,6 +17,7 @@ HSK 1 is a card on the Learn tab, for people learning Chinese. It teaches 214 wo
 | Mock test and scoring | `src/hsk/mock.ts` |
 | What is stored (`echo-hsk1`) | `src/hsk/store.ts` |
 | Picture bank, about 50 drawings | `src/components/hsk/Picture.tsx` |
+| The daily lesson as text, for a coach in chat | `src/hsk/coach.ts`, `scripts/hsk-coach.mjs`, [hsk-daily-coach.md](hsk-daily-coach.md) |
 | Clips, `public/audio/hsk/` | `src/hsk/clips.ts`, `scripts/generate-hsk-audio.py` |
 
 ## Rules

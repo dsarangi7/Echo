@@ -4,7 +4,9 @@ import { TAGS, type Curriculum, type Pattern, type Word } from "./types";
 /** The compiled HSK 1 curriculum. Vocabulary is only ever read from here. */
 export const curriculum = raw as unknown as Curriculum;
 
-export const EXPECTED = { words: 214, supportWords: 14, patterns: 52, traps: 24, bands: 26, sessions: 37 } as const;
+export const EXPECTED = { words: 214, supportWords: 14, patterns: 52, traps: 24, bands: 26 } as const;
+/** Lesson days in the archive. The coach adds one each weekday, so a newer export has more. */
+export const SESSIONS_AT_LEAST = 39;
 
 /** 会 or 能 is not a Level 1 question, so 能 stays out of every generated line. */
 export const EXCLUDED = "能";
@@ -20,6 +22,7 @@ export function curriculumIssues(data: Curriculum = curriculum): string[] {
     const have = (data[key as keyof typeof EXPECTED] as unknown[] | undefined)?.length ?? 0;
     if (have !== count) out.push(`${key}: ${have}, expected ${count}`);
   }
+  if (data.sessions.length < SESSIONS_AT_LEAST) out.push(`sessions: ${data.sessions.length}, expected ${SESSIONS_AT_LEAST} or more`);
   const ids = new Set(data.words.map((w) => w.id));
   if (ids.size !== data.words.length) out.push("duplicate word id");
   const banded = data.bands.flatMap((band) => band.wordIds);

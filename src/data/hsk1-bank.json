@@ -1403,6 +1403,58 @@
      "pic": "on:mobile:top:table"
     }
    ]
+  },
+  {
+   "id": "looks",
+   "why": "The word before 很大 is the part that is big. 鼻子 nose, 眼睛 eyes, 耳朵 ears, 嘴 mouth.",
+   "lines": [
+    {
+     "zh": "他 的 鼻子 很 大 。",
+     "en": "His nose is big.",
+     "pic": "face:nose"
+    },
+    {
+     "zh": "他 的 眼睛 很 大 。",
+     "en": "His eyes are big.",
+     "pic": "face:eyes"
+    },
+    {
+     "zh": "他 的 耳朵 很 大 。",
+     "en": "His ears are big.",
+     "pic": "face:ears"
+    },
+    {
+     "zh": "他 的 嘴 很 大 。",
+     "en": "His mouth is big.",
+     "pic": "face:mouth"
+    }
+   ]
+  },
+  {
+   "id": "pairs",
+   "why": "只 counts hands and feet. 两 is two of something, 一 is one.",
+   "lines": [
+    {
+     "zh": "两 只 手",
+     "en": "two hands",
+     "pic": "count:hand:2"
+    },
+    {
+     "zh": "一 只 手",
+     "en": "one hand",
+     "pic": "count:hand:1"
+    },
+    {
+     "zh": "两 只 脚",
+     "en": "two feet",
+     "pic": "count:foot:2"
+    },
+    {
+     "zh": "一 只 脚",
+     "en": "one foot",
+     "pic": "count:foot:1"
+    }
+   ]
   }
  ],
  "pairs": {
@@ -2280,6 +2332,58 @@
     "thanks",
     "price"
    ]
+  },
+  {
+   "q": "他 是 你 同学 吗 ？ | Is he your classmate?",
+   "cat": "be",
+   "a": [
+    "是 ， 他 是 我 同学 。 | Yes, he is my classmate.",
+    "不 是 ， 他 是 我 哥哥 。 | No, he is my older brother."
+   ],
+   "vs": [
+    "have",
+    "price",
+    "clock"
+   ]
+  },
+  {
+   "q": "你 同学 会 说 英语 吗 ？ | Can your classmate speak English?",
+   "cat": "can",
+   "a": [
+    "会 ， 他 会 说 英语 。 | Yes, he can speak English.",
+    "他 不 会 说 。 | He can't."
+   ],
+   "vs": [
+    "have",
+    "place",
+    "price"
+   ]
+  },
+  {
+   "q": "你 怎么 去 医院 ？ | How do you get to the hospital?",
+   "cat": "method",
+   "a": [
+    "我 坐 出租车 去 。 | I go by taxi.",
+    "我 坐 公共汽车 去 。 | I go by bus."
+   ],
+   "vs": [
+    "place",
+    "clock",
+    "eval"
+   ]
+  },
+  {
+   "q": "你 早上 吃 什么 ？ | What do you eat in the morning?",
+   "cat": "food",
+   "a": [
+    "我 吃 鸡蛋 。 | I eat eggs.",
+    "我 吃 苹果 。 | I eat an apple."
+   ],
+   "vs": [
+    "clock",
+    "place",
+    "person"
+   ]
   }
  ],
  "gaps": [
@@ -2962,6 +3066,46 @@
    ],
    "en": "Today is my birthday.",
    "why": "我的 needs a noun after it: 生日."
+  },
+  {
+   "zh": "我 同学 _ 中国 人 。",
+   "a": "是",
+   "no": [
+    "很",
+    "会"
+   ],
+   "en": "My classmate is Chinese.",
+   "why": "是 joins two nouns. 很 only goes before an adjective."
+  },
+  {
+   "zh": "他 的 鼻子 _ 大 。",
+   "a": "很",
+   "no": [
+    "是",
+    "个"
+   ],
+   "en": "His nose is big.",
+   "why": "A bare adjective needs 很 in front of it, not 是."
+  },
+  {
+   "zh": "我 喝 一 _ 茶 。",
+   "a": "杯",
+   "no": [
+    "只",
+    "岁"
+   ],
+   "en": "I drink a cup of tea.",
+   "why": "杯 counts drinks. 只 is for animals and paired body parts."
+  },
+  {
+   "zh": "猫 有 两 _ 耳朵 。",
+   "a": "只",
+   "no": [
+    "杯",
+    "岁"
+   ],
+   "en": "A cat has two ears.",
+   "why": "只 also counts paired parts of the body."
   }
  ],
  "stories": [
@@ -3348,6 +3492,30 @@
    "en": "{A}'s birthday is May 6, {B}'s birthday is June 5.",
    "qEn": "When is {B}'s birthday?",
    "why": "Two people, two dates. Month first, then day."
+  },
+  {
+   "zh": "{A} 的 鼻子 很 大 ， {B} 的 眼睛 很 大 。",
+   "q": "谁 的 眼睛 很 大 ？",
+   "o": [
+    "{B}",
+    "{A}",
+    "{C}"
+   ],
+   "en": "{A} has a big nose, {B} has big eyes.",
+   "qEn": "Who has big eyes?",
+   "why": "The nose belongs to the first person. Read which part is asked."
+  },
+  {
+   "zh": "我 会 说 汉语 ， 我 同学 会 说 英语 。",
+   "q": "谁 会 说 英语 ？",
+   "o": [
+    "我 同学",
+    "我",
+    "我 老师"
+   ],
+   "en": "I can speak Chinese, my classmate can speak English.",
+   "qEn": "Who can speak English?",
+   "why": "汉语 is mine. 英语 is my classmate's."
   }
  ]
 }
