@@ -2,7 +2,7 @@
 
 Draft for the owner to paste into Play Console. Nothing in this file was submitted.
 
-Package name stays `com.ayk.echo`. This release is `versionCode` **11**, `versionName` **1.4.0** (the puzzle trail and the free-trial offer, on top of the new Home, word games, friends and Watch of 1.3.0). It installs over 1.3.0 (`versionCode` 10), 1.2.0 (`versionCode` 9), 1.1.0 (`versionCode` 8), sideload 1.0.6 (`versionCode` 7) and 1.0.5 when Play signs with the same `echo` certificate. Play has not hosted this package before.
+Package name stays `com.ayk.echo`. This release is `versionCode` **12**, `versionName` **1.5.0** (the HSK 1 course, on top of the puzzle trail of 1.4.0). It installs over 1.4.0 (`versionCode` 11), 1.3.0 (`versionCode` 10), 1.2.0 (`versionCode` 9), 1.1.0 (`versionCode` 8), sideload 1.0.6 (`versionCode` 7) and 1.0.5 when Play signs with the same `echo` certificate. Play has not hosted this package before.
 
 ## App identity
 
@@ -55,6 +55,9 @@ Speak Chinese or English out loud, a few minutes a day. 课猫 Echo is a cat who
 LEARN
 One line at a time. Hear it plays a clear recording. Say it listens and marks the words or syllables you matched. That is a count, not a grade for your accent. New to Chinese? Start with first words, eating out, family dinner, making friends and getting around, with pinyin, tone colors and characters on every card. Learning English? Office, meetings, everyday chat, cafes, travel, school and exams.
 
+HSK 1
+A 15-minute lesson a day for beginners in Chinese: 214 words, 52 sentence patterns, listening and reading with pictures, and a 40-question mock test. Words come back just before you forget them. An independent course, not connected with the official HSK test.
+
 PLAY
 • Quick pairs: match words and meanings for one minute.
 • Four families: sixteen words, four hidden groups.
@@ -75,7 +78,7 @@ PRIVATE
 Speech is recognized on your phone. Your voice is never uploaded. No ads. Translate is optional and sends the sentence to MyMemory.
 
 FREE
-All lessons, all shows, Translate, the daily games, challenges and friends are free. So are 10 rated puzzles, three extra word games and one incense run a day, five role-plays in each language, and the first lines of every course. Echo Plus is an optional purchase: no limits, all 20 role-plays, all 10 study courses, and the cat's wardrobe.
+All lessons, HSK 1, all shows, Translate, the daily games, challenges and friends are free. So are 10 rated puzzles, three extra word games and one incense run a day, five role-plays in each language, and the first lines of every course. Echo Plus is an optional purchase: no limits, all 20 role-plays, all 10 study courses, and the cat's wardrobe.
 ```
 
 中文 (zh-CN), if you add a translation:
@@ -85,6 +88,9 @@ All lessons, all shows, Translate, the daily games, challenges and friends are f
 
 【学习】
 一次一句。「听一听」播放清楚的录音，「说一说」听你读，标出对上的词或音节。这是对上的个数，不给口音打分。英语课文有办公室、开会、邮件、日常聊天、咖啡馆、出国旅行、校园和考试，还有用英语聊中国。学中文的朋友可以从第一句话、下馆子、去家里做客学起，每张卡片都有拼音、声调颜色和汉字。
+
+【HSK 1】
+给中文初学者的每天 15 分钟：214 个词、52 个句型，看图听力和阅读，还有 40 题模拟考试。快忘的时候，词会自己回来。本课程为独立制作，与 HSK 官方考试无关。
 
 【解题和单词游戏】
 • 快手配对：一分钟，把词和意思配成对。
@@ -106,7 +112,7 @@ All lessons, all shows, Translate, the daily games, challenges and friends are f
 语音在你的手机上识别，录音不会上传。没有广告。翻译是可选的，会把句子发给 MyMemory。
 
 【免费】
-全部课文、全部短剧、翻译、每日游戏、挑战和好友都免费。每天还有 10 道积分题、三局加玩的单词游戏和一次一炷香，每种语言五个情景对话，以及每门课程的前几句。Echo Plus 是可选购买：不限次数、全部 20 个情景对话、全部 10 门课程，以及课猫衣柜。
+全部课文、HSK 1、全部短剧、翻译、每日游戏、挑战和好友都免费。每天还有 10 道积分题、三局加玩的单词游戏和一次一炷香，每种语言五个情景对话，以及每门课程的前几句。Echo Plus 是可选购买：不限次数、全部 20 个情景对话、全部 10 门课程，以及课猫衣柜。
 ```
 
 ## Graphics
@@ -251,7 +257,7 @@ A personal Play Console account created after 13 November 2023 must run a closed
 Suggested setup when you are ready:
 
 1. Testing → Closed testing → create a track (for example Alpha).
-2. Create a release and upload the **signed** AAB. Release name `1.4.0 (11)`.
+2. Create a release and upload the **signed** AAB. Release name `1.5.0 (12)`.
 3. Add a tester list or a Google Group you control. Testers must opt in from the link and install from Play, not only sideload the old APK.
 4. Roll out the closed release. Leave it running until 12 testers have stayed opted in for 14 days.
 5. Only then use “Apply for production”.
@@ -260,7 +266,7 @@ This draft does not create the track or add testers.
 
 ## Merchant profile
 
-A merchant profile (payments profile) is required before the app can charge money. 1.4.0 contains Google Play Billing and the Echo Plus page, but no product exists until you create it. You can publish 1.4.0 without a merchant profile: the page then says Echo Plus is not on sale yet, and everything free works. When you are ready, follow [echo-plus.md](echo-plus.md). If you publish without products, leave the Echo Plus sentence out of the full description until they are active.
+A merchant profile (payments profile) is required before the app can charge money. 1.5.0 contains Google Play Billing and the Echo Plus page, but no product exists until you create it. You can publish 1.4.0 without a merchant profile: the page then says Echo Plus is not on sale yet, and everything free works. When you are ready, follow [echo-plus.md](echo-plus.md). If you publish without products, leave the Echo Plus sentence out of the full description until they are active.
 
 ## Build the AAB
 
@@ -311,7 +317,7 @@ Confirm `applicationId` after a build:
 ./android/gradlew -p android :app:properties | grep -E 'applicationId|versionCode|versionName'
 ```
 
-The Gradle file sets `applicationId "com.ayk.echo"`, `versionCode 11`, `versionName "1.4.0"`.
+The Gradle file sets `applicationId "com.ayk.echo"`, `versionCode 12`, `versionName "1.5.0"`.
 
 More signing notes: [android.md](android.md).
 
@@ -331,16 +337,16 @@ Do these in Play Console yourself. This repository change does not call the Play
 10. **Store settings**: App, Education, email dsarangi7@gmail.com. Website https://dsarangi7.github.io/Echo/ .
 11. **Main store listing**: paste the name, short description, and full description. Upload `public/icons/icon-512.png`, `docs/play-store/feature-graphic-1024x500.png`, and the eight phone screenshots. Add the zh-CN listing if you want it.
 12. **App signing**: enroll in Play App Signing. New apps must. Prefer uploading the **existing** `echo` key so Play’s app signing certificate stays `9E:AA:B4:7F:…` and sideload installs can update later. Letting Google generate a new app signing key means everyone who installed the sideload APK must uninstall before they can install from Play. Do not create a second keystore for this.
-13. **Closed testing** → Create track → Create release → Upload the **signed** AAB. Release name `1.4.0 (11)`. Add release notes if you want. Save. Review the release. Start rollout to the closed track only.
+13. **Closed testing** → Create track → Create release → Upload the **signed** AAB. Release name `1.5.0 (12)`. Add release notes if you want. Save. Review the release. Start rollout to the closed track only.
 14. Invite testers. For a personal account created after 13 November 2023, keep at least 12 testers opted in for 14 continuous days before you apply for production.
 15. Do not open Production and do not submit the app for production review in this pass.
 16. Merchant profile and Echo Plus products: only when you decide to sell, with [echo-plus.md](echo-plus.md).
 
-After upload, Play Console → the release → App bundle explorer should show package `com.ayk.echo`, version code 11, version name 1.4.0.
+After upload, Play Console → the release → App bundle explorer should show package `com.ayk.echo`, version code 12, version name 1.5.0.
 
 ## Questions for the owner
 
-1. This tree is `versionCode` 11 / `versionName` 1.4.0 so 1.3.0, 1.2.0, 1.1.0, sideload 1.0.6 or 1.0.5 can upgrade, if Play uses the same certificate.
+1. This tree is `versionCode` 12 / `versionName` 1.5.0 so 1.4.0, 1.3.0, 1.2.0, 1.1.0, sideload 1.0.6 or 1.0.5 can upgrade, if Play uses the same certificate.
 2. On the Play App Signing screen, upload the existing key as the app signing key, or accept a Google-generated key and lose in-place updates from the sideload APK?
 3. Target age: 18+ as written, or include younger learners?
 4. Default store language: English, or 中文?

@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig } from "framer-motion";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { Scene } from "./coach/content";
 import type { Run } from "./coach/plan";
 import { FriendsPage, type FriendsView } from "./components/friends/FriendsPage";
@@ -33,12 +33,23 @@ import { usePractice } from "./practice/usePractice";
 import { introLine, introReading } from "./speech/intro";
 import { useTranslate } from "./translate/useTranslate";
 import { startBackButton, useBack } from "./ui/back";
-import { Both, Two, setLearning } from "./ui/first";
+import { Both, One, Two, setLearning } from "./ui/first";
 import { GoContext, type GameStart, type Go, type Tab } from "./ui/go";
 import { clearLandingDismissed, readAppTab, readLandingDismissed, writeAppTab, writeLandingDismissed } from "./ui/landing";
 
+/** Loaded when it is opened. The course data is not needed for anything else. */
+const HskPanel = lazy(() => import("./components/hsk/HskPanel"));
+
 /** One thing over the tabs at a time. Friends stays open underneath a game started from it. */
 type Over = { game: GameStart } | { run: Run } | { puzzles: PuzzleMode } | { watch: Scene };
+
+/** Pages opened from a tab, with a Back arrow. */
+type Page = "practice" | "translate" | "hsk";
+const PAGE_NAME: Record<Page, { en: string; zh: string }> = {
+  practice: { en: "Speak", zh: "开口说" },
+  translate: { en: "Translate", zh: "翻译" },
+  hsk: { en: "HSK 1", zh: "考试课程" },
+};
 
 /** A challenge link opens the app with the code after the #. */
 function codeInAddress(): string {
@@ -56,7 +67,7 @@ export function App() {
   const translate = useTranslate();
   const { lang, setLanguage, jumpTo } = practice;
   const [tab, setTab] = useState<Tab>(() => readAppTab(practiceLocalStorage()));
-  const [page, setPage] = useState<"practice" | "translate" | null>(null);
+  const [page, setPage] = useState<Page | null>(null);
   const [over, setOver] = useState<Over | null>(null);
   const [linkCode, setLinkCode] = useState(codeInAddress);
   const [friends, setFriends] = useState<FriendsView | null>(linkCode ? "code" : null);
@@ -120,7 +131,7 @@ export function App() {
     [hush],
   );
   const openPage = useCallback(
-    (next: "practice" | "translate") => {
+    (next: Page) => {
       hush();
       setPage(next);
       window.scrollTo(0, 0);
@@ -136,6 +147,7 @@ export function App() {
         if (set) jumpTo(firstLineOf(lang, set));
       },
       translate: () => openPage("translate"),
+      hsk: () => openPage("hsk"),
       puzzles: (mode) => {
         hush();
         setOver({ puzzles: mode });
@@ -209,7 +221,7 @@ export function App() {
         ) : null}
         <div className={page ? "wrap is-page" : "wrap is-tab"} inert={showLanding ? true : undefined}>
           {page ? (
-            <PageBar id={page} en={page === "practice" ? "Speak" : "Translate"} zh={page === "practice" ? "开口说" : "翻译"} onBack={() => { hush(); setPage(null); }} />
+            <PageBar id={page} {...PAGE_NAME[page]} onBack={() => { hush(); setPage(null); }} />
           ) : (
             <TopBar plus={plus.active} />
           )}
@@ -236,6 +248,11 @@ export function App() {
                 onCopy={translate.onCopy}
               />
             </div>
+            {page === "hsk" ? (
+              <Suspense fallback={<p className="status-note" role="status"><One en="Opening HSK 1…" zh="正在打开 HSK 1…" /></p>}>
+                <HskPanel />
+              </Suspense>
+            ) : null}
             {page ? null : tab === "home" ? (
               <HomePanel key={lang} lang={lang} set={practice.item.set} />
             ) : tab === "puzzles" ? (
@@ -249,7 +266,7 @@ export function App() {
             )}
           </main>
 
-          <section className="notices" aria-label="Notices. 提示" hidden={!page}>
+          <section className="notices" aria-label="Notices. 提示" hidden={!page || page === "hsk"}>
             {practice.kicker === "Note" && practice.heard ? (
               <p className="notice-line" id="notice-heard" role="status">
                 {practice.heard}

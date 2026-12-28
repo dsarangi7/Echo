@@ -1,5 +1,7 @@
 # 课猫 Echo
 
+**1.5.0 — HSK 1.** A 15-minute lesson a day and a mock test, on the Learn tab for people learning Chinese. See `docs/hsk1.md`.
+
 **1.4.0 — the puzzle trail.** Rated puzzles are a walk through China: tea hills, bamboo grove, water town, Great Wall, snow mountain. Four right answers clear a step and press a seal with its number in Chinese. The place follows from the number of solved puzzles, so nobody walks backwards and nothing extra is stored. Where a store reports a free trial of Echo Plus, the app offers it after the day's first cleared step, at zero in the shopper's own currency, with the later price and how to cancel below it. There is an iPhone app project too ([docs/ios.md](docs/ios.md)).
 
 **1.3.0 — a new Home, word games, friends, and Watch.** Tabs at the bottom: Home, Puzzles, Learn, Watch, More.
@@ -10,6 +12,7 @@
 - **Watch 看戏.** Every role-play as a short animated show with subtitles, slow speed, and “play a part yourself”.
 - **100 new lines.** Chinese: first words, eating out, family dinner, making friends, getting around. English: everyday chat, cafes, travel, school and exams, talking about China. Four new role-plays.
 - **The day is the learner's own.** Streaks and daily games follow the time zone of the phone, not Shanghai.
+- **HSK 1** (Learn tab, while learning Chinese). A 15-minute lesson a day: recall, eight new words, listening, reading, and a line to say. 214 words in 26 bands, 52 sentence patterns, reviews after 1, 3, 7 and 21 days, and a drill for the kind of question you miss most. The mock test has 40 questions in 40 minutes and passes at 120 of 200. See `docs/hsk1.md`.
 
 **1.2.0 — puzzles, a coach, and Echo Plus.**
 

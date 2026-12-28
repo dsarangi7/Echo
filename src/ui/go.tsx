@@ -38,6 +38,8 @@ export type Go = {
   /** The Hear it / Say it cards. With a pack name, that pack. */
   practice: (set?: string) => void;
   translate: () => void;
+  /** The HSK 1 course. Only offered while learning Chinese. */
+  hsk: () => void;
   puzzles: (mode: PuzzleMode) => void;
   game: (start: GameStart) => void;
   run: (run: Run) => void;
@@ -51,7 +53,7 @@ export type Go = {
 
 const nowhere = () => undefined;
 export const GoContext = createContext<Go>({
-  tab: nowhere, practice: nowhere, translate: nowhere, puzzles: nowhere, game: nowhere, run: nowhere, watch: nowhere,
+  tab: nowhere, practice: nowhere, translate: nowhere, hsk: nowhere, puzzles: nowhere, game: nowhere, run: nowhere, watch: nowhere,
   friends: nowhere, play: nowhere, plus: nowhere, settings: nowhere, stats: nowhere,
 });
 export const useGo = () => useContext(GoContext);

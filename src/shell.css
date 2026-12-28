@@ -836,3 +836,6 @@ html[data-first="zh"] :is(.home, .play, .learn, .watch, .more, .friends-page, .p
   .play-friend,
   .actor { transition: none; }
 }
+
+/* The HSK 1 card on Learn. The course itself is in hsk.css. */
+.hsk-badge { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 12px; background: var(--seal); color: #fff6ea; font: 700 31px var(--font-serif-zh); transform: rotate(-4deg); }
